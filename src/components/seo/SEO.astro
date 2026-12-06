@@ -126,12 +126,19 @@ const finalTwitterAlt = twitterImageAlt || ogImageAlt;
 <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)" />
 
-<!-- Inline Dark Mode Initializer to eliminate Flash of Unstyled Theme -->
+<!-- Google Analytics / Tag Manager -->
+<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLCHT6WH"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<!-- Inline Theme Initializer: Light Mode Default, Persistent User Choice -->
 <script is:inline>
   (function () {
     const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored === 'dark' || (!stored && prefersDark)) {
+    if (stored === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
