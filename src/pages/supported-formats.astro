@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { supportedFormatsSeo, SITE_URL } from '../data/seo';
+
+const breadcrumbs = supportedFormatsSeo.breadcrumbs!;
+---
+
+<BaseLayout
+  title={supportedFormatsSeo.title}
+  description={supportedFormatsSeo.description}
+  canonicalUrl={`${SITE_URL}${supportedFormatsSeo.canonicalPath}`}
+  ogType={supportedFormatsSeo.ogType}
+  ogTitle={supportedFormatsSeo.ogTitle}
+  ogDescription={supportedFormatsSeo.ogDescription}
+  ogImage={supportedFormatsSeo.ogImage}
+  ogImageAlt={supportedFormatsSeo.ogImageAlt}
+  twitterCard={supportedFormatsSeo.twitterCard}
+  twitterTitle={supportedFormatsSeo.twitterTitle}
+  twitterDescription={supportedFormatsSeo.twitterDescription}
+  twitterImage={supportedFormatsSeo.twitterImage}
+  twitterImageAlt={supportedFormatsSeo.twitterImageAlt}
+  keywords={supportedFormatsSeo.keywords}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Technical Specifications
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Supported Image Formats &amp; Processing Standards
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Review our format compatibility matrix, binary segment handling, and technical trade-offs.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <!-- Compatibility Table -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Format Compatibility Matrix
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-[#E4E4E7] dark:border-[#27272A]">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-[#E4E4E7] bg-[#FAFAFA] font-mono text-xs uppercase tracking-wider text-[#71717A] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]">
+              <tr>
+                <th class="p-3 font-semibold">Format</th>
+                <th class="p-3 font-semibold">Extensions</th>
+                <th class="p-3 font-semibold">Method</th>
+                <th class="p-3 font-semibold">Quality Loss</th>
+                <th class="p-3 font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
+              <tr>
+                <td class="p-3 font-medium text-[#09090B] dark:text-[#FAFAFA]">JPEG</td>
+                <td class="p-3 font-mono">.jpg, .jpeg</td>
+                <td class="p-3">Lossless Binary Slicing</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-medium">0% (Exact)</td>
+                <td class="p-3"><span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Fully Supported</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#09090B] dark:text-[#FAFAFA]">PNG</td>
+                <td class="p-3 font-mono">.png</td>
+                <td class="p-3">Lossless Chunk Filtering</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-medium">0% (Exact)</td>
+                <td class="p-3"><span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Fully Supported</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#09090B] dark:text-[#FAFAFA]">WebP</td>
+                <td class="p-3 font-mono">.webp</td>
+                <td class="p-3">Lossless RIFF Chunk Filter</td>
+                <td class="p-3 text-emerald-600 dark:text-emerald-400 font-medium">0% (Exact)</td>
+                <td class="p-3"><span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Fully Supported</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#09090B] dark:text-[#FAFAFA]">GIF</td>
+                <td class="p-3 font-mono">.gif</td>
+                <td class="p-3">Canvas / Metadata Strip</td>
+                <td class="p-3 text-amber-600 dark:text-amber-400 font-medium">Static Only</td>
+                <td class="p-3"><span class="rounded bg-amber-100 px-2 py-0.5 text-[10px] text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Supported</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#09090B] dark:text-[#FAFAFA]">HEIC / HEIF</td>
+                <td class="p-3 font-mono">.heic, .heif</td>
+                <td class="p-3">N/A (Browser Native Block)</td>
+                <td class="p-3 text-[#71717A] dark:text-[#A1A1AA]">N/A</td>
+                <td class="p-3"><span class="rounded bg-neutral-100 px-2 py-0.5 text-[10px] text-[#71717A] dark:bg-neutral-800 dark:text-[#A1A1AA]">Convert to JPG</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#09090B] dark:text-[#FAFAFA]">Camera RAW</td>
+                <td class="p-3 font-mono">.cr2, .nef, .arw, .dng</td>
+                <td class="p-3">N/A (Requires Demosaicing)</td>
+                <td class="p-3 text-[#71717A] dark:text-[#A1A1AA]">N/A</td>
+                <td class="p-3"><span class="rounded bg-neutral-100 px-2 py-0.5 text-[10px] text-[#71717A] dark:bg-neutral-800 dark:text-[#A1A1AA]">Export to JPG</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Deep Dive on Stripped Segments -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Detailed Segment &amp; Chunk Handling
+        </h2>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+              Metadata Segments Stripped
+            </h3>
+            <ul class="mt-3 list-disc pl-5 space-y-1.5 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <li><strong>EXIF (APP1 0xE1):</strong> Camera make/model, serial number, lens, focal length, aperture, shutter speed, ISO, and GPS geotags.</li>
+              <li><strong>IPTC (APP13 0xED):</strong> Creator byline, caption, keywords, copyright notice, and source information.</li>
+              <li><strong>XMP (APP1 0xE1 / iTXt):</strong> Adobe Extensible Metadata, Lightroom edits, and Photoshop history.</li>
+              <li><strong>Text Comments (COM 0xFE / tEXt / zTXt):</strong> Freeform strings, camera software versions, and operating system build numbers.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+              Essential Segments Preserved
+            </h3>
+            <ul class="mt-3 list-disc pl-5 space-y-1.5 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <li><strong>ICC Color Profile (APP2 0xE2):</strong> Preserves Display P3, sRGB, and Adobe RGB color profiles so photos look identical on wide-gamut monitors.</li>
+              <li><strong>JFIF Container (APP0 0xE0):</strong> Standard baseline header ensuring compatibility with all image viewers.</li>
+              <li><strong>Adobe Color Transform (APP14 0xEE):</strong> Ensures correct color component interpretation for Adobe-authored JPEGs.</li>
+              <li><strong>Alpha Transparency (tRNS / ALPH):</strong> PNG and WebP transparency channels remain 100% intact.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest Explanation of HEIC and RAW Formats -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Honest Engineering: Why Not Direct Browser RAW / HEIC?
+        </h2>
+        <p>
+          We believe in technical honesty. Many competitor sites claim to support camera RAW (.cr2, .nef, .arw) or Apple HEIC in their "browser tools", but secretly upload those massive files to remote cloud servers running heavyweight image libraries.
+        </p>
+        <p>
+          Because standard web browsers do not contain native decoding hardware for proprietary camera sensor RAW formats, handling them client-side would require downloading 30+ megabytes of WebAssembly binaries to your device, draining mobile data and freezing your browser.
+        </p>
+        <div class="rounded-lg border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-900/30 dark:bg-blue-950/20">
+          <p class="text-xs text-[#2563EB] dark:text-blue-400">
+            <strong>Recommended Workflow for iPhone HEIC &amp; Camera RAW:</strong><br />
+            Simply export the image to standard JPEG on your phone or computer first, then drop it into EXIF Remover Online to ensure all hidden GPS coordinates and camera serials are stripped losslessly with zero server exposure.
+          </p>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="mt-8 text-center">
+        <a
+          href="/#tool"
+          class="inline-flex rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+        >
+          Clean Your Photos Now
+        </a>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>

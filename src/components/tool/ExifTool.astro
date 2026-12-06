@@ -1,0 +1,1182 @@
+---
+// EXIF Remover Online - High-Performance Client-Side Tool
+export interface Props {
+  mode?: 'all' | 'single' | 'batch' | 'gps';
+  toolTitle?: string;
+  toolSubtitle?: string;
+}
+
+const { 
+  mode = 'all',
+  toolTitle,
+  toolSubtitle
+} = Astro.props;
+
+// Contextual configurations based on tool intent
+const badgeLabels = {
+  all: 'Photo metadata remover',
+  single: 'Photo metadata remover',
+  batch: 'batch exif editor',
+  gps: 'gps exif data'
+};
+
+const defaultTitles = {
+  all: 'Drag & drop photos here, or browse files',
+  single: 'Select a photo to strip EXIF & metadata',
+  batch: 'Batch clean multiple photos simultaneously',
+  gps: 'Remove GPS coordinates & geotags from photos'
+};
+
+const defaultSubtitles = {
+  all: 'Select single or multiple photos to strip GPS geotags, camera details, timestamps, and hidden metadata in your browser.',
+  single: 'Fast, lossless EXIF removal for individual pictures. Strip camera telemetry, serial numbers, and location without re-encoding pixels.',
+  batch: 'Clean up to 50 photos in one operation. Automated parallel batch processing with instant single or combined ZIP download.',
+  gps: 'Erase satellite GPS coordinates, compass headings, and location telemetry while keeping high-resolution image quality 100% intact.'
+};
+
+const actionButtonLabels = {
+  all: 'Remove EXIF & Metadata',
+  single: 'Remove EXIF from Photo',
+  batch: 'Batch Clean All Photos',
+  gps: 'Erase GPS Geotags & Location'
+};
+
+const headingText = toolTitle || defaultTitles[mode];
+const subtitleText = toolSubtitle || defaultSubtitles[mode];
+const actionLabel = actionButtonLabels[mode];
+const badgeText = badgeLabels[mode];
+---
+
+<div id="tool" class="relative mx-auto w-full max-w-4xl scroll-mt-20" data-tool-mode={mode}>
+  <!-- Main Container Card with stable min-height to eliminate CLS -->
+  <div class="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-8 dark:border-[#27272A] dark:bg-[#18181B] min-h-[380px]">
+    
+    <!-- Verified Badge Header -->
+    <div class="mb-6 flex items-center border-b border-[#E4E4E7] pb-4 dark:border-[#27272A]">
+      <div class="inline-flex items-center gap-2">
+        <svg class="h-5 w-5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+        </svg>
+        <span class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          {badgeText}
+        </span>
+      </div>
+    </div>
+
+    <!-- Hidden Native File Input -->
+    <input
+      type="file"
+      id="file-input"
+      multiple={mode !== 'single'}
+      accept="image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+      class="sr-only"
+      aria-label="Upload images to remove EXIF metadata"
+    />
+
+    <!-- STATE 1: DROPZONE (Visible when idle) -->
+    <div
+      id="dropzone"
+      tabindex="0"
+      role="button"
+      aria-label="Drag and drop photos here, or press enter to browse files"
+      class="group relative flex min-h-[290px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E4E4E7] bg-[#FAFAFA] p-6 sm:p-8 text-center transition-colors hover:border-[#2563EB] hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#09090B]/60 dark:hover:border-[#2563EB] dark:hover:bg-blue-950/20 dark:focus-visible:ring-[#2563EB]"
+      style="contain: layout;"
+    >
+      <!-- Upload Icon with subtle badge -->
+      <div class="mb-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FFFFFF] text-[#09090B] shadow-xs transition-transform duration-200 group-hover:scale-105 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+        <svg class="h-7 w-7 text-[#71717A] group-hover:text-[#2563EB] dark:text-[#A1A1AA] dark:group-hover:text-[#2563EB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        </svg>
+      </div>
+
+      <h2 class="text-lg font-semibold tracking-tight text-[#09090B] sm:text-xl dark:text-[#FAFAFA]">
+        {headingText.includes('browse files') ? (
+          <>
+            Drag &amp; drop photos here, or <span class="text-[#2563EB] underline decoration-1 underline-offset-4 dark:text-blue-400">browse files</span>
+          </>
+        ) : (
+          headingText
+        )}
+      </h2>
+      <p class="mt-2 max-w-lg text-sm sm:text-base text-[#71717A] dark:text-[#A1A1AA]">
+        {subtitleText}
+      </p>
+
+      <!-- Explicit Mobile Touch Action Button for seamless mobile UX -->
+      <button
+        type="button"
+        id="mobile-browse-btn"
+        class="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] sm:hidden dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8]"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        Select Photos from Device
+      </button>
+
+      <!-- Supported Format Pills -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+          JPEG / JPG (Lossless Binary)
+        </span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+          PNG (eXIf &amp; tEXt Chunks)
+        </span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+          WebP (RIFF EXIF &amp; XMP)
+        </span>
+      </div>
+
+      <div class="mt-4 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        {mode === 'single' ? 'Single photo mode • Max 50 MB per file' : 'Batch support up to 50 photos • Max 50 MB per file'}
+      </div>
+    </div>
+
+    <!-- STATE 2: QUEUE & ACTIONS (Hidden initially) -->
+    <div id="queue-container" class="hidden space-y-6">
+      <!-- Queue Header Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3.5 dark:border-[#27272A] dark:bg-[#09090B]">
+        <div>
+          <span id="queue-count" class="font-semibold text-base text-[#09090B] dark:text-[#FAFAFA]">0 photos selected</span>
+          <span id="queue-size" class="ml-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">(0 MB)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          {mode !== 'single' && (
+            <button
+              id="add-more-btn"
+              type="button"
+              class="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-[#09090B] transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-neutral-800 dark:focus-visible:ring-[#2563EB] cursor-pointer"
+            >
+              + Add More
+            </button>
+          )}
+          <button
+            id="clear-all-btn"
+            type="button"
+            class="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-red-400 dark:hover:bg-red-950/20 cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- File Queue List -->
+      <div id="queue-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Main Action Button -->
+      <div class="flex flex-col items-center justify-center pt-2 sm:flex-row sm:justify-end gap-3">
+        <button
+          id="process-btn"
+          type="button"
+          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#2563EB] px-7 py-3.5 text-base font-semibold text-white shadow-md transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8] dark:focus-visible:ring-[#2563EB] cursor-pointer"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          {actionLabel}
+        </button>
+      </div>
+    </div>
+
+    <!-- STATE 3: PROCESSING OVERLAY / PROGRESS -->
+    <div id="processing-container" class="hidden py-8 text-center" style="contain: layout;">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+        <svg class="h-7 w-7 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+      <h3 id="processing-title" class="mt-4 text-lg font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+        Processing images locally…
+      </h3>
+      <p id="processing-subtitle" class="mt-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        Stripping binary metadata tags and verifying cleaned output…
+      </p>
+
+      <!-- Progress Bar with reserved height to eliminate CLS -->
+      <div class="mx-auto mt-6 max-w-md">
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#E4E4E7] dark:bg-[#27272A]">
+          <div id="progress-bar-fill" class="h-full w-0 bg-[#2563EB] transition-[width] duration-200 dark:bg-[#2563EB]"></div>
+        </div>
+        <div class="mt-2 flex justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+          <span id="progress-status-text">Starting…</span>
+          <span id="progress-percent-text">0%</span>
+        </div>
+      </div>
+
+      <!-- Cancel Processing Action -->
+      <div class="mt-6">
+        <button
+          type="button"
+          id="cancel-process-btn"
+          class="rounded-full border border-[#E4E4E7] bg-white px-5 py-2 text-xs font-medium text-neutral-600 hover:bg-neutral-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-neutral-400 dark:hover:text-red-400 cursor-pointer"
+        >
+          Cancel Processing
+        </button>
+      </div>
+    </div>
+
+    <!-- STATE 4: COMPLETED RESULTS & VERIFICATION REPORT -->
+    <div id="results-container" class="hidden space-y-6">
+      <!-- Success Banner -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-semibold text-emerald-900 dark:text-emerald-200">
+              {mode === 'gps' ? 'GPS Coordinates Purged & Verified Clean' : 'Metadata Stripped & Verified Clean'}
+            </h3>
+            <p id="results-summary" class="text-sm text-emerald-700 dark:text-emerald-400">
+              All photos processed directly in your browser. Zero privacy tags remain.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          {mode !== 'single' && (
+            <button
+              id="download-zip-btn"
+              type="button"
+              class="flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8] cursor-pointer"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Download All (ZIP)
+            </button>
+          )}
+          <button
+            id="reset-tool-btn"
+            type="button"
+            class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#09090B] transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-neutral-800 cursor-pointer"
+          >
+            Clean More Photos
+          </button>
+        </div>
+      </div>
+
+      <!-- Cleaned Items List & Verification Tables -->
+      <div id="results-list" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // High-Performance Off-Main-Thread Architecture
+  // Zero heavy metadata libraries on initial load: Worker & JSZip are loaded only on user interaction
+  import { formatBytes, getCleanedFilename } from '../../lib/utils/format';
+  import type { ProcessedItem, VerificationReport } from '../../lib/metadata/types';
+  import type { ExifWorkerResponse } from '../../lib/metadata/exif-worker';
+
+  interface QueuedImageEntry {
+    id: string;
+    file: File;
+    thumbUrl?: string;
+  }
+
+  const TRANSPARENT_PIXEL =
+    'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  let queuedEntries: QueuedImageEntry[] = [];
+  let processedItems: ProcessedItem[] = [];
+  const activeObjectUrls = new Set<string>();
+  const workerPool: Worker[] = [];
+  let zipModulePromise: Promise<typeof import('../../lib/zip/download-zip')> | null = null;
+  let thumbObserver: IntersectionObserver | null = null;
+  let isProcessing = false;
+  let isProcessingCancelled = false;
+
+  function createTrackedUrl(blobOrFile: Blob | File): string {
+    const url = URL.createObjectURL(blobOrFile);
+    activeObjectUrls.add(url);
+    return url;
+  }
+
+  function revokeTrackedUrl(url: string | undefined) {
+    if (url && activeObjectUrls.has(url)) {
+      URL.revokeObjectURL(url);
+      activeObjectUrls.delete(url);
+    }
+  }
+
+  function revokeAllQueueUrls() {
+    for (const entry of queuedEntries) {
+      revokeTrackedUrl(entry.thumbUrl);
+      entry.thumbUrl = undefined;
+    }
+  }
+
+  function revokeProcessedUrls() {
+    for (const item of processedItems) {
+      if (item.cleanedUrl) revokeTrackedUrl(item.cleanedUrl);
+      if (item.thumbUrl) revokeTrackedUrl(item.thumbUrl);
+      if (item.previewUrl) revokeTrackedUrl(item.previewUrl);
+    }
+  }
+
+  function terminateWorkers() {
+    while (workerPool.length > 0) {
+      const w = workerPool.pop();
+      w?.terminate();
+    }
+  }
+
+  function cleanupAllUrls() {
+    for (const url of activeObjectUrls) {
+      URL.revokeObjectURL(url);
+    }
+    activeObjectUrls.clear();
+    thumbObserver?.disconnect();
+    thumbObserver = null;
+    terminateWorkers();
+  }
+
+  window.addEventListener('pagehide', cleanupAllUrls, { passive: true });
+
+  // DOM Elements
+  const toolContainer = document.getElementById('tool') as HTMLElement;
+  const toolMode = toolContainer?.dataset.toolMode || 'all';
+
+  const fileInput = document.getElementById('file-input') as HTMLInputElement;
+  const dropzone = document.getElementById('dropzone') as HTMLElement;
+  const mobileBrowseBtn = document.getElementById('mobile-browse-btn') as HTMLElement;
+  const queueContainer = document.getElementById('queue-container') as HTMLElement;
+  const queueList = document.getElementById('queue-list') as HTMLElement;
+  const queueCount = document.getElementById('queue-count') as HTMLElement;
+  const queueSize = document.getElementById('queue-size') as HTMLElement;
+  const addMoreBtn = document.getElementById('add-more-btn') as HTMLElement;
+  const clearAllBtn = document.getElementById('clear-all-btn') as HTMLElement;
+  const processBtn = document.getElementById('process-btn') as HTMLButtonElement;
+
+  const processingContainer = document.getElementById('processing-container') as HTMLElement;
+  const progressBarFill = document.getElementById('progress-bar-fill') as HTMLElement;
+  const progressStatusText = document.getElementById('progress-status-text') as HTMLElement;
+  const progressPercentText = document.getElementById('progress-percent-text') as HTMLElement;
+  const cancelProcessBtn = document.getElementById('cancel-process-btn') as HTMLButtonElement;
+
+  const resultsContainer = document.getElementById('results-container') as HTMLElement;
+  const resultsList = document.getElementById('results-list') as HTMLElement;
+  const resultsSummary = document.getElementById('results-summary') as HTMLElement;
+  const downloadZipBtn = document.getElementById('download-zip-btn') as HTMLButtonElement;
+  const resetToolBtn = document.getElementById('reset-tool-btn') as HTMLElement;
+
+  function spawnImageWorker(): Worker {
+    return new Worker(new URL('../../lib/metadata/exif-worker.ts', import.meta.url), {
+      type: 'module'
+    });
+  }
+
+  function warmWorkerOnIntent() {
+    if (workerPool.length === 0) {
+      workerPool.push(spawnImageWorker());
+    }
+  }
+
+  function preloadZip() {
+    if (!zipModulePromise) {
+      zipModulePromise = import('../../lib/zip/download-zip');
+    }
+  }
+
+  // Warm worker strictly on user interaction signals (never during initial idle LCP window)
+  dropzone?.addEventListener('pointerdown', warmWorkerOnIntent, { once: true, passive: true });
+  dropzone?.addEventListener('mouseenter', warmWorkerOnIntent, { once: true, passive: true });
+  dropzone?.addEventListener('focus', warmWorkerOnIntent, { once: true, passive: true });
+
+  // File Picker Triggering
+  dropzone?.addEventListener('click', () => fileInput?.click());
+  mobileBrowseBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput?.click();
+  });
+
+  dropzone?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput?.click();
+    }
+  });
+
+  addMoreBtn?.addEventListener('click', () => fileInput?.click());
+
+  ['dragenter', 'dragover'].forEach((eventName) => {
+    dropzone?.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      warmWorkerOnIntent();
+      dropzone.classList.add('border-[#2563EB]', 'bg-blue-50/30', 'dark:border-[#2563EB]', 'dark:bg-blue-950/20');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach((eventName) => {
+    dropzone?.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#2563EB]', 'bg-blue-50/30', 'dark:border-[#2563EB]', 'dark:bg-blue-950/20');
+    });
+  });
+
+  dropzone?.addEventListener('drop', (e: DragEvent) => {
+    if (e.dataTransfer?.files) {
+      handleFiles(Array.from(e.dataTransfer.files));
+    }
+  });
+
+  fileInput?.addEventListener('change', () => {
+    if (fileInput.files) {
+      handleFiles(Array.from(fileInput.files));
+      fileInput.value = '';
+    }
+  });
+
+  // Event delegation for single-card removal without rebuilding the entire 50-item DOM list
+  queueList?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement)?.closest('.remove-queue-item') as HTMLElement | null;
+    if (!btn) return;
+    const entryId = btn.dataset.entryId;
+    if (!entryId) return;
+
+    const idx = queuedEntries.findIndex((item) => item.id === entryId);
+    if (idx === -1) return;
+
+    const [removed] = queuedEntries.splice(idx, 1);
+    revokeTrackedUrl(removed?.thumbUrl);
+
+    const card = queueList.querySelector(`[data-card-id="${entryId}"]`);
+    card?.remove();
+
+    if (queuedEntries.length === 0) {
+      thumbObserver?.disconnect();
+      queueContainer.classList.add('hidden');
+      dropzone.classList.remove('hidden');
+    } else {
+      updateQueueHeader();
+    }
+  });
+
+  clearAllBtn?.addEventListener('click', () => {
+    thumbLoadQueue.length = 0;
+    revokeAllQueueUrls();
+    queuedEntries = [];
+    queueList.innerHTML = '';
+    thumbObserver?.disconnect();
+    queueContainer.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  });
+
+  resetToolBtn?.addEventListener('click', () => {
+    thumbLoadQueue.length = 0;
+    revokeAllQueueUrls();
+    revokeProcessedUrls();
+    terminateWorkers();
+    queuedEntries = [];
+    processedItems = [];
+    queueList.innerHTML = '';
+    resultsList.innerHTML = '';
+    resultsContainer.classList.add('hidden');
+    queueContainer.classList.add('hidden');
+    processingContainer.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  });
+
+  cancelProcessBtn?.addEventListener('click', () => {
+    isProcessingCancelled = true;
+    cancelProcessBtn.textContent = 'Cancelling…';
+    cancelProcessBtn.disabled = true;
+  });
+
+  // Lightweight ~2KB 112x112 thumbnail generator so 50x24MP photos never decode full-res textures
+  async function generateCompactThumbnailUrl(blob: Blob): Promise<string> {
+    if (typeof createImageBitmap === 'function') {
+      let bitmap: ImageBitmap | null = null;
+      try {
+        bitmap = await createImageBitmap(blob, {
+          resizeWidth: 112,
+          resizeHeight: 112,
+          resizeQuality: 'low'
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(bitmap, 0, 0);
+          bitmap.close();
+          bitmap = null;
+          const thumbBlob = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob((b) => resolve(b), 'image/webp', 0.72)
+          );
+          canvas.width = 0;
+          canvas.height = 0;
+          if (thumbBlob) {
+            return createTrackedUrl(thumbBlob);
+          }
+        }
+      } catch {
+        if (bitmap) {
+          try {
+            bitmap.close();
+          } catch {
+            // ignore
+          }
+        }
+      }
+    }
+    return createTrackedUrl(blob);
+  }
+
+  let activeThumbLoads = 0;
+  const thumbLoadQueue: Array<{ entry: QueuedImageEntry; imgEl: HTMLImageElement }> = [];
+
+  function pumpThumbQueue() {
+    while (activeThumbLoads < 2 && thumbLoadQueue.length > 0) {
+      const task = thumbLoadQueue.shift()!;
+      if (!task.imgEl.isConnected || task.entry.thumbUrl) continue;
+      activeThumbLoads++;
+      generateCompactThumbnailUrl(task.entry.file)
+        .then((url) => {
+          task.entry.thumbUrl = url;
+          if (task.imgEl.isConnected) {
+            task.imgEl.src = url;
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          activeThumbLoads--;
+          pumpThumbQueue();
+        });
+    }
+  }
+
+  function ensureThumbObserver(): IntersectionObserver | null {
+    if (thumbObserver || typeof IntersectionObserver === 'undefined') return thumbObserver;
+    thumbObserver = new IntersectionObserver(
+      (entries) => {
+        for (const ioEntry of entries) {
+          if (!ioEntry.isIntersecting) continue;
+          const img = ioEntry.target as HTMLImageElement;
+          thumbObserver?.unobserve(img);
+          const id = img.dataset.thumbId;
+          const entry = queuedEntries.find((q) => q.id === id);
+          if (entry && !entry.thumbUrl) {
+            thumbLoadQueue.push({ entry, imgEl: img });
+            pumpThumbQueue();
+          }
+        }
+      },
+      { root: queueList, rootMargin: '200px 0px' }
+    );
+    return thumbObserver;
+  }
+
+  function updateQueueHeader() {
+    const totalBytes = queuedEntries.reduce((acc, e) => acc + e.file.size, 0);
+    queueCount.textContent = `${queuedEntries.length} photo${queuedEntries.length > 1 ? 's' : ''} selected`;
+    queueSize.textContent = `(${formatBytes(totalBytes)})`;
+  }
+
+  function createQueueCard(entry: QueuedImageEntry): HTMLElement {
+    const card = document.createElement('div');
+    card.dataset.cardId = entry.id;
+    card.className = 'flex items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-3 shadow-xs dark:border-[#27272A] dark:bg-[#18181B]';
+
+    const initialSrc = entry.thumbUrl || TRANSPARENT_PIXEL;
+
+    card.innerHTML = `
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="${initialSrc}"
+          data-thumb-id="${entry.id}"
+          alt="Preview of ${escapeHtml(entry.file.name)}"
+          width="56"
+          height="56"
+          decoding="async"
+          class="h-12 w-12 sm:h-14 sm:w-14 aspect-square rounded-lg object-cover border border-[#E4E4E7] bg-neutral-100 dark:border-[#27272A] dark:bg-neutral-800 shrink-0"
+        />
+        <div class="min-w-0">
+          <p class="truncate text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]" title="${escapeHtml(entry.file.name)}">
+            ${escapeHtml(entry.file.name)}
+          </p>
+          <p class="text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">
+            ${formatBytes(entry.file.size)} &bull; ${escapeHtml(entry.file.type || 'image')}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        data-entry-id="${entry.id}"
+        class="remove-queue-item flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[#71717A] hover:bg-neutral-100 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:text-[#A1A1AA] dark:hover:bg-neutral-800 cursor-pointer"
+        aria-label="Remove ${escapeHtml(entry.file.name)} from queue"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    `;
+
+    if (!entry.thumbUrl) {
+      const img = card.querySelector('img') as HTMLImageElement;
+      const obs = ensureThumbObserver();
+      if (obs) {
+        obs.observe(img);
+      } else {
+        thumbLoadQueue.push({ entry, imgEl: img });
+        pumpThumbQueue();
+      }
+    }
+
+    return card;
+  }
+
+  // Handle Input Files with format validation & 50-file capacity guard
+  function handleFiles(files: File[]) {
+    if (isProcessing) return;
+    warmWorkerOnIntent();
+    const validExtensions = /\.(jpe?g|png|webp)$/i;
+
+    const newFiles = files.filter((f) => {
+      if (!validExtensions.test(f.name) && !f.type.startsWith('image/')) {
+        alert(`“${f.name}” is not supported. Please upload JPEG, PNG, or WebP.`);
+        return false;
+      }
+      if (f.size > 50 * 1024 * 1024) {
+        alert(`“${f.name}” exceeds the 50 MB limit.`);
+        return false;
+      }
+      return true;
+    });
+
+    if (newFiles.length === 0) return;
+
+    if (toolMode === 'single') {
+      revokeAllQueueUrls();
+      queuedEntries = [
+        {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          file: newFiles[0]
+        }
+      ];
+      queueList.innerHTML = '';
+      dropzone.classList.add('hidden');
+      resultsContainer.classList.add('hidden');
+      queueContainer.classList.remove('hidden');
+      queueList.appendChild(createQueueCard(queuedEntries[0]));
+      updateQueueHeader();
+      return;
+    }
+
+    // Batch mode: preserve exact 50-photo capacity
+    const remainingQuota = 50 - queuedEntries.length;
+    if (remainingQuota <= 0) {
+      alert('Maximum batch capacity reached (50 photos). Please process existing queue.');
+      return;
+    }
+
+    const accepted = newFiles.slice(0, remainingQuota).map((file) => ({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      file
+    }));
+
+    queuedEntries.push(...accepted);
+
+    dropzone.classList.add('hidden');
+    resultsContainer.classList.add('hidden');
+    queueContainer.classList.remove('hidden');
+
+    const frag = document.createDocumentFragment();
+    for (const entry of accepted) {
+      frag.appendChild(createQueueCard(entry));
+    }
+    queueList.appendChild(frag);
+    updateQueueHeader();
+  }
+
+  function postWorkerMessage(worker: Worker, payload: any, transferables: Transferable[]): Promise<ExifWorkerResponse> {
+    return new Promise((resolve, reject) => {
+      const taskId = payload.id;
+      const onMsg = (e: MessageEvent<ExifWorkerResponse>) => {
+        if (e.data.id !== taskId) return;
+        cleanup();
+        resolve(e.data);
+      };
+      const onErr = (err: ErrorEvent) => {
+        cleanup();
+        reject(new Error(err.message || 'Image Web Worker failed.'));
+      };
+      function cleanup() {
+        worker.removeEventListener('message', onMsg);
+        worker.removeEventListener('error', onErr);
+      }
+      worker.addEventListener('message', onMsg);
+      worker.addEventListener('error', onErr);
+      worker.postMessage(payload, transferables);
+    });
+  }
+
+  async function processEntryWithWorker(worker: Worker, entry: QueuedImageEntry): Promise<ProcessedItem> {
+    try {
+      const buffer = await entry.file.arrayBuffer();
+      const firstId = `${entry.id}-proc`;
+      let res = await postWorkerMessage(
+        worker,
+        {
+          id: firstId,
+          action: 'process',
+          buffer,
+          fileName: entry.file.name,
+          fileType: entry.file.type
+        },
+        [buffer]
+      );
+
+      if (!res.ok) {
+        throw new Error(res.error || 'Failed to strip metadata.');
+      }
+
+      if (res.needsMainThreadOrientation && res.format && res.beforeMetadata) {
+        const { normalizeOrientationMainThread } = await import('../../lib/metadata/orientation-fallback');
+        const mimeType = res.mimeType || 'image/jpeg';
+        const srcBlob = res.buffer ? new Blob([res.buffer], { type: mimeType }) : entry.file;
+        const normalizedBuf = await normalizeOrientationMainThread(srcBlob, res.orientation || 1, mimeType);
+        res = await postWorkerMessage(
+          worker,
+          {
+            id: `${entry.id}-verify`,
+            action: 'verify',
+            buffer: normalizedBuf,
+            format: res.format,
+            beforeMetadata: res.beforeMetadata,
+            methodUsed: 'orientation_normalized_strip'
+          },
+          [normalizedBuf]
+        );
+        if (!res.ok) {
+          throw new Error(res.error || 'Orientation verification failed.');
+        }
+      }
+
+      if (!res.cleanedBytes || !res.format || !res.beforeMetadata) {
+        throw new Error('Incomplete worker output.');
+      }
+
+      const cleanedBlob = new Blob([res.cleanedBytes as BlobPart], {
+        type: res.mimeType || entry.file.type || 'image/jpeg'
+      });
+      // Release view reference promptly so only Blob backs cleaned file
+      res.cleanedBytes = undefined;
+
+      const cleanedUrl = createTrackedUrl(cleanedBlob);
+      // Reuse lightweight thumbnail for result display when orientation didn't change; otherwise create small thumb
+      let thumbUrl = entry.thumbUrl;
+      if (!thumbUrl || res.methodUsed === 'orientation_normalized_strip') {
+        revokeTrackedUrl(entry.thumbUrl);
+        thumbUrl = await generateCompactThumbnailUrl(cleanedBlob);
+      } else {
+        // Prevent double-revoke when queuedEntries is cleared later
+        entry.thumbUrl = undefined;
+      }
+
+      return {
+        id: entry.id,
+        file: entry.file,
+        name: entry.file.name,
+        format: res.format,
+        originalSize: entry.file.size,
+        cleanedSize: cleanedBlob.size,
+        cleanedBlob,
+        previewUrl: thumbUrl || '',
+        thumbUrl,
+        cleanedUrl,
+        status: 'verified_success',
+        beforeMetadata: res.beforeMetadata,
+        afterMetadata: res.afterMetadata,
+        verification: res.verification,
+        methodUsed: res.methodUsed
+      };
+    } catch (err: any) {
+      return {
+        id: entry.id,
+        file: entry.file,
+        name: entry.file.name,
+        format: 'unknown',
+        originalSize: entry.file.size,
+        cleanedSize: 0,
+        previewUrl: entry.thumbUrl || '',
+        thumbUrl: entry.thumbUrl,
+        status: 'error',
+        errorMessage: err?.message || 'An unexpected error occurred while processing the image.',
+        beforeMetadata: {
+          hasGps: false,
+          hasCamera: false,
+          hasDate: false,
+          hasExif: false,
+          hasIptc: false,
+          hasXmp: false,
+          hasTextComments: false,
+          totalFieldsCount: 0,
+          rawTags: {}
+        }
+      };
+    }
+  }
+
+  // Coalesced Progress Updater (prevents layout thrashing across concurrent workers)
+  let pendingProgressRaf = 0;
+  function scheduleProgressUi(completed: number, total: number, statusText: string) {
+    if (pendingProgressRaf) return;
+    pendingProgressRaf = requestAnimationFrame(() => {
+      pendingProgressRaf = 0;
+      const pct = Math.min(100, Math.round((completed / total) * 100));
+      progressBarFill.style.width = `${pct}%`;
+      progressPercentText.textContent = `${pct}%`;
+      progressStatusText.textContent = statusText;
+    });
+  }
+
+  // Bounded Concurrency Worker Pool (supports up to 50 photos smoothly off the main thread)
+  processBtn?.addEventListener('click', async () => {
+    if (isProcessing || queuedEntries.length === 0) return;
+
+    isProcessing = true;
+    isProcessingCancelled = false;
+    processBtn.disabled = true;
+    cancelProcessBtn.textContent = 'Cancel Processing';
+    cancelProcessBtn.disabled = false;
+
+    queueContainer.classList.add('hidden');
+    processingContainer.classList.remove('hidden');
+    revokeProcessedUrls();
+    processedItems = new Array(queuedEntries.length);
+
+    if (queuedEntries.length > 1) {
+      preloadZip();
+    }
+
+    const total = queuedEntries.length;
+    const totalBytes = queuedEntries.reduce((acc, e) => acc + e.file.size, 0);
+    // Use bounded 2-worker pool for multi-photo batches on capable devices, 1 worker for single/huge mobile queues
+    const maxWorkers =
+      toolMode !== 'single' &&
+      total > 1 &&
+      (navigator.hardwareConcurrency || 4) >= 4 &&
+      totalBytes < 200 * 1024 * 1024
+        ? 2
+        : 1;
+
+    while (workerPool.length < maxWorkers) {
+      workerPool.push(spawnImageWorker());
+    }
+
+    let nextIndex = 0;
+    let completedCount = 0;
+
+    try {
+      const workers = workerPool.slice(0, maxWorkers).map(async (worker) => {
+        while (!isProcessingCancelled) {
+          const currentIdx = nextIndex++;
+          if (currentIdx >= total) break;
+
+          const entry = queuedEntries[currentIdx];
+          scheduleProgressUi(
+            completedCount,
+            total,
+            `Cleaning ${completedCount + 1} of ${total}: ${entry.file.name}…`
+          );
+
+          const result = await processEntryWithWorker(worker, entry);
+          processedItems[currentIdx] = result;
+          completedCount++;
+
+          scheduleProgressUi(
+            completedCount,
+            total,
+            isProcessingCancelled
+              ? 'Batch cancelled by user.'
+              : `Processed ${completedCount} of ${total}: ${entry.file.name}`
+          );
+        }
+      });
+
+      await Promise.all(workers);
+
+      // Compact out unstarted slots if cancelled early
+      processedItems = processedItems.filter(Boolean);
+
+      if (pendingProgressRaf) {
+        cancelAnimationFrame(pendingProgressRaf);
+        pendingProgressRaf = 0;
+      }
+
+      progressBarFill.style.width = '100%';
+      progressPercentText.textContent = '100%';
+      progressStatusText.textContent = isProcessingCancelled
+        ? 'Cancelled. Showing processed results…'
+        : 'Verification complete!';
+
+      await new Promise((r) => setTimeout(r, 120));
+      processingContainer.classList.add('hidden');
+      renderResults();
+    } finally {
+      // Release Web Worker memory heaps immediately after batch completes
+      terminateWorkers();
+      isProcessing = false;
+      processBtn.disabled = false;
+    }
+  });
+
+  function formatRowStatus(
+    hadBefore: boolean,
+    status?: 'removed' | 'clean' | 'retained_error'
+  ): { cleanedText: string; statusText: string; isError: boolean } {
+    if (status === 'retained_error') {
+      return { cleanedText: 'Retained (Residual detected)', statusText: '⚠ Check Output', isError: true };
+    }
+    if (hadBefore || status === 'removed') {
+      return { cleanedText: '100% Stripped', statusText: '✓ Verified Clean', isError: false };
+    }
+    return { cleanedText: 'None detected', statusText: '✓ Verified Clean', isError: false };
+  }
+
+  // Render Completed Results with Before & After Verification
+  function renderResults() {
+    resultsContainer.classList.remove('hidden');
+    const successful = processedItems.filter(
+      (item) => item.status === 'verified_success' && item.verification?.isVerifiedClean !== false
+    );
+    const partial = processedItems.filter(
+      (item) => item.status === 'verified_success' && item.verification?.isVerifiedClean === false
+    );
+
+    if (toolMode === 'gps') {
+      const gpsCleanCount = processedItems.filter(
+        (item) => item.status === 'verified_success' && item.verification?.gpsStatus !== 'retained_error'
+      ).length;
+      resultsSummary.textContent =
+        partial.length === 0
+          ? `${gpsCleanCount} of ${processedItems.length} photo(s) cleaned. Detected GPS coordinates and EXIF/XMP location tags stripped & verified.`
+          : `${gpsCleanCount} of ${processedItems.length} photo(s) GPS-cleaned (${partial.length} retained non-empty residual tags).`;
+    } else {
+      resultsSummary.textContent =
+        partial.length === 0
+          ? `${successful.length} of ${processedItems.length} photo(s) cleaned and verified clean. Zero detectable privacy tags remain.`
+          : `${successful.length} verified clean, ${partial.length} partially cleaned (residual tags flagged below).`;
+    }
+
+    resultsList.innerHTML = '';
+    const frag = document.createDocumentFragment();
+
+    processedItems.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs dark:border-[#27272A] dark:bg-[#18181B]';
+
+      if (item.status === 'error') {
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-100 text-red-600 dark:bg-red-950/40 dark:text-red-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-red-600 dark:text-red-400">${escapeHtml(item.name)}</p>
+                <p class="text-[11px] text-[#71717A] dark:text-[#A1A1AA]">${escapeHtml(item.errorMessage || 'Processing error')}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        frag.appendChild(card);
+        return;
+      }
+
+      const before = item.beforeMetadata;
+      const v: VerificationReport | undefined = item.verification;
+      const isFullyClean = v ? v.isVerifiedClean : true;
+      const cleanFileName = getCleanedFilename(item.name);
+      const isLossless = item.methodUsed === 'lossless_binary_strip';
+      const displayThumb = item.thumbUrl || item.cleanedUrl || TRANSPARENT_PIXEL;
+
+      const gpsRow = formatRowStatus(before.hasGps, v?.gpsStatus);
+      const camRow = formatRowStatus(before.hasCamera, v?.cameraStatus);
+      const dateRow = formatRowStatus(before.hasDate, v?.dateStatus);
+      const exifRow = formatRowStatus(before.hasExif, v?.exifStatus);
+      const iptcRow = formatRowStatus(before.hasIptc, v?.iptcStatus);
+      const xmpRow = formatRowStatus(before.hasXmp, v?.xmpStatus);
+
+      const rows = [
+        {
+          label: 'GPS Geotags & Coordinates',
+          detected: before.hasGps ? `Detected (${formatGps(before.gpsDetails) || 'GPS Tags'})` : 'None detected',
+          ...gpsRow,
+          highlight: toolMode === 'gps'
+        },
+        {
+          label: 'Camera Model & Serial',
+          detected: before.hasCamera ? `Detected (${formatCamera(before.cameraDetails) || 'Camera Tags'})` : 'None detected',
+          ...camRow,
+          highlight: false
+        },
+        {
+          label: 'Date & Timestamp',
+          detected: before.hasDate ? `Detected (${before.dateTime || 'Timestamp'})` : 'None detected',
+          ...dateRow,
+          highlight: false
+        },
+        {
+          label: 'EXIF Exposure & Settings',
+          detected: before.hasExif ? 'Detected (Aperture, ISO, Shutter)' : 'None detected',
+          ...exifRow,
+          highlight: false
+        },
+        {
+          label: 'IPTC & Copyright Tags',
+          detected: before.hasIptc ? 'Detected' : 'None detected',
+          ...iptcRow,
+          highlight: false
+        },
+        {
+          label: 'XMP & Software Details',
+          detected: before.hasXmp ? 'Detected' : 'None detected',
+          ...xmpRow,
+          highlight: false
+        }
+      ];
+
+      const badgeHtml = isFullyClean
+        ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+             Verified Clean
+           </span>`
+        : `<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+             Residual Tags Detected
+           </span>`;
+
+      card.innerHTML = `
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E4E4E7] pb-4 dark:border-[#27272A]">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              src="${displayThumb}"
+              alt="Cleaned preview of ${escapeHtml(item.name)}"
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+              class="h-14 w-14 sm:h-16 sm:w-16 aspect-square rounded-lg object-cover border border-[#E4E4E7] dark:border-[#27272A] shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span class="truncate text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]" title="${escapeHtml(item.name)}">
+                  ${escapeHtml(item.name)}
+                </span>
+                ${badgeHtml}
+              </div>
+              <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">
+                ${formatBytes(item.originalSize)} &rarr; <span class="font-medium text-[#09090B] dark:text-[#FAFAFA]">${formatBytes(item.cleanedSize)}</span>
+                <span class="mx-1">&bull;</span>
+                <span class="font-mono text-xs text-[#2563EB] dark:text-blue-400">
+                  ${isLossless ? '100% Lossless Binary Strip' : 'Orientation Normalized'}
+                </span>
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href="${item.cleanedUrl}"
+              download="${escapeHtml(cleanFileName)}"
+              class="flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8] w-full sm:w-auto cursor-pointer"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download Photo
+            </a>
+          </div>
+        </div>
+
+        <!-- Verification Table with horizontal scrolling safeguard -->
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[520px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#E4E4E7] text-xs font-mono font-semibold uppercase tracking-wider text-[#71717A] dark:border-[#27272A] dark:text-[#A1A1AA]">
+                <th class="py-2.5 font-semibold">Metadata Field</th>
+                <th class="py-2.5 font-semibold">Original Image</th>
+                <th class="py-2.5 font-semibold">Cleaned Image</th>
+                <th class="py-2.5 text-right font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
+              ${rows
+                .map(
+                  (r) => `
+                <tr class="text-sm ${r.highlight ? 'bg-blue-50/50 dark:bg-blue-950/20' : ''}">
+                  <td class="py-2.5 font-medium text-[#09090B] dark:text-[#FAFAFA]">
+                    ${r.label}
+                    ${r.highlight ? '<span class="ml-1 text-[10px] font-mono uppercase text-[#2563EB] dark:text-blue-400 font-semibold">[Primary]</span>' : ''}
+                  </td>
+                  <td class="py-2.5 text-[#71717A] dark:text-[#A1A1AA]">${escapeHtml(r.detected)}</td>
+                  <td class="py-2.5 ${r.isError ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'} font-medium">${r.cleanedText}</td>
+                  <td class="py-2.5 text-right">
+                    <span class="inline-flex items-center gap-1 text-xs font-mono font-medium ${r.isError ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}">
+                      ${r.statusText}
+                    </span>
+                  </td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      frag.appendChild(card);
+    });
+
+    resultsList.appendChild(frag);
+  }
+
+  // Batch ZIP Download with dynamic code splitting
+  downloadZipBtn?.addEventListener('click', async () => {
+    try {
+      downloadZipBtn.disabled = true;
+      const originalText = downloadZipBtn.innerHTML;
+      downloadZipBtn.innerHTML = `
+        <svg class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        Packing ZIP…
+      `;
+
+      const { downloadAllAsZip } = await (zipModulePromise || import('../../lib/zip/download-zip'));
+
+      await downloadAllAsZip(processedItems, (percent) => {
+        downloadZipBtn.textContent = `Packing ZIP (${percent}%)…`;
+      });
+
+      downloadZipBtn.innerHTML = originalText;
+      downloadZipBtn.disabled = false;
+    } catch (err: any) {
+      alert(err?.message || 'Failed to create ZIP archive');
+      downloadZipBtn.disabled = false;
+    }
+  });
+
+  // Helpers
+  function formatGps(gps?: { latitude?: number; longitude?: number }) {
+    if (!gps || gps.latitude === undefined || gps.longitude === undefined) return '';
+    return `${gps.latitude.toFixed(2)}°, ${gps.longitude.toFixed(2)}°`;
+  }
+
+  function formatCamera(cam?: { make?: string; model?: string }) {
+    if (!cam) return '';
+    return [cam.make, cam.model].filter(Boolean).join(' ');
+  }
+
+  function escapeHtml(str: string): string {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>

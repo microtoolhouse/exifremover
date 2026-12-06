@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '500: Server / Application Error – EXIF Remover Online';
+const description = 'An unexpected application error occurred. Reload the page or return to EXIF Remover Online to clean your photos.';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <div class="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-20 text-center sm:py-32">
+    <span class="font-mono text-sm font-semibold tracking-wider text-[#2563EB] dark:text-blue-400">
+      500 ERROR
+    </span>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-[#09090B] sm:text-5xl dark:text-[#FAFAFA]">
+      Application Error
+    </h1>
+    <p class="mt-4 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+      An unexpected error occurred while processing your request. Don't worry—your photos are processed entirely inside your local browser and no image data was transmitted or lost.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <button
+        type="button"
+        onclick="window.location.reload()"
+        class="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        Try Again / Reload
+      </button>
+
+      <a
+        href="/"
+        class="rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+      >
+        Go to Homepage
+      </a>
+    </div>
+
+    <!-- Quick Tool Links -->
+    <div class="mt-12 w-full rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 text-left dark:border-[#27272A] dark:bg-[#18181B]">
+      <h2 class="text-xs font-semibold font-mono uppercase tracking-wider text-[#09090B] dark:text-[#FAFAFA]">
+        Access Core Tools
+      </h2>
+      <ul class="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+        <li>
+          <a href="/exif-remover/" class="text-[#71717A] hover:text-[#2563EB] dark:text-[#A1A1AA] dark:hover:text-blue-400">
+            &rarr; EXIF Remover
+          </a>
+        </li>
+        <li>
+          <a href="/batch-exif-remover/" class="text-[#71717A] hover:text-[#2563EB] dark:text-[#A1A1AA] dark:hover:text-blue-400">
+            &rarr; Batch Photo Cleaner
+          </a>
+        </li>
+        <li>
+          <a href="/remove-gps-data-from-photos/" class="text-[#71717A] hover:text-[#2563EB] dark:text-[#A1A1AA] dark:hover:text-blue-400">
+            &rarr; Remove GPS Geotags
+          </a>
+        </li>
+        <li>
+          <a href="/pdf-metadata-remover/" class="text-[#71717A] hover:text-[#2563EB] dark:text-[#A1A1AA] dark:hover:text-blue-400">
+            &rarr; PDF Metadata Remover
+          </a>
+        </li>
+        <li>
+          <a href="/video-metadata-remover/" class="text-[#71717A] hover:text-[#2563EB] dark:text-[#A1A1AA] dark:hover:text-blue-400">
+            &rarr; Video Metadata Remover
+          </a>
+        </li>
+        <li>
+          <a href="/how-it-works/" class="text-[#71717A] hover:text-[#2563EB] dark:text-[#A1A1AA] dark:hover:text-blue-400">
+            &rarr; How It Works
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

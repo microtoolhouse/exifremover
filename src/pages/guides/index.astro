@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import { guidesIndexSeo, SITE_URL } from '../../data/seo';
+
+const breadcrumbs = guidesIndexSeo.breadcrumbs!;
+
+const guides = [
+  {
+    title: 'What Is EXIF Data & What Does It Reveal?',
+    href: '/guides/what-is-exif-data/',
+    category: 'Fundamentals',
+    readTime: '6 min read',
+    excerpt: 'An in-depth breakdown of Exchangeable Image File Format tags, camera hardware identifiers, timestamps, and how to inspect photo metadata across Windows, macOS, and Linux.'
+  },
+  {
+    title: 'How to Remove GPS Location from Photos: Complete OS & Web Guide',
+    href: '/guides/how-to-remove-gps-location-from-photos/',
+    category: 'Privacy Tutorial',
+    readTime: '7 min read',
+    excerpt: 'Step-by-step instructions for stripping GPS geotags across iOS, Android, macOS Finder, Windows File Properties, and our free in-browser privacy engine.'
+  },
+  {
+    title: 'How to Remove Metadata from iPhone Photos (iOS 17 & 18 Guide)',
+    href: '/guides/how-to-remove-metadata-from-iphone-photos/',
+    category: 'Apple & iOS',
+    readTime: '5 min read',
+    excerpt: 'Learn how to disable camera geotagging, adjust location in the Apple Photos app, configure Share Sheet privacy options, and strip metadata before sending.'
+  },
+  {
+    title: 'How to Remove Metadata from Android Photos',
+    href: '/guides/how-to-remove-metadata-from-android-photos/',
+    category: 'Android & Mobile',
+    readTime: '5 min read',
+    excerpt: 'Clear camera location permissions, edit geotags in Google Photos, and strip hidden EXIF tags on Samsung Galaxy and Google Pixel devices.'
+  },
+  {
+    title: 'EXIF vs IPTC vs XMP: Photo Metadata Standards Explained',
+    href: '/guides/exif-vs-iptc-vs-xmp/',
+    category: 'Technical Comparison',
+    readTime: '8 min read',
+    excerpt: 'A definitive comparison of the three primary metadata standards: hardware capture tags (EXIF), journalistic copyright data (IPTC), and Adobe editing history (XMP).'
+  },
+  {
+    title: 'Does Removing EXIF Data Affect Image Quality?',
+    href: '/guides/does-removing-exif-data-affect-image-quality/',
+    category: 'Engineering Analysis',
+    readTime: '6 min read',
+    excerpt: 'An empirical engineering investigation into lossless binary marker stripping versus canvas recompression, color profile preservation, and visual fidelity.'
+  }
+];
+---
+
+<BaseLayout
+  title={guidesIndexSeo.title}
+  description={guidesIndexSeo.description}
+  canonicalUrl={`${SITE_URL}${guidesIndexSeo.canonicalPath}`}
+  ogType={guidesIndexSeo.ogType}
+  ogTitle={guidesIndexSeo.ogTitle}
+  ogDescription={guidesIndexSeo.ogDescription}
+  ogImage={guidesIndexSeo.ogImage}
+  ogImageAlt={guidesIndexSeo.ogImageAlt}
+  twitterCard={guidesIndexSeo.twitterCard}
+  twitterTitle={guidesIndexSeo.twitterTitle}
+  twitterDescription={guidesIndexSeo.twitterDescription}
+  twitterImage={guidesIndexSeo.twitterImage}
+  twitterImageAlt={guidesIndexSeo.twitterImageAlt}
+  keywords={guidesIndexSeo.keywords}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Knowledge Base
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Photo Metadata &amp; Privacy Guides
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Practical, tested guides to help you understand, inspect, and remove hidden metadata from your personal photos.
+      </p>
+    </header>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {guides.map((g) => (
+        <a
+          href={g.href}
+          class="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-white p-6 shadow-xs transition-transform hover:-translate-y-1 hover:border-[#2563EB]/40 dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#2563EB]/40"
+        >
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+              <span class="rounded bg-[#FAFAFA] px-2.5 py-0.5 border border-[#E4E4E7] text-[#09090B] dark:bg-[#09090b] dark:border-[#27272A] dark:text-[#FAFAFA]">
+                {g.category}
+              </span>
+              <span>{g.readTime}</span>
+            </div>
+            <h2 class="mt-4 text-lg font-semibold tracking-tight text-[#09090B] group-hover:text-[#2563EB] transition-colors dark:text-[#FAFAFA] dark:group-hover:text-blue-400">
+              {g.title}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              {g.excerpt}
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] dark:text-blue-400">
+            <span>Read full guide</span>
+            <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

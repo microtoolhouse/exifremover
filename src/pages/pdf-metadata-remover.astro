@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import PdfTool from '../components/tool/PdfTool.astro';
+import AdSlot from '../components/ads/AdSlot.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CrossToolLinks from '../components/sections/CrossToolLinks.astro';
+import ToolPageResources from '../components/sections/ToolPageResources.astro';
+import { pdfFaqs } from '../lib/data/faqs';
+import {
+  pdfRemoverPageSeo,
+  buildSoftwareApplicationSchema,
+  buildFaqSchema,
+  SITE_URL
+} from '../data/seo';
+
+const breadcrumbs = pdfRemoverPageSeo.breadcrumbs!;
+
+const softwareAppSchema = buildSoftwareApplicationSchema({
+  name: pdfRemoverPageSeo.softwareApp!.name,
+  description: pdfRemoverPageSeo.softwareApp!.description,
+  url: `${SITE_URL}${pdfRemoverPageSeo.canonicalPath}`,
+  category: pdfRemoverPageSeo.softwareApp!.category,
+  features: [
+    'Client-side PDF Document Info (/Info) removal',
+    'Purges XMP XML metadata streams (/Metadata) and PieceInfo',
+    'Digital signature detection and modification warning',
+    'Batch PDF cleaning with ZIP archive export',
+    'Independent post-clean verification report'
+  ]
+});
+
+const faqSchema = buildFaqSchema(pdfFaqs);
+const combinedSchema = [softwareAppSchema, faqSchema];
+---
+
+<BaseLayout
+  title={pdfRemoverPageSeo.title}
+  description={pdfRemoverPageSeo.description}
+  canonicalUrl={`${SITE_URL}${pdfRemoverPageSeo.canonicalPath}`}
+  ogType={pdfRemoverPageSeo.ogType}
+  ogTitle={pdfRemoverPageSeo.ogTitle}
+  ogDescription={pdfRemoverPageSeo.ogDescription}
+  ogImage={pdfRemoverPageSeo.ogImage}
+  ogImageAlt={pdfRemoverPageSeo.ogImageAlt}
+  twitterCard={pdfRemoverPageSeo.twitterCard}
+  twitterTitle={pdfRemoverPageSeo.twitterTitle}
+  twitterDescription={pdfRemoverPageSeo.twitterDescription}
+  twitterImage={pdfRemoverPageSeo.twitterImage}
+  twitterImageAlt={pdfRemoverPageSeo.twitterImageAlt}
+  keywords={pdfRemoverPageSeo.keywords}
+  schema={combinedSchema}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="text-center max-w-2xl mx-auto mb-8">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Client-Side Document Privacy
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        PDF Metadata Remover – Clean PDF Metadata Online
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Inspect and strip hidden Document Info, Author, Title, Creator, Producer, timestamps, and XMP streams from PDF documents locally in your browser.
+      </p>
+    </header>
+
+    <!-- Interactive PDF Metadata Remover Tool -->
+    <div class="mb-12">
+      <PdfTool />
+    </div>
+
+    <div class="mx-auto max-w-4xl">
+      <AdSlot slotId="pdf-tool-bottom" format="horizontal" />
+    </div>
+
+    <!-- Main Editorial Content (~650 words excluding FAQs) -->
+    <article class="prose prose-neutral mt-12 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-10">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          What Is PDF Metadata &amp; Why Should You Clean It?
+        </h2>
+        <p>
+          A PDF file stores invisible structural records alongside visible text and graphics. Whenever you export a document from Microsoft Word, Google Docs, macOS Preview, or Adobe Acrobat, the application writes a <strong>Document Information Dictionary (<code>/Info</code>)</strong> and often an embedded <strong>XMP XML metadata stream (<code>/Metadata</code>)</strong>. Together, these containers frequently record the file’s Title, Author (often your operating system username), Subject, Keywords, Creator application, PDF Producer engine, exact creation and modification timestamps, and private application states (<code>/PieceInfo</code>).
+        </p>
+        <p>
+          Using a dedicated <strong>PDF metadata remover</strong> online free of cloud uploads helps prevent accidental information leaks before sending contracts, resumes, financial drafts, or research reports. Because our <strong>PDF metadata cleaner</strong> runs inside a local Web Worker on Windows, Mac, and mobile browsers, sensitive client documents never touch an external server—and once loaded, the engine even functions as an offline cleaner in your browser tab.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          How the Browser PDF Metadata Cleaner Works &amp; Verification
+        </h2>
+        <ol class="list-decimal pl-5 space-y-2.5">
+          <li><strong>Upload &amp; Inspect Locally:</strong> Drop one or up to 30 PDFs into the queue. Our local inspector immediately scans PDF version, page count, <code>/Info</code> entries, XMP streams, digital signatures, forms, and attachments.</li>
+          <li><strong>Clean PDF Metadata:</strong> The engine unlinks and deletes the <code>/Info</code> dictionary, strips all catalog and page <code>/Metadata</code> XMP streams and <code>/PieceInfo</code> dictionaries, and executes a fresh non-incremental document serialization while preserving visible pages, fonts, links, forms, and attachments.</li>
+          <li><strong>Verify Cleaned Output:</strong> Before making the download available, an independent verification pass re-parses the output bytes and presents an itemized before-and-after report confirming what was removed, retained, or skipped.</li>
+        </ol>
+        <p>
+          <strong>Important Limitations:</strong> Never modify a digitally signed PDF unless you intend to break its signature—altering PDF objects invalidates cryptographic seals, so our tool blocks signed files unless you explicitly confirm. Encrypted or password-protected PDFs also require unlocking prior to processing.
+        </p>
+      </section>
+
+      <!-- Required Practical Examples -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Practical PDF Cleaning Examples
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. Removing Author Information from a Business Document</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              Before emailing an anonymized vendor RFP or HR policy, inspect the <code>Author</code> field in our queue—it frequently exposes an employee’s full name or corporate login. Cleaning purges both <code>/Author</code> and <code>dc:creator</code> in XMP.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. Cleaning Title &amp; Creator Details Before Publishing Online</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              Internal draft filenames like “Q4-Pricing-Internal-v3” often persist inside the PDF <code>Title</code> field and show up in browser tabs or search snippets. Stripping <code>Title</code>, <code>Creator</code>, and <code>Producer</code> keeps public downloads clean.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. Bulk PDF Metadata Remover Before Distribution</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              When preparing a client data room or course packet containing dozens of handouts, queue multiple PDFs sequentially, clean all descriptive metadata in one batch, and export a single organized ZIP archive.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">4. Checking Whether a Cleaned PDF Still Contains XMP Metadata</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              Some tools clear <code>/Info</code> fields while leaving the hidden XML <code>/Metadata</code> packet intact. Our verification table inspects both containers and confirms <code>XMP Metadata Streams: Verified Removed</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Required Edge Cases -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Edge Cases &amp; What to Expect
+        </h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Password-Protected PDF</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Encrypted PDFs are detected immediately and safely blocked with an explicit error—you must unlock the file first.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Digitally Signed PDF</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Modifying bytes breaks cryptographic signatures. Our engine warns you and requires explicit confirmation before stripping signed files.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">PDF Containing Attachments</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Embedded files are preserved intact so nothing breaks, though metadata inside attached sub-files is not removed and is flagged clearly.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">PDF Containing Forms</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Interactive <code>/AcroForm</code> fields, text inputs, and checkboxes are preserved intact while document-level author and creator tags are removed.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Large PDF</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Files up to 75 MB are processed sequentially inside a dedicated Web Worker to avoid freezing the UI or exhausting browser RAM.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">PDF with No Metadata &amp; Corrupted PDFs</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Already-clean PDFs are verified clean with zero content changes. Malformed or truncated PDFs trigger a clear error without crashing the queue.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <div class="mt-16">
+      <FAQ
+        title="PDF Metadata Remover Frequently Asked Questions"
+        subtitle="PDF Privacy & Forensics"
+        description="Accurate answers to common questions about PDF metadata removal, legality, edit history, and AI analysis."
+        items={pdfFaqs}
+      />
+    </div>
+  </div>
+
+  <CrossToolLinks exclude="pdf" />
+  <ToolPageResources />
+</BaseLayout>

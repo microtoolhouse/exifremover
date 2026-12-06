@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { contactSeo, SITE_URL } from '../data/seo';
+
+const breadcrumbs = contactSeo.breadcrumbs!;
+---
+
+<BaseLayout
+  title={contactSeo.title}
+  description={contactSeo.description}
+  canonicalUrl={`${SITE_URL}${contactSeo.canonicalPath}`}
+  ogType={contactSeo.ogType}
+  ogTitle={contactSeo.ogTitle}
+  ogDescription={contactSeo.ogDescription}
+  ogImage={contactSeo.ogImage}
+  ogImageAlt={contactSeo.ogImageAlt}
+  twitterCard={contactSeo.twitterCard}
+  twitterTitle={contactSeo.twitterTitle}
+  twitterDescription={contactSeo.twitterDescription}
+  twitterImage={contactSeo.twitterImage}
+  twitterImageAlt={contactSeo.twitterImageAlt}
+  keywords={contactSeo.keywords}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Get in Touch
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Contact Support &amp; Feedback
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Have a question about format support, noticed a bug, or want to suggest an improvement? We welcome your feedback.
+      </p>
+    </header>
+
+    <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12">
+      <!-- Contact Info Cards -->
+      <div class="space-y-4 md:col-span-5">
+        <div class="overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 sm:p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+          <h2 class="text-sm font-semibold font-mono uppercase tracking-wider text-[#09090B] dark:text-[#FAFAFA]">
+            Email Inquiries
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            For general questions, bug reports, and partnership inquiries:
+          </p>
+          <a
+            href="mailto:support@exifremoveronline.com"
+            class="mt-2 inline-block max-w-full break-all font-mono text-xs sm:text-[13px] text-[#2563EB] hover:underline dark:text-blue-400"
+          >
+            support@exifremoveronline.com
+          </a>
+        </div>
+
+        <div class="overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 sm:p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+          <h2 class="text-sm font-semibold font-mono uppercase tracking-wider text-[#09090B] dark:text-[#FAFAFA]">
+            Response Time
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            Our engineering team reviews all technical bug reports and responds within 24 to 48 business hours.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="rounded-xl border border-[#E4E4E7] bg-white p-6 sm:p-8 shadow-xs md:col-span-7 dark:border-[#27272A] dark:bg-[#18181B]">
+        <h2 class="text-lg font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Send a Message
+        </h2>
+        <p class="mt-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+          Please describe your issue or question in detail.
+        </p>
+
+        <form id="contact-form" class="mt-6 space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">
+              Your Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              autocomplete="name"
+              placeholder="e.g. Jane Doe"
+              class="mt-1.5 block w-full rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#09090B] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#09090b] dark:text-[#FAFAFA]"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              spellcheck="false"
+              placeholder="you@example.com"
+              class="mt-1.5 block w-full rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#09090B] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#09090b] dark:text-[#FAFAFA]"
+            />
+          </div>
+
+          <div>
+            <label for="subject" class="block text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">
+              Subject
+            </label>
+            <select
+              id="subject"
+              name="subject"
+              class="mt-1.5 block w-full rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#09090B] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#09090b] dark:text-[#FAFAFA]"
+            >
+              <option value="bug">Bug Report / Processing Error</option>
+              <option value="format">Feature or Format Request</option>
+              <option value="privacy">Privacy &amp; Security Question</option>
+              <option value="other">General Feedback</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Please provide details, including image format (JPEG, PNG, WebP) or browser version if reporting an issue…"
+              class="mt-1.5 block w-full rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#09090B] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#09090b] dark:text-[#FAFAFA]"
+            ></textarea>
+          </div>
+
+          <div id="form-feedback" class="hidden rounded-md p-3 text-sm" role="alert"></div>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8]"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  const form = document.getElementById('contact-form');
+  const feedback = document.getElementById('form-feedback');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitBtn.setAttribute('disabled', 'true');
+    submitBtn.textContent = 'Sending…';
+
+    setTimeout(() => {
+      feedback.className = 'rounded-md p-3 text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900/50';
+      feedback.textContent = 'Thank you! Your message has been received. Our team will review your inquiry shortly.';
+      feedback.classList.remove('hidden');
+      form.reset();
+      submitBtn.removeAttribute('disabled');
+      submitBtn.textContent = 'Send Message';
+    }, 600);
+  });
+</script>

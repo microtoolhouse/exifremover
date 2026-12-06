@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Self-Hosted High-Performance WOFF2 Fonts with font-display: optional (Zero-CLS, Instant LCP) */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/poppins-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url('/fonts/poppins-latin-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url('/fonts/poppins-latin-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('/fonts/poppins-latin-700.woff2') format('woff2');
+}
+
+@layer base {
+  :root {
+    --bg-primary: #FAFAFA;
+    --surface: #FFFFFF;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --text-primary: #09090B;
+    --text-secondary: #71717A;
+    --border: #E4E4E7;
+  }
+
+  .dark {
+    --bg-primary: #09090B;
+    --surface: #18181B;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --text-primary: #FAFAFA;
+    --text-secondary: #A1A1AA;
+    --border: #27272A;
+  }
+
+  html {
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 16.5px;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+.poppins-medium {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* Tracking utilities */
+.tracking-display {
+  letter-spacing: -0.03em;
+}
+
+.tracking-heading {
+  letter-spacing: -0.02em;
+}
+
+.tracking-mono-eyebrow {
+  letter-spacing: 0.08em;
+}
+
+/* Subtle mesh background glow */
+.hero-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.10) 0%, rgba(121, 40, 202, 0.05) 35%, transparent 70%);
+}
+
+.dark .hero-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.15) 0%, rgba(29, 78, 216, 0.08) 35%, transparent 75%);
+}
+
+/* Tabular numbers for clean data reports */
+.tabular-data {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility & mobile battery/perf: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

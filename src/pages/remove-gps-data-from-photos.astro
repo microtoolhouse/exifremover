@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import ExifTool from '../components/tool/ExifTool.astro';
+import AdSlot from '../components/ads/AdSlot.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CrossToolLinks from '../components/sections/CrossToolLinks.astro';
+import { gpsFaqs } from '../lib/data/faqs';
+import ToolPageResources from '../components/sections/ToolPageResources.astro';
+import {
+  gpsRemoverPageSeo,
+  buildSoftwareApplicationSchema,
+  buildFaqSchema,
+  SITE_URL
+} from '../data/seo';
+
+const breadcrumbs = gpsRemoverPageSeo.breadcrumbs!;
+
+const softwareAppSchema = buildSoftwareApplicationSchema({
+  name: gpsRemoverPageSeo.softwareApp!.name,
+  description: gpsRemoverPageSeo.softwareApp!.description,
+  url: `${SITE_URL}${gpsRemoverPageSeo.canonicalPath}`,
+  category: gpsRemoverPageSeo.softwareApp!.category,
+  features: [
+    'Permanent excision of GPS sub-IFD block',
+    'Eliminates latitude, longitude, and altitude',
+    'Zero geographical tracing on social uploads',
+    'Protects home, office, and travel addresses'
+  ]
+});
+
+const faqSchema = buildFaqSchema(gpsFaqs);
+const combinedSchema = [softwareAppSchema, faqSchema];
+---
+
+<BaseLayout
+  title={gpsRemoverPageSeo.title}
+  description={gpsRemoverPageSeo.description}
+  canonicalUrl={`${SITE_URL}${gpsRemoverPageSeo.canonicalPath}`}
+  ogType={gpsRemoverPageSeo.ogType}
+  ogTitle={gpsRemoverPageSeo.ogTitle}
+  ogDescription={gpsRemoverPageSeo.ogDescription}
+  ogImage={gpsRemoverPageSeo.ogImage}
+  ogImageAlt={gpsRemoverPageSeo.ogImageAlt}
+  twitterCard={gpsRemoverPageSeo.twitterCard}
+  twitterTitle={gpsRemoverPageSeo.twitterTitle}
+  twitterDescription={gpsRemoverPageSeo.twitterDescription}
+  twitterImage={gpsRemoverPageSeo.twitterImage}
+  twitterImageAlt={gpsRemoverPageSeo.twitterImageAlt}
+  keywords={gpsRemoverPageSeo.keywords}
+  schema={combinedSchema}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="text-center max-w-2xl mx-auto mb-8">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Free Online Geo Tag Tool
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Geotag Remover – Remove GPS from Photo Free Online
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Use our private online geotag remover to delete GPS data from image files and strip location from picture uploads across iPhone, Android, and Windows directly in your browser.
+      </p>
+    </header>
+
+    <!-- Interactive Processing Engine -->
+    <div class="mb-12">
+      <ExifTool mode="gps" />
+    </div>
+
+    <div class="mx-auto max-w-4xl">
+      <AdSlot slotId="gps-tool-bottom" format="horizontal" />
+    </div>
+
+    <!-- Educational & Technical Content (>600 words with how-to guide, examples, edge cases) -->
+    <article class="prose prose-neutral mt-12 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-10">
+      
+      <!-- Section 1: The Privacy Threat of Geotagging -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Why You Need a Geotag Remover Before Sharing Images
+        </h2>
+        <p>
+          Whenever you snap a photograph with an Apple iPhone, Samsung Galaxy, Google Pixel, or GPS-enabled camera, your device automatically records your exact geographic position. Through satellite triangulation and cellular network positioning, the camera sensor writes your latitude, longitude, and elevation into the image's internal metadata container as an invisible <strong>geotag</strong>.
+        </p>
+        <p>
+          While geotags help organize albums, sharing uncleaned images online exposes your physical location. Anyone who saves your picture can read the geographic coordinates and map your exact home address, workplace, or daily route. Using a browser-based <strong>geotag remover</strong> and <strong>geo tag tool</strong> lets you <strong>delete GPS data from image</strong> files, <strong>remove geotag from photo</strong> collections, and <strong>strip location from picture</strong> uploads before sharing them on classifieds, forums, or social apps.
+        </p>
+      </section>
+
+      <!-- Section 2: How-To Guide Across iPhone, Android & Windows -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          How to Remove Location from iPhone, Android &amp; Windows Photos
+        </h2>
+        <p>
+          Our <strong>Remove GPS from Photo Free Online</strong> utility works across desktop and mobile browsers without installing software. Follow these steps to <strong>remove location from photo</strong> files on any operating system:
+        </p>
+        <ol class="list-decimal pl-5 space-y-3">
+          <li>
+            <strong>Remove Location from iPhone Photo (iOS Safari):</strong> Tap the upload area above, open your Photo Library, and pick one or multiple iPhone photos. Our geo tag tool automatically strips Apple GPS coordinates and normalizes iPhone orientation so vertical shots stay upright.
+          </li>
+          <li>
+            <strong>Remove GPS from Android Photo (Chrome / Mobile):</strong> Select images straight from your Samsung Gallery or Google Photos folder. The cleaner removes GPS coordinates, altitude, and camera serial tags locally in mobile RAM.
+          </li>
+          <li>
+            <strong>Remove Location from Windows Photo (Edge / Chrome / Desktop):</strong> Drag pictures from Windows File Explorer directly into the dropzone—ideal when batch-cleaning photos before posting online without hunting through Windows Properties dialogs.
+          </li>
+          <li>
+            <strong>Verify &amp; Download Clean Files:</strong> Review the verification table confirming all GPS coordinates are stripped, then save individual photos or download all cleaned files as a ZIP.
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section 3: Real-World Scenarios -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Real-World Scenarios: When to Strip Geotags from Photos
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Selling on Facebook Marketplace &amp; Craigslist</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Taking photos of furniture, electronics, or bicycles inside your living room or driveway embeds your exact residential street number. Prospective buyers or criminals can map your location. Stripping GPS data eliminates this threat.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Sharing Pet &amp; Family Snapshots Online</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Pictures of children playing in the front yard or pets on walking routes reveal the physical places your family frequents every day. A quick pass through our tool removes all geographical fingerprints.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Travel &amp; Vacation Updates</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Broadcasting uncleaned vacation photos in real time signals to burglars that your primary residence is vacant while pinpointing the exact hotel or resort where you are staying. Strip location data before sharing trip memories.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Technical Edge Cases in GPS Metadata -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Technical Edge Cases: What Location Data Is Hidden in Your Pictures?
+        </h2>
+        <p>
+          Many users assume that GPS metadata only consists of latitude and longitude coordinates. In reality, modern smartphones record an extensive suite of spatial and temporal data points inside the EXIF GPS sub-directory:
+        </p>
+        
+        <div class="space-y-4">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. GPS Sub-IFD Pointers (Tag 0x8825)</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              In standard TIFF and EXIF architecture, location data is not stored in the main IFD0 directory. Instead, tag <code>0x8825</code> stores an offset pointer directing readers to an isolated GPS sub-IFD block. Naive strippers that only clear latitude tags often leave the sub-IFD table intact, exposing altitude, speed, and time tags. Our engine excises the entire sub-directory and pointer cleanly.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. Sub-Meter Satellite Coordinates &amp; Reverse Geocoding</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Smartphones write latitude and longitude as three rational numbers representing degrees, minutes, and seconds, with precision down to several decimal places. This yields physical accuracy within 3 meters. Anyone with an internet connection can feed these numbers into geocoding databases to obtain your exact postal code, street address, and building outline.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. Altitude, Compass Direction &amp; Trajectory (GPSImgDirection)</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Modern smartphones record <code>GPSAltitude</code> (elevation above sea level), <code>GPSImgDirection</code> (compass bearing from 0 to 359.99 degrees showing which direction the camera was pointed), and <code>GPSSpeed</code>. These parameters allow advanced analytical tools to reconstruct line-of-sight and 3D perspectives. Our tool completely eliminates all trajectory variables.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">4. Atomic UTC Satellite Timestamps (GPSDateStamp &amp; GPSTimeStamp)</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Even if a user alters the date and time on their phone clock, the GPS receiver records atomic UTC satellite timestamps independently. This creates an unforgeable timeline of your physical movements. Our cleaner purges both standard EXIF timestamps and all satellite time records simultaneously.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Verification & Zero-Knowledge Architecture -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          How Our Tool Erases GPS Data with Zero Server Uploads
+        </h2>
+        <p>
+          Traditional photo converters require you to transmit personal images to remote cloud servers where they are decoded, processed, and temporarily stored. This defeats the purpose of privacy: you are handing your uncleaned location data to third-party server operators.
+        </p>
+        <p>
+          <strong>EXIF Remover Online works 100% inside your browser.</strong> Your photos are read directly into device memory via HTML5 File APIs. Our binary slicing engine identifies container markers, eliminates the GPS data block, and yields a sanitized file ready for download. You can verify this in real time using your browser's Network Inspector (F12) to confirm that zero bytes of photo data ever leave your machine.
+        </p>
+      </section>
+
+    </article>
+
+    <!-- Dedicated FAQ Section for GPS Remover -->
+    <div class="mt-16">
+      <FAQ
+        title="Geotag Remover & Location Privacy FAQs"
+        subtitle="Geo Tag Tool Questions"
+        description="Answers on how to delete GPS data from image files and remove location from iPhone, Android, and Windows photos."
+        items={gpsFaqs}
+      />
+    </div>
+
+  </div>
+
+  <!-- Cross-tool Internal Links (PDF & Video Metadata Removers) -->
+  <CrossToolLinks exclude="image" />
+
+  <!-- Resources Hub: How It Works, Supported Formats, Privacy Guides -->
+  <ToolPageResources />
+</BaseLayout>

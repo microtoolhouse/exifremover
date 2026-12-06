@@ -1,0 +1,901 @@
+---
+// PDF Metadata Remover - Interactive Client-Side Web Worker Tool
+---
+
+<div id="pdf-tool" class="relative mx-auto w-full max-w-4xl scroll-mt-20">
+  <div class="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-8 dark:border-[#27272A] dark:bg-[#18181B] min-h-[380px]">
+    
+    <!-- Verified Badge Header -->
+    <div class="mb-6 flex items-center border-b border-[#E4E4E7] pb-4 dark:border-[#27272A]">
+      <div class="inline-flex items-center gap-2">
+        <svg class="h-5 w-5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+        </svg>
+        <span class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Pdf Metadata Scrubber
+        </span>
+      </div>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input
+      type="file"
+      id="pdf-file-input"
+      multiple
+      accept="application/pdf,.pdf"
+      class="sr-only"
+      aria-label="Upload PDF documents to inspect and remove metadata"
+    />
+
+    <!-- STATE 1: DROPZONE -->
+    <div
+      id="pdf-dropzone"
+      tabindex="0"
+      role="button"
+      aria-label="Drag and drop PDF files here, or press enter to browse files"
+      class="group relative flex min-h-[290px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E4E4E7] bg-[#FAFAFA] p-6 sm:p-8 text-center transition-colors hover:border-[#2563EB] hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#09090B]/60 dark:hover:border-[#2563EB] dark:hover:bg-blue-950/20"
+      style="contain: layout;"
+    >
+      <div class="mb-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FFFFFF] text-[#09090B] shadow-xs transition-transform duration-200 group-hover:scale-105 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+        <svg class="h-7 w-7 text-[#71717A] group-hover:text-[#2563EB] dark:text-[#A1A1AA] dark:group-hover:text-[#2563EB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+      </div>
+
+      <h2 class="text-lg font-semibold tracking-tight text-[#09090B] sm:text-xl dark:text-[#FAFAFA]">
+        Drag &amp; drop PDF files here, or <span class="text-[#2563EB] underline decoration-1 underline-offset-4 dark:text-blue-400">browse files</span>
+      </h2>
+      <p class="mt-2 max-w-lg text-sm sm:text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Inspect and strip hidden Document Info, Author, Title, Creator, Producer, timestamps, and XMP streams directly in your browser.
+      </p>
+
+      <button
+        type="button"
+        id="pdf-mobile-browse-btn"
+        class="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] sm:hidden"
+      >
+        Select PDFs from Device
+      </button>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+          Document Info (/Info)
+        </span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+          XMP XML Streams (/Metadata)
+        </span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+          Batch ZIP Export
+        </span>
+      </div>
+
+      <div class="mt-4 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        Batch support up to 30 PDFs &bull; Max 75&nbsp;MB per PDF
+      </div>
+    </div>
+
+    <!-- STATE 2: QUEUE & PRE-CLEAN INSPECTION -->
+    <div id="pdf-queue-container" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3.5 dark:border-[#27272A] dark:bg-[#09090B]">
+        <div>
+          <span id="pdf-queue-count" class="font-semibold text-base text-[#09090B] dark:text-[#FAFAFA]">0 PDFs selected</span>
+          <span id="pdf-queue-size" class="ml-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">(0 MB)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="pdf-add-more-btn"
+            type="button"
+            class="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-[#09090B] transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-neutral-800 cursor-pointer"
+          >
+            + Add More PDFs
+          </button>
+          <button
+            id="pdf-clear-all-btn"
+            type="button"
+            class="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-red-400 dark:hover:bg-red-950/20 cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Queue List with live pre-clean metadata summaries -->
+      <div id="pdf-queue-list" class="space-y-3 max-h-[480px] overflow-y-auto pr-1">
+      </div>
+
+      <!-- Options & Action Row -->
+      <div class="flex flex-col gap-4 border-t border-[#E4E4E7] pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#27272A]">
+        <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA] cursor-pointer select-none">
+          <input
+            type="checkbox"
+            id="pdf-strip-lang-checkbox"
+            class="h-4 w-4 rounded border-[#E4E4E7] text-[#2563EB] focus:ring-[#2563EB]"
+          />
+          <span>Also remove Document Language (<code>/Lang</code>)</span>
+        </label>
+
+        <button
+          id="pdf-process-btn"
+          type="button"
+          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#2563EB] px-7 py-3.5 text-base font-semibold text-white shadow-md transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer disabled:opacity-50"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          Clean PDF Metadata
+        </button>
+      </div>
+    </div>
+
+    <!-- STATE 3: PROCESSING OVERLAY -->
+    <div id="pdf-processing-container" class="hidden py-8 text-center" style="contain: layout;">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+        <svg class="h-7 w-7 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+      <h3 class="mt-4 text-lg font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+        Cleaning &amp; verifying PDF documents locally…
+      </h3>
+      <p class="mt-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        Running sequential Web Worker processing to preserve device memory…
+      </p>
+
+      <div class="mx-auto mt-6 max-w-md">
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#E4E4E7] dark:bg-[#27272A]">
+          <div id="pdf-progress-fill" class="h-full w-0 bg-[#2563EB] transition-[width] duration-200"></div>
+        </div>
+        <div class="mt-2 flex justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+          <span id="pdf-progress-status">Starting…</span>
+          <span id="pdf-progress-percent">0%</span>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button
+          type="button"
+          id="pdf-cancel-btn"
+          class="rounded-full border border-[#E4E4E7] bg-white px-5 py-2 text-xs font-medium text-neutral-600 hover:bg-neutral-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-neutral-400 dark:hover:text-red-400 cursor-pointer"
+        >
+          Cancel Processing
+        </button>
+      </div>
+    </div>
+
+    <!-- STATE 4: RESULTS & VERIFICATION -->
+    <div id="pdf-results-container" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-semibold text-emerald-900 dark:text-emerald-200">
+              PDF Cleaning &amp; Independent Audit Complete
+            </h3>
+            <p id="pdf-results-summary" class="text-sm text-emerald-700 dark:text-emerald-400">
+              All documents processed locally in your browser.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="pdf-retry-failed-btn"
+            type="button"
+            class="hidden rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 cursor-pointer"
+          >
+            Retry Failed Files
+          </button>
+          <button
+            id="pdf-download-zip-btn"
+            type="button"
+            class="flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download All (ZIP)
+          </button>
+          <button
+            id="pdf-reset-btn"
+            type="button"
+            class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#09090B] transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-neutral-800 cursor-pointer"
+          >
+            Clean More PDFs
+          </button>
+        </div>
+      </div>
+
+      <div id="pdf-results-list" class="space-y-4">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { formatBytes, getCleanedFilename } from '../../lib/utils/format';
+  import type { PdfMetadataSummary, ProcessedPdfItem } from '../../lib/pdf/types';
+  import type { PdfWorkerResponse } from '../../lib/pdf/pdf-worker';
+
+  interface QueuedPdfEntry {
+    id: string;
+    file: File;
+    inspecting: boolean;
+    summary?: PdfMetadataSummary;
+    allowSignedModification: boolean;
+  }
+
+  let queuedEntries: QueuedPdfEntry[] = [];
+  let processedItems: ProcessedPdfItem[] = [];
+  const activeUrls = new Set<string>();
+  let pdfWorker: Worker | null = null;
+  let isProcessing = false;
+  let isCancelled = false;
+
+  const MAX_PDF_MB = 75;
+  const MAX_PDF_QUEUE = 30;
+
+  // Lazy-instantiate Web Worker only upon user interaction
+  function getPdfWorker(): Worker {
+    if (!pdfWorker) {
+      pdfWorker = new Worker(new URL('../../lib/pdf/pdf-worker.ts', import.meta.url), {
+        type: 'module'
+      });
+    }
+    return pdfWorker;
+  }
+
+  function runWorkerTask(
+    action: 'inspect' | 'clean',
+    buffer: ArrayBuffer,
+    options?: { allowSignedModification?: boolean; stripLanguage?: boolean }
+  ): Promise<PdfWorkerResponse> {
+    return new Promise((resolve, reject) => {
+      const worker = getPdfWorker();
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+      const onMsg = (e: MessageEvent<PdfWorkerResponse>) => {
+        if (e.data.id !== id) return;
+        cleanup();
+        resolve(e.data);
+      };
+
+      const onErr = (err: ErrorEvent) => {
+        cleanup();
+        reject(new Error(err.message || 'PDF Web Worker failed.'));
+      };
+
+      function cleanup() {
+        worker.removeEventListener('message', onMsg);
+        worker.removeEventListener('error', onErr);
+      }
+
+      worker.addEventListener('message', onMsg);
+      worker.addEventListener('error', onErr);
+      worker.postMessage({ id, action, buffer, options }, [buffer]);
+    });
+  }
+
+  function cleanupMemory() {
+    for (const url of activeUrls) {
+      URL.revokeObjectURL(url);
+    }
+    activeUrls.clear();
+    if (pdfWorker) {
+      pdfWorker.terminate();
+      pdfWorker = null;
+    }
+  }
+
+  window.addEventListener('pagehide', cleanupMemory, { passive: true });
+
+  // DOM References
+  const fileInput = document.getElementById('pdf-file-input') as HTMLInputElement;
+  const dropzone = document.getElementById('pdf-dropzone') as HTMLElement;
+  const mobileBrowseBtn = document.getElementById('pdf-mobile-browse-btn') as HTMLElement;
+  const queueContainer = document.getElementById('pdf-queue-container') as HTMLElement;
+  const queueList = document.getElementById('pdf-queue-list') as HTMLElement;
+  const queueCount = document.getElementById('pdf-queue-count') as HTMLElement;
+  const queueSize = document.getElementById('pdf-queue-size') as HTMLElement;
+  const addMoreBtn = document.getElementById('pdf-add-more-btn') as HTMLElement;
+  const clearAllBtn = document.getElementById('pdf-clear-all-btn') as HTMLElement;
+  const stripLangCheckbox = document.getElementById('pdf-strip-lang-checkbox') as HTMLInputElement;
+  const processBtn = document.getElementById('pdf-process-btn') as HTMLButtonElement;
+
+  const processingContainer = document.getElementById('pdf-processing-container') as HTMLElement;
+  const progressFill = document.getElementById('pdf-progress-fill') as HTMLElement;
+  const progressStatus = document.getElementById('pdf-progress-status') as HTMLElement;
+  const progressPercent = document.getElementById('pdf-progress-percent') as HTMLElement;
+  const cancelBtn = document.getElementById('pdf-cancel-btn') as HTMLButtonElement;
+
+  const resultsContainer = document.getElementById('pdf-results-container') as HTMLElement;
+  const resultsList = document.getElementById('pdf-results-list') as HTMLElement;
+  const resultsSummary = document.getElementById('pdf-results-summary') as HTMLElement;
+  const retryFailedBtn = document.getElementById('pdf-retry-failed-btn') as HTMLButtonElement;
+  const downloadZipBtn = document.getElementById('pdf-download-zip-btn') as HTMLButtonElement;
+  const resetBtn = document.getElementById('pdf-reset-btn') as HTMLButtonElement;
+
+  dropzone?.addEventListener('click', () => fileInput?.click());
+  mobileBrowseBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput?.click();
+  });
+  dropzone?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput?.click();
+    }
+  });
+  addMoreBtn?.addEventListener('click', () => fileInput?.click());
+
+  ['dragenter', 'dragover'].forEach((ev) => {
+    dropzone?.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#2563EB]', 'bg-blue-50/30', 'dark:bg-blue-950/20');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach((ev) => {
+    dropzone?.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#2563EB]', 'bg-blue-50/30', 'dark:bg-blue-950/20');
+    });
+  });
+
+  dropzone?.addEventListener('drop', (e: DragEvent) => {
+    if (e.dataTransfer?.files) {
+      handleFiles(Array.from(e.dataTransfer.files));
+    }
+  });
+
+  fileInput?.addEventListener('change', () => {
+    if (fileInput.files) {
+      handleFiles(Array.from(fileInput.files));
+      fileInput.value = '';
+    }
+  });
+
+  clearAllBtn?.addEventListener('click', () => {
+    queuedEntries = [];
+    queueList.innerHTML = '';
+    queueContainer.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    for (const item of processedItems) {
+      if (item.cleanedUrl) {
+        URL.revokeObjectURL(item.cleanedUrl);
+        activeUrls.delete(item.cleanedUrl);
+      }
+    }
+    if (pdfWorker) {
+      pdfWorker.terminate();
+      pdfWorker = null;
+    }
+    queuedEntries = [];
+    processedItems = [];
+    queueList.innerHTML = '';
+    resultsList.innerHTML = '';
+    resultsContainer.classList.add('hidden');
+    queueContainer.classList.add('hidden');
+    processingContainer.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  });
+
+  cancelBtn?.addEventListener('click', () => {
+    isCancelled = true;
+    cancelBtn.textContent = 'Cancelling…';
+    cancelBtn.disabled = true;
+  });
+
+  // Event delegation for card removal and signature acknowledgment without rebuilding full DOM
+  queueList?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement)?.closest('.remove-pdf-item') as HTMLElement | null;
+    if (!btn) return;
+    const entryId = btn.dataset.entryId;
+    if (!entryId) return;
+    const idx = queuedEntries.findIndex((item) => item.id === entryId);
+    if (idx === -1) return;
+    queuedEntries.splice(idx, 1);
+    queueList.querySelector(`[data-pdf-card-id="${entryId}"]`)?.remove();
+    if (queuedEntries.length === 0) {
+      queueContainer.classList.add('hidden');
+      dropzone.classList.remove('hidden');
+    } else {
+      updateQueueHeader();
+    }
+  });
+
+  queueList?.addEventListener('change', (e) => {
+    const chk = (e.target as HTMLElement)?.closest('.sig-confirm-checkbox') as HTMLInputElement | null;
+    if (!chk) return;
+    const entryId = chk.dataset.entryId;
+    const entry = queuedEntries.find((item) => item.id === entryId);
+    if (entry) {
+      entry.allowSignedModification = chk.checked;
+    }
+  });
+
+  async function handleFiles(files: File[]) {
+    if (isProcessing) return;
+    const validFiles = files.filter((f) => {
+      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
+        alert(`“${f.name}” is not a PDF file.`);
+        return false;
+      }
+      if (f.size > MAX_PDF_MB * 1024 * 1024) {
+        alert(`“${f.name}” exceeds the ${MAX_PDF_MB} MB browser limit.`);
+        return false;
+      }
+      return true;
+    });
+
+    if (validFiles.length === 0) return;
+
+    const remaining = MAX_PDF_QUEUE - queuedEntries.length;
+    if (remaining <= 0) {
+      alert(`Maximum queue limit reached (${MAX_PDF_QUEUE} PDFs).`);
+      return;
+    }
+
+    const newEntries: QueuedPdfEntry[] = validFiles.slice(0, remaining).map((file) => ({
+      id: `${file.name}-${file.size}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      file,
+      inspecting: true,
+      allowSignedModification: false
+    }));
+
+    queuedEntries.push(...newEntries);
+    dropzone.classList.add('hidden');
+    resultsContainer.classList.add('hidden');
+    queueContainer.classList.remove('hidden');
+
+    const frag = document.createDocumentFragment();
+    for (const entry of newEntries) {
+      const card = document.createElement('div');
+      card.dataset.pdfCardId = entry.id;
+      card.className = 'rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs dark:border-[#27272A] dark:bg-[#18181B] space-y-3';
+      renderCardContents(card, entry);
+      frag.appendChild(card);
+    }
+    queueList.appendChild(frag);
+    updateQueueHeader();
+
+    // Sequential inspection inside Web Worker updating only the single affected card
+    for (const entry of newEntries) {
+      if (!queuedEntries.some((q) => q.id === entry.id)) continue;
+      try {
+        const buffer = await entry.file.arrayBuffer();
+        const res = await runWorkerTask('inspect', buffer);
+        entry.inspecting = false;
+        if (res.ok && res.inspectResult) {
+          entry.summary = res.inspectResult;
+        }
+      } catch {
+        entry.inspecting = false;
+      }
+      const card = queueList.querySelector(`[data-pdf-card-id="${entry.id}"]`) as HTMLElement | null;
+      if (card) renderCardContents(card, entry);
+    }
+  }
+
+  function updateQueueHeader() {
+    const totalBytes = queuedEntries.reduce((acc, e) => acc + e.file.size, 0);
+    queueCount.textContent = `${queuedEntries.length} PDF${queuedEntries.length > 1 ? 's' : ''} queued`;
+    queueSize.textContent = `(${formatBytes(totalBytes)})`;
+  }
+
+  function renderCardContents(card: HTMLElement, entry: QueuedPdfEntry) {
+    const s = entry.summary;
+    let statusBadge = `<span class="rounded-full bg-neutral-100 px-2.5 py-0.5 font-mono text-xs text-[#71717A] dark:bg-neutral-800 dark:text-[#A1A1AA]">Inspecting…</span>`;
+    let metaPills = '';
+    let warningHtml = '';
+
+    if (!entry.inspecting && s) {
+      if (!s.inspected) {
+        statusBadge = `<span class="rounded-full bg-red-100 px-2.5 py-0.5 font-mono text-xs text-red-700 dark:bg-red-950/60 dark:text-red-300">${s.isEncrypted ? 'Encrypted / Locked' : 'Invalid PDF'}</span>`;
+        warningHtml = `<div class="rounded-lg border border-red-200 bg-red-50/70 p-2.5 text-xs text-red-700 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-300">${escapeHtml(s.inspectionError || 'Cannot inspect PDF.')}</div>`;
+      } else {
+        statusBadge = `<span class="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-xs text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">PDF ${s.pdfVersion || ''} &bull; ${s.pageCount} pg &bull; ${s.detectedFieldsCount} metadata item(s)</span>`;
+
+        const tags: string[] = [];
+        if (s.author) tags.push(`Author: ${truncate(s.author, 20)}`);
+        if (s.title) tags.push(`Title: ${truncate(s.title, 20)}`);
+        if (s.creator) tags.push(`Creator: ${truncate(s.creator, 20)}`);
+        if (s.producer) tags.push(`Producer: ${truncate(s.producer, 20)}`);
+        if (s.hasXmpMetadata) tags.push('XMP Stream');
+        if (s.hasAttachments) tags.push(`Attachments (${s.attachmentNames.length || 'Yes'})`);
+        if (s.hasForms) tags.push(`Forms (${s.formFieldCount})`);
+        if (s.incrementalUpdateCount > 0) tags.push(`${s.incrementalUpdateCount} Incremental Update(s)`);
+
+        if (tags.length > 0) {
+          metaPills = `<div class="flex flex-wrap gap-1.5">${tags
+            .map(
+              (t) =>
+                `<span class="rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-mono text-[#71717A] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]">${escapeHtml(t)}</span>`
+            )
+            .join('')}</div>`;
+        } else {
+          metaPills = `<p class="text-xs text-[#71717A] dark:text-[#A1A1AA]">No descriptive metadata detected in Info or XMP.</p>`;
+        }
+
+        if (s.isDigitallySigned) {
+          warningHtml = `
+            <div class="rounded-lg border border-amber-300 bg-amber-50/80 p-3 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200 space-y-2">
+              <p class="font-semibold">Digital Signature Detected (${s.signatureCount})</p>
+              <p>Modifying a digitally signed PDF will invalidate its cryptographic signature. Confirm below only if you intentionally want to strip metadata and break the signature.</p>
+              <label class="inline-flex items-center gap-2 font-medium cursor-pointer">
+                <input type="checkbox" class="sig-confirm-checkbox h-4 w-4 rounded border-amber-400" data-entry-id="${entry.id}" ${entry.allowSignedModification ? 'checked' : ''} />
+                <span>Acknowledge signature invalidation &amp; allow cleaning</span>
+              </label>
+            </div>
+          `;
+        }
+      }
+    }
+
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="truncate text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]" title="${escapeHtml(entry.file.name)}">
+              ${escapeHtml(entry.file.name)}
+            </p>
+            ${statusBadge}
+          </div>
+          <p class="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            ${formatBytes(entry.file.size)}
+          </p>
+        </div>
+        <button
+          type="button"
+          data-entry-id="${entry.id}"
+          class="remove-pdf-item flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#71717A] hover:bg-neutral-100 hover:text-red-600 dark:text-[#A1A1AA] dark:hover:bg-neutral-800 cursor-pointer"
+          aria-label="Remove ${escapeHtml(entry.file.name)}"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      ${metaPills}
+      ${warningHtml}
+    `;
+  }
+
+  async function processEntries(entriesToRun: QueuedPdfEntry[], appendToExisting = false) {
+    if (isProcessing || entriesToRun.length === 0) return;
+
+    isProcessing = true;
+    processBtn.disabled = true;
+    isCancelled = false;
+    cancelBtn.textContent = 'Cancel Processing';
+    cancelBtn.disabled = false;
+
+    queueContainer.classList.add('hidden');
+    resultsContainer.classList.add('hidden');
+    processingContainer.classList.remove('hidden');
+
+    if (!appendToExisting) {
+      for (const item of processedItems) {
+        if (item.cleanedUrl) {
+          URL.revokeObjectURL(item.cleanedUrl);
+          activeUrls.delete(item.cleanedUrl);
+        }
+      }
+      processedItems = [];
+    }
+
+    const stripLanguage = !!stripLangCheckbox?.checked;
+    const total = entriesToRun.length;
+
+    try {
+      for (let i = 0; i < total; i++) {
+        if (isCancelled) {
+          progressStatus.textContent = 'Processing cancelled by user.';
+          break;
+        }
+
+        const entry = entriesToRun[i];
+        const pct = Math.round((i / total) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressPercent.textContent = `${pct}%`;
+        progressStatus.textContent = `Cleaning ${i + 1} of ${total}: ${entry.file.name}…`;
+
+        try {
+          const buffer = await entry.file.arrayBuffer();
+          const res = await runWorkerTask('clean', buffer, {
+            allowSignedModification: entry.allowSignedModification,
+            stripLanguage
+          });
+
+          if (!res.ok || !res.cleanResult) {
+            throw new Error(res.error || 'Failed to clean PDF metadata.');
+          }
+
+          const { cleanedBytes, before, after, verification } = res.cleanResult;
+          const cleanedBlob = new Blob([cleanedBytes as BlobPart], { type: 'application/pdf' });
+          const cleanedUrl = URL.createObjectURL(cleanedBlob);
+          activeUrls.add(cleanedUrl);
+
+          const item: ProcessedPdfItem = {
+            id: entry.id,
+            file: entry.file,
+            name: entry.file.name,
+            originalSize: entry.file.size,
+            cleanedSize: cleanedBlob.size,
+            cleanedBlob,
+            cleanedUrl,
+            status: 'verified_success',
+            beforeMetadata: before,
+            afterMetadata: after,
+            verification
+          };
+
+          replaceOrPushProcessed(item);
+        } catch (err: any) {
+          const rawErr = String(err?.message || 'Processing failed.');
+          const cleanMsg = rawErr.replace(/^SIGNATURE_GUARD:\s*/, '');
+          const item: ProcessedPdfItem = {
+            id: entry.id,
+            file: entry.file,
+            name: entry.file.name,
+            originalSize: entry.file.size,
+            cleanedSize: 0,
+            status: 'error',
+            errorMessage: cleanMsg,
+            beforeMetadata: entry.summary || {
+              pageCount: 0,
+              customInfoKeys: {},
+              hasInfoDict: false,
+              hasXmpMetadata: false,
+              xmpSummary: {},
+              xmpStreamCount: 0,
+              hasPieceInfo: false,
+              isEncrypted: false,
+              isDigitallySigned: false,
+              signatureCount: 0,
+              hasForms: false,
+              formFieldCount: 0,
+              hasAttachments: false,
+              attachmentNames: [],
+              hasAnnotations: false,
+              annotationCount: 0,
+              isPortfolio: false,
+              hasEmbeddedImages: false,
+              embeddedImageCount: 0,
+              incrementalUpdateCount: 0,
+              inspected: false,
+              detectedFieldsCount: 0
+            }
+          };
+          replaceOrPushProcessed(item);
+        }
+      }
+
+      progressFill.style.width = '100%';
+      progressPercent.textContent = '100%';
+      progressStatus.textContent = isCancelled ? 'Cancelled.' : 'Complete!';
+
+      await new Promise((r) => setTimeout(r, 120));
+      processingContainer.classList.add('hidden');
+      renderResults();
+    } finally {
+      // Terminate worker after batch completion to release pdf-lib heap cleanly
+      if (pdfWorker) {
+        pdfWorker.terminate();
+        pdfWorker = null;
+      }
+      isProcessing = false;
+      processBtn.disabled = false;
+    }
+  }
+
+  function replaceOrPushProcessed(item: ProcessedPdfItem) {
+    const idx = processedItems.findIndex((p) => p.id === item.id);
+    if (idx !== -1) {
+      const oldUrl = processedItems[idx].cleanedUrl;
+      if (oldUrl && oldUrl !== item.cleanedUrl) {
+        URL.revokeObjectURL(oldUrl);
+        activeUrls.delete(oldUrl);
+      }
+      processedItems[idx] = item;
+    } else {
+      processedItems.push(item);
+    }
+  }
+
+  processBtn?.addEventListener('click', () => {
+    processEntries(queuedEntries, false);
+  });
+
+  retryFailedBtn?.addEventListener('click', () => {
+    const failedIds = new Set(
+      processedItems.filter((p) => p.status === 'error').map((p) => p.id)
+    );
+    const failedEntries = queuedEntries.filter((e) => failedIds.has(e.id));
+    if (failedEntries.length > 0) {
+      processEntries(failedEntries, true);
+    }
+  });
+
+  function renderResults() {
+    resultsContainer.classList.remove('hidden');
+    const successful = processedItems.filter((i) => i.status === 'verified_success');
+    const failed = processedItems.filter((i) => i.status === 'error');
+
+    resultsSummary.textContent = `${successful.length} of ${processedItems.length} PDF(s) cleaned and independently verified.`;
+
+    if (failed.length > 0) {
+      retryFailedBtn.classList.remove('hidden');
+    } else {
+      retryFailedBtn.classList.add('hidden');
+    }
+
+    if (successful.length === 0) {
+      downloadZipBtn.classList.add('hidden');
+    } else {
+      downloadZipBtn.classList.remove('hidden');
+    }
+
+    resultsList.innerHTML = '';
+
+    processedItems.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs dark:border-[#27272A] dark:bg-[#18181B]';
+
+      if (item.status === 'error') {
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-100 text-red-600 dark:bg-red-950/40 dark:text-red-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-red-600 dark:text-red-400">${escapeHtml(item.name)}</p>
+                <p class="mt-0.5 text-xs text-[#71717A] dark:text-[#A1A1AA]">${escapeHtml(item.errorMessage || 'Processing failed.')}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        resultsList.appendChild(card);
+        return;
+      }
+
+      const v = item.verification!;
+      const cleanName = getCleanedFilename(item.name);
+
+      const statusBadge = v.isVerifiedClean
+        ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">✓ Verified Clean</span>`
+        : `<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Partial Clean (See Notes)</span>`;
+
+      const limitationsHtml =
+        v.limitations.length > 0
+          ? `<div class="mt-4 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-200">
+              <p class="font-semibold mb-1">Important Verification Notes &amp; Limitations:</p>
+              <ul class="list-disc pl-4 space-y-1">
+                ${v.limitations.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}
+              </ul>
+            </div>`
+          : '';
+
+      card.innerHTML = `
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E4E4E7] pb-4 dark:border-[#27272A]">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="truncate text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]" title="${escapeHtml(item.name)}">
+                ${escapeHtml(item.name)}
+              </span>
+              ${statusBadge}
+            </div>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              ${formatBytes(item.originalSize)} &rarr; <span class="font-medium text-[#09090B] dark:text-[#FAFAFA]">${formatBytes(item.cleanedSize)}</span>
+              <span class="mx-1">&bull;</span>
+              <span class="font-mono text-xs text-[#2563EB] dark:text-blue-400">
+                PDF ${item.afterMetadata?.pdfVersion || ''} &bull; ${item.afterMetadata?.pageCount || 0} Page(s) Preserved
+              </span>
+            </p>
+          </div>
+          <a
+            href="${item.cleanedUrl}"
+            download="${escapeHtml(cleanName)}"
+            class="flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] w-full sm:w-auto"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Download PDF
+          </a>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[540px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#E4E4E7] text-xs font-mono font-semibold uppercase tracking-wider text-[#71717A] dark:border-[#27272A] dark:text-[#A1A1AA]">
+                <th class="py-2.5 font-semibold">Metadata / Structure Field</th>
+                <th class="py-2.5 font-semibold">Original PDF</th>
+                <th class="py-2.5 font-semibold">Cleaned PDF</th>
+                <th class="py-2.5 text-right font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
+              ${v.rows
+                .map((r) => {
+                  let badge = 'text-emerald-600 dark:text-emerald-400';
+                  let label = '✓ Clean';
+                  if (r.status === 'removed') {
+                    badge = 'text-emerald-600 dark:text-emerald-400';
+                    label = '✓ Removed';
+                  } else if (r.status === 'retained') {
+                    badge = 'text-blue-600 dark:text-blue-400';
+                    label = 'Retained';
+                  } else if (r.status === 'unsupported') {
+                    badge = 'text-amber-600 dark:text-amber-400';
+                    label = 'Unverified';
+                  } else if (r.status === 'warning') {
+                    badge = 'text-red-600 dark:text-red-400';
+                    label = 'Warning';
+                  }
+                  return `
+                    <tr class="text-sm">
+                      <td class="py-2.5 font-medium text-[#09090B] dark:text-[#FAFAFA]">${escapeHtml(r.field)}</td>
+                      <td class="py-2.5 text-[#71717A] dark:text-[#A1A1AA]">${escapeHtml(r.original)}</td>
+                      <td class="py-2.5 font-medium text-[#09090B] dark:text-[#FAFAFA]">${escapeHtml(r.cleaned)}</td>
+                      <td class="py-2.5 text-right font-mono text-xs font-medium ${badge}">${label}</td>
+                    </tr>
+                  `;
+                })
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        ${limitationsHtml}
+      `;
+
+      resultsList.appendChild(card);
+    });
+  }
+
+  downloadZipBtn?.addEventListener('click', async () => {
+    try {
+      downloadZipBtn.disabled = true;
+      const orig = downloadZipBtn.innerHTML;
+      downloadZipBtn.textContent = 'Packing ZIP…';
+
+      const { downloadEntriesAsZip } = await import('../../lib/zip/download-zip');
+      const entries = processedItems
+        .filter((i) => i.status === 'verified_success' && i.cleanedBlob)
+        .map((i) => ({ name: i.name, blob: i.cleanedBlob! }));
+
+      await downloadEntriesAsZip(
+        entries,
+        'pdf-metadata-cleaned',
+        (pct) => {
+          downloadZipBtn.textContent = `Packing ZIP (${pct}%)…`;
+        },
+        'DEFLATE'
+      );
+
+      downloadZipBtn.innerHTML = orig;
+      downloadZipBtn.disabled = false;
+    } catch (err: any) {
+      alert(err?.message || 'Failed to generate ZIP archive.');
+      downloadZipBtn.disabled = false;
+    }
+  });
+
+  function truncate(s: string, len: number): string {
+    return s.length > len ? `${s.slice(0, len - 1)}…` : s;
+  }
+
+  function escapeHtml(str: string): string {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>

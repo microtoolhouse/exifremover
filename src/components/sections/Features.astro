@@ -1,0 +1,87 @@
+---
+// Key Features Grid with hairline cards
+const features = [
+  {
+    title: '100% In-Browser Privacy',
+    description: 'Unlike conventional converters that upload your photos to remote servers, our engine parses image binaries entirely on your device. Your photos never touch a network socket.',
+    icon: 'shield',
+    badge: 'Device Local'
+  },
+  {
+    title: 'Lossless Binary Stripping',
+    description: 'We directly parse and remove JPEG APP1/APP13 segments, PNG metadata chunks, and WebP RIFF headers without decoding or recompressing pixel data. 100% original visual fidelity preserved.',
+    icon: 'cpu',
+    badge: '0% Quality Loss'
+  },
+  {
+    title: 'Independent Verification',
+    description: 'Every processed file is re-scanned with an independent metadata reader before download. We verify that GPS coordinates, camera serials, and timestamps are completely erased.',
+    icon: 'check',
+    badge: 'Audit Verified'
+  },
+  {
+    title: 'Fast Batch Processing & ZIP',
+    description: 'Select dozens of photos at once. Clean entire photo albums in seconds with asynchronous microtask execution, then download all cleaned files bundled in a single ZIP archive.',
+    icon: 'archive',
+    badge: 'Batch Ready'
+  }
+];
+---
+
+<section class="py-12 border-t border-[#E4E4E7] dark:border-[#27272A]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Engineering Precision
+      </span>
+      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl dark:text-[#FAFAFA]">
+        Why Choose Our In-Browser Metadata Engine?
+      </h2>
+      <p class="mt-3 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        Built for photographers, privacy advocates, journalists, and everyday internet users who require absolute confidence that their photo data remains confidential.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((f) => (
+        <div class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 shadow-xs transition-transform hover:-translate-y-0.5 dark:border-[#27272A] dark:bg-[#18181B]">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] text-[#09090B] dark:bg-[#09090B] dark:border-[#27272A] dark:text-[#FAFAFA]">
+                {f.icon === 'shield' && (
+                  <svg class="h-5 w-5 text-[#2563EB] dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                )}
+                {f.icon === 'cpu' && (
+                  <svg class="h-5 w-5 text-indigo-500 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                  </svg>
+                )}
+                {f.icon === 'check' && (
+                  <svg class="h-5 w-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                )}
+                {f.icon === 'archive' && (
+                  <svg class="h-5 w-5 text-[#2563EB] dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                  </svg>
+                )}
+              </div>
+              <span class="rounded-full border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-0.5 font-mono text-xs text-[#71717A] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]">
+                {f.badge}
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+              {f.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              {f.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Guides', url: '/guides/' },
+  { name: 'Remove GPS Location', url: '/guides/how-to-remove-gps-location-from-photos/' }
+];
+
+const title = 'How to Remove GPS Location from Photos: Complete OS & Web Guide';
+const description = 'Step-by-step tutorial on removing GPS coordinates from pictures on iPhone, Android, Windows 11, Mac, and online using lossless browser tools.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  'headline': title,
+  'description': description,
+  'url': 'https://exifremoveronline.com/guides/how-to-remove-gps-location-from-photos/',
+  'datePublished': '2024-06-10T08:00:00Z',
+  'dateModified': '2024-11-20T10:00:00Z',
+  'author': {
+    '@type': 'Organization',
+    'name': 'EXIF Remover Online Engineering Team'
+  }
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="https://exifremoveronline.com/guides/how-to-remove-gps-location-from-photos/"
+  ogType="article"
+  ogImage="https://exifremoveronline.com/og/og-guides.png"
+  ogImageAlt="How to Remove GPS Location from Photos - Tutorial"
+  schema={articleSchema}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Privacy Tutorial &bull; 7 min read
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        How to Remove GPS Location from Photos (All Devices)
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Practical, tested instructions for stripping geographic geotags from pictures on iPhone, Android, Windows, Mac, and online.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 1: Online Batch Removal (Fastest &amp; Lossless)
+        </h2>
+        <p>
+          If you have multiple photos or need to ensure 100% of camera serials and GPS tags are eliminated without recompression:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open <a href="/#tool" class="text-[#2563EB] underline dark:text-blue-400">EXIF Remover Online</a> on desktop or mobile.</li>
+          <li>Drag and drop your photos into the processing area.</li>
+          <li>Click <strong>Remove EXIF &amp; Metadata</strong>.</li>
+          <li>Review the before-and-after verification report confirming GPS coordinates are 100% stripped.</li>
+          <li>Download your cleaned photos individually or as an organized ZIP archive.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 2: Remove GPS on iPhone (iOS 16, 17 &amp; 18)
+        </h2>
+        <p>
+          Apple allows you to adjust or delete location tags directly from the Photos app:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open the <strong>Photos</strong> app on your iPhone.</li>
+          <li>Tap the photo you want to clean, then swipe up or tap the <strong>(i)</strong> Info button.</li>
+          <li>Under the map preview, tap <strong>Adjust</strong>.</li>
+          <li>Tap <strong>No Location</strong>. The geotag is now removed from that specific photo entry.</li>
+        </ol>
+        <div class="rounded-lg border border-amber-200 bg-amber-50/50 p-4 dark:border-amber-950/40 dark:bg-amber-950/20">
+          <p class="text-xs text-amber-900 dark:text-amber-200">
+            <strong>Important Tip:</strong> To stop your iPhone camera from recording GPS data in future photos: Go to <strong>Settings</strong> &rarr; <strong>Privacy &amp; Security</strong> &rarr; <strong>Location Services</strong> &rarr; <strong>Camera</strong> &rarr; select <strong>Never</strong>.
+          </p>
+        </div>
+      </section>
+
+      <AdSlot slotId="guide-middle-2" format="in-article" />
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 3: Remove GPS on Android (Google Photos)
+        </h2>
+        <p>
+          On Google Pixel, Samsung Galaxy, and other modern Android phones:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open <strong>Google Photos</strong>.</li>
+          <li>Open the photo and tap the three-dot menu icon in the upper right.</li>
+          <li>Under the location map section, tap the pencil (Edit) icon.</li>
+          <li>Select <strong>Remove Location</strong>.</li>
+        </ol>
+        <p>
+          To disable location tagging on future Android shots: Open your Camera app &rarr; tap the Settings gear &rarr; toggle off <strong>Location tags</strong> or <strong>Save location</strong>.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 4: Windows 10 &amp; 11 File Properties
+        </h2>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Right-click the image file in Windows Explorer &rarr; select <strong>Properties</strong>.</li>
+          <li>Click the <strong>Details</strong> tab.</li>
+          <li>Click the link at the bottom: <strong>Remove Properties and Personal Information</strong>.</li>
+          <li>Choose <em>“Create a copy with all possible properties removed”</em> or select GPS tags individually &rarr; click <strong>OK</strong>.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 5: macOS Finder
+        </h2>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Double-click the image to open it in <strong>Preview</strong>.</li>
+          <li>Press <kbd class="rounded border border-[#E4E4E7] bg-neutral-100 px-1 py-0.5 font-mono text-xs dark:border-[#27272A] dark:bg-neutral-800">⌘ + I</kbd> to open the Inspector window.</li>
+          <li>Click the <strong>GPS</strong> tab.</li>
+          <li>Click <strong>Remove Location Info</strong> at the bottom.</li>
+        </ol>
+      </section>
+
+      <!-- CTA -->
+      <div class="mt-12 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Want to Clean Dozens of Photos at Once?
+        </h3>
+        <p class="mt-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Batch strip GPS coordinates, camera specs, and timestamps with zero software installation.
+        </p>
+        <div class="mt-4">
+          <a
+            href="/remove-gps-data-from-photos/"
+            class="inline-flex rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+          >
+            Launch GPS Geotag Remover
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>

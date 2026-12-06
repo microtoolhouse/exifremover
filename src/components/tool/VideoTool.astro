@@ -1,0 +1,936 @@
+---
+// Video Metadata Remover - Streaming Client-Side Container Scrubber (MP4, MOV, MKV, WebM, AVI)
+---
+
+<div id="video-tool" class="relative mx-auto w-full max-w-4xl scroll-mt-20">
+  <div class="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-8 dark:border-[#27272A] dark:bg-[#18181B] min-h-[390px]">
+    
+    <!-- Verified Badge Header -->
+    <div class="mb-6 flex items-center border-b border-[#E4E4E7] pb-4 dark:border-[#27272A]">
+      <div class="inline-flex items-center gap-2">
+        <svg class="h-5 w-5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+        </svg>
+        <span class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Erase Video Metadata
+        </span>
+      </div>
+    </div>
+
+    <!-- Configurable File Size Guardrail Bar -->
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-2 text-xs text-[#71717A] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]">
+      <span>Streaming Blob slice processing keeps memory low without server uploads.</span>
+      <label class="inline-flex items-center gap-2 font-medium text-[#09090B] dark:text-[#FAFAFA]">
+        <span>Max File Size Limit:</span>
+        <select
+          id="video-size-limit-select"
+          class="rounded-md border border-[#E4E4E7] bg-white px-2 py-1 text-xs font-mono text-[#09090B] focus:outline-none focus:ring-2 focus:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
+        >
+          <option value="250">250 MB (Mobile Safe)</option>
+          <option value="500" selected>500 MB (Recommended)</option>
+          <option value="1024">1 GB (Desktop)</option>
+          <option value="2048">2 GB (High RAM Desktop)</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input
+      type="file"
+      id="video-file-input"
+      multiple
+      accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/x-msvideo,.mp4,.m4v,.mov,.mkv,.webm,.avi"
+      class="sr-only"
+      aria-label="Upload video files to inspect and remove metadata"
+    />
+
+    <!-- STATE 1: DROPZONE -->
+    <div
+      id="video-dropzone"
+      tabindex="0"
+      role="button"
+      aria-label="Drag and drop video files here, or press enter to browse files"
+      class="group relative flex min-h-[290px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E4E4E7] bg-[#FAFAFA] p-6 sm:p-8 text-center transition-colors hover:border-[#2563EB] hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#09090B]/60 dark:hover:border-[#2563EB] dark:hover:bg-blue-950/20"
+      style="contain: layout;"
+    >
+      <div class="mb-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FFFFFF] text-[#09090B] shadow-xs transition-transform duration-200 group-hover:scale-105 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+        <svg class="h-7 w-7 text-[#71717A] group-hover:text-[#2563EB] dark:text-[#A1A1AA] dark:group-hover:text-[#2563EB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <h2 class="text-lg font-semibold tracking-tight text-[#09090B] sm:text-xl dark:text-[#FAFAFA]">
+        Drag &amp; drop videos here, or <span class="text-[#2563EB] underline decoration-1 underline-offset-4 dark:text-blue-400">browse files</span>
+      </h2>
+      <p class="mt-2 max-w-lg text-sm sm:text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Inspect codecs, resolution, and frame rate while stripping GPS location, creation dates, encoder strings, and descriptive container tags without re-encoding.
+      </p>
+
+      <button
+        type="button"
+        id="video-mobile-browse-btn"
+        class="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] sm:hidden"
+      >
+        Select Videos from Device
+      </button>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">MP4 / M4V</span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">MOV (QuickTime)</span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">MKV (Matroska)</span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">WebM</span>
+        <span class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">AVI</span>
+      </div>
+
+      <div class="mt-4 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        Sequential batch processing up to 20 videos &bull; 100% private in browser
+      </div>
+    </div>
+
+    <!-- STATE 2: VIDEO QUEUE & PRE-CLEAN INSPECTION -->
+    <div id="video-queue-container" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3.5 dark:border-[#27272A] dark:bg-[#09090B]">
+        <div>
+          <span id="video-queue-count" class="font-semibold text-base text-[#09090B] dark:text-[#FAFAFA]">0 videos queued</span>
+          <span id="video-queue-size" class="ml-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">(0 MB)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="video-add-more-btn"
+            type="button"
+            class="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-[#09090B] transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-neutral-800 cursor-pointer"
+          >
+            + Add More Videos
+          </button>
+          <button
+            id="video-clear-all-btn"
+            type="button"
+            class="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-red-400 dark:hover:bg-red-950/20 cursor-pointer"
+          >
+            Clear Queue
+          </button>
+        </div>
+      </div>
+
+      <!-- Large Batch Memory Warning Banner -->
+      <div id="video-large-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50/80 p-3.5 text-xs sm:text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
+        <strong>Large Video Notice:</strong> Your queue exceeds 200 MB. Videos are processed sequentially using streaming Blob slices to safeguard browser memory, though exporting oversized batches as a single ZIP can consume extra RAM—individual file downloads are recommended for large files.
+      </div>
+
+      <div id="video-queue-list" class="space-y-3 max-h-[480px] overflow-y-auto pr-1">
+      </div>
+
+      <div class="flex flex-col items-center justify-end gap-3 border-t border-[#E4E4E7] pt-4 sm:flex-row dark:border-[#27272A]">
+        <button
+          id="video-process-btn"
+          type="button"
+          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#2563EB] px-7 py-3.5 text-base font-semibold text-white shadow-md transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer disabled:opacity-50"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          Remove Video Metadata
+        </button>
+      </div>
+    </div>
+
+    <!-- STATE 3: PROCESSING OVERLAY -->
+    <div id="video-processing-container" class="hidden py-8 text-center" style="contain: layout;">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+        <svg class="h-7 w-7 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+      <h3 class="mt-4 text-lg font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+        Scrubbing video container metadata locally…
+      </h3>
+      <p class="mt-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        Preserving encoded video/audio bitstreams without re-encoding…
+      </p>
+
+      <div class="mx-auto mt-6 max-w-md">
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#E4E4E7] dark:bg-[#27272A]">
+          <div id="video-progress-fill" class="h-full w-0 bg-[#2563EB] transition-[width] duration-200"></div>
+        </div>
+        <div class="mt-2 flex justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+          <span id="video-progress-status">Starting…</span>
+          <span id="video-progress-percent">0%</span>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button
+          type="button"
+          id="video-cancel-btn"
+          class="rounded-full border border-[#E4E4E7] bg-white px-5 py-2 text-xs font-medium text-neutral-600 hover:bg-neutral-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-neutral-400 dark:hover:text-red-400 cursor-pointer"
+        >
+          Cancel Batch
+        </button>
+      </div>
+    </div>
+
+    <!-- STATE 4: COMPLETED RESULTS & INDEPENDENT VERIFICATION -->
+    <div id="video-results-container" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-semibold text-emerald-900 dark:text-emerald-200">
+              Video Metadata Cleaned &amp; Container Verified
+            </h3>
+            <p id="video-results-summary" class="text-sm text-emerald-700 dark:text-emerald-400">
+              Original video &amp; audio streams preserved directly in your browser.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="video-retry-failed-btn"
+            type="button"
+            class="hidden rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 cursor-pointer"
+          >
+            Retry Failed
+          </button>
+          <button
+            id="video-download-zip-btn"
+            type="button"
+            class="flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download All (ZIP)
+          </button>
+          <button
+            id="video-reset-btn"
+            type="button"
+            class="rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#09090B] transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-neutral-800 cursor-pointer"
+          >
+            Clean More Videos
+          </button>
+        </div>
+      </div>
+
+      <div id="video-results-list" class="space-y-4">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { formatBytes, getCleanedFilename } from '../../lib/utils/format';
+  import type { VideoMetadataSummary, ProcessedVideoItem } from '../../lib/video/types';
+  import type { VideoWorkerResponse } from '../../lib/video/video-worker';
+
+  interface QueuedVideoEntry {
+    id: string;
+    file: File;
+    inspecting: boolean;
+    summary?: VideoMetadataSummary;
+  }
+
+  let queuedEntries: QueuedVideoEntry[] = [];
+  let processedItems: ProcessedVideoItem[] = [];
+  const activeUrls = new Set<string>();
+  let videoWorker: Worker | null = null;
+  let isProcessing = false;
+  let isCancelled = false;
+
+  const MAX_VIDEO_QUEUE = 20;
+
+  function getMaxFileSizeBytes(): number {
+    const sel = document.getElementById('video-size-limit-select') as HTMLSelectElement;
+    const mb = parseInt(sel?.value || '500', 10);
+    return mb * 1024 * 1024;
+  }
+
+  // Lazy-load Web Worker only upon upload/processing
+  function getVideoWorker(): Worker {
+    if (!videoWorker) {
+      videoWorker = new Worker(new URL('../../lib/video/video-worker.ts', import.meta.url), {
+        type: 'module'
+      });
+    }
+    return videoWorker;
+  }
+
+  function runVideoWorkerTask(
+    action: 'inspect' | 'clean',
+    file: Blob
+  ): Promise<VideoWorkerResponse> {
+    return new Promise((resolve, reject) => {
+      const worker = getVideoWorker();
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+      const onMsg = (e: MessageEvent<VideoWorkerResponse>) => {
+        if (e.data.id !== id) return;
+        cleanup();
+        resolve(e.data);
+      };
+
+      const onErr = (err: ErrorEvent) => {
+        cleanup();
+        reject(new Error(err.message || 'Video Web Worker failed.'));
+      };
+
+      function cleanup() {
+        worker.removeEventListener('message', onMsg);
+        worker.removeEventListener('error', onErr);
+      }
+
+      worker.addEventListener('message', onMsg);
+      worker.addEventListener('error', onErr);
+      worker.postMessage({ id, action, file });
+    });
+  }
+
+  function releaseAllPreviewVideos() {
+    document.querySelectorAll('#video-results-list video').forEach((v) => {
+      const video = v as HTMLVideoElement;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+  }
+
+  function cleanupMemory() {
+    releaseAllPreviewVideos();
+    for (const url of activeUrls) {
+      URL.revokeObjectURL(url);
+    }
+    activeUrls.clear();
+    if (videoWorker) {
+      videoWorker.terminate();
+      videoWorker = null;
+    }
+  }
+
+  window.addEventListener('pagehide', cleanupMemory, { passive: true });
+
+  // DOM References
+  const sizeLimitSelect = document.getElementById('video-size-limit-select') as HTMLSelectElement;
+  const fileInput = document.getElementById('video-file-input') as HTMLInputElement;
+  const dropzone = document.getElementById('video-dropzone') as HTMLElement;
+  const mobileBrowseBtn = document.getElementById('video-mobile-browse-btn') as HTMLElement;
+  const queueContainer = document.getElementById('video-queue-container') as HTMLElement;
+  const queueList = document.getElementById('video-queue-list') as HTMLElement;
+  const queueCount = document.getElementById('video-queue-count') as HTMLElement;
+  const queueSize = document.getElementById('video-queue-size') as HTMLElement;
+  const largeWarning = document.getElementById('video-large-warning') as HTMLElement;
+  const addMoreBtn = document.getElementById('video-add-more-btn') as HTMLElement;
+  const clearAllBtn = document.getElementById('video-clear-all-btn') as HTMLElement;
+  const processBtn = document.getElementById('video-process-btn') as HTMLButtonElement;
+
+  const processingContainer = document.getElementById('video-processing-container') as HTMLElement;
+  const progressFill = document.getElementById('video-progress-fill') as HTMLElement;
+  const progressStatus = document.getElementById('video-progress-status') as HTMLElement;
+  const progressPercent = document.getElementById('video-progress-percent') as HTMLElement;
+  const cancelBtn = document.getElementById('video-cancel-btn') as HTMLButtonElement;
+
+  const resultsContainer = document.getElementById('video-results-container') as HTMLElement;
+  const resultsList = document.getElementById('video-results-list') as HTMLElement;
+  const resultsSummary = document.getElementById('video-results-summary') as HTMLElement;
+  const retryFailedBtn = document.getElementById('video-retry-failed-btn') as HTMLButtonElement;
+  const downloadZipBtn = document.getElementById('video-download-zip-btn') as HTMLButtonElement;
+  const resetBtn = document.getElementById('video-reset-btn') as HTMLButtonElement;
+
+  // Responsive mobile default: 250 MB if narrow viewport
+  if (window.innerWidth < 640 && sizeLimitSelect) {
+    sizeLimitSelect.value = '250';
+  }
+
+  dropzone?.addEventListener('click', () => fileInput?.click());
+  mobileBrowseBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput?.click();
+  });
+  dropzone?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput?.click();
+    }
+  });
+  addMoreBtn?.addEventListener('click', () => fileInput?.click());
+
+  ['dragenter', 'dragover'].forEach((ev) => {
+    dropzone?.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#2563EB]', 'bg-blue-50/30', 'dark:bg-blue-950/20');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach((ev) => {
+    dropzone?.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#2563EB]', 'bg-blue-50/30', 'dark:bg-blue-950/20');
+    });
+  });
+
+  dropzone?.addEventListener('drop', (e: DragEvent) => {
+    if (e.dataTransfer?.files) {
+      handleFiles(Array.from(e.dataTransfer.files));
+    }
+  });
+
+  fileInput?.addEventListener('change', () => {
+    if (fileInput.files) {
+      handleFiles(Array.from(fileInput.files));
+      fileInput.value = '';
+    }
+  });
+
+  clearAllBtn?.addEventListener('click', () => {
+    queuedEntries = [];
+    queueList.innerHTML = '';
+    queueContainer.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    releaseAllPreviewVideos();
+    for (const item of processedItems) {
+      if (item.cleanedUrl) {
+        URL.revokeObjectURL(item.cleanedUrl);
+        activeUrls.delete(item.cleanedUrl);
+      }
+    }
+    if (videoWorker) {
+      videoWorker.terminate();
+      videoWorker = null;
+    }
+    queuedEntries = [];
+    processedItems = [];
+    queueList.innerHTML = '';
+    resultsList.innerHTML = '';
+    resultsContainer.classList.add('hidden');
+    queueContainer.classList.add('hidden');
+    processingContainer.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  });
+
+  cancelBtn?.addEventListener('click', () => {
+    isCancelled = true;
+    cancelBtn.textContent = 'Cancelling…';
+    cancelBtn.disabled = true;
+  });
+
+  // Event delegation for video card removal without rebuilding queue list
+  queueList?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement)?.closest('.remove-video-item') as HTMLElement | null;
+    if (!btn) return;
+    const entryId = btn.dataset.entryId;
+    if (!entryId) return;
+    const idx = queuedEntries.findIndex((item) => item.id === entryId);
+    if (idx === -1) return;
+    queuedEntries.splice(idx, 1);
+    queueList.querySelector(`[data-video-card-id="${entryId}"]`)?.remove();
+    if (queuedEntries.length === 0) {
+      queueContainer.classList.add('hidden');
+      dropzone.classList.remove('hidden');
+    } else {
+      updateQueueHeader();
+    }
+  });
+
+  async function handleFiles(files: File[]) {
+    if (isProcessing) return;
+    const maxBytes = getMaxFileSizeBytes();
+    const maxMb = Math.round(maxBytes / (1024 * 1024));
+    const validExt = /\.(mp4|m4v|mov|mkv|webm|avi)$/i;
+
+    const validFiles = files.filter((f) => {
+      if (!validExt.test(f.name) && !f.type.startsWith('video/')) {
+        alert(`“${f.name}” is not a supported video container. Supported: MP4, MOV, MKV, WebM, AVI.`);
+        return false;
+      }
+      if (f.size > maxBytes) {
+        alert(`“${f.name}” (${formatBytes(f.size)}) exceeds the configured ${maxMb} MB limit. Increase the limit selector if your device has sufficient RAM.`);
+        return false;
+      }
+      return true;
+    });
+
+    if (validFiles.length === 0) return;
+
+    const remaining = MAX_VIDEO_QUEUE - queuedEntries.length;
+    if (remaining <= 0) {
+      alert(`Maximum queue limit reached (${MAX_VIDEO_QUEUE} videos).`);
+      return;
+    }
+
+    const newEntries: QueuedVideoEntry[] = validFiles.slice(0, remaining).map((file) => ({
+      id: `${file.name}-${file.size}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      file,
+      inspecting: true
+    }));
+
+    queuedEntries.push(...newEntries);
+    dropzone.classList.add('hidden');
+    resultsContainer.classList.add('hidden');
+    queueContainer.classList.remove('hidden');
+
+    const frag = document.createDocumentFragment();
+    for (const entry of newEntries) {
+      const card = document.createElement('div');
+      card.dataset.videoCardId = entry.id;
+      card.className = 'rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs dark:border-[#27272A] dark:bg-[#18181B] space-y-2.5';
+      renderCardContents(card, entry);
+      frag.appendChild(card);
+    }
+    queueList.appendChild(frag);
+    updateQueueHeader();
+
+    for (const entry of newEntries) {
+      if (!queuedEntries.some((q) => q.id === entry.id)) continue;
+      try {
+        const res = await runVideoWorkerTask('inspect', entry.file);
+        entry.inspecting = false;
+        if (res.ok && res.inspectResult) {
+          entry.summary = res.inspectResult;
+        }
+      } catch {
+        entry.inspecting = false;
+      }
+      const card = queueList.querySelector(`[data-video-card-id="${entry.id}"]`) as HTMLElement | null;
+      if (card) renderCardContents(card, entry);
+    }
+  }
+
+  function updateQueueHeader() {
+    const totalBytes = queuedEntries.reduce((acc, e) => acc + e.file.size, 0);
+    queueCount.textContent = `${queuedEntries.length} video${queuedEntries.length > 1 ? 's' : ''} queued`;
+    queueSize.textContent = `(${formatBytes(totalBytes)})`;
+
+    if (totalBytes > 200 * 1024 * 1024) {
+      largeWarning.classList.remove('hidden');
+    } else {
+      largeWarning.classList.add('hidden');
+    }
+  }
+
+  function renderCardContents(card: HTMLElement, entry: QueuedVideoEntry) {
+    const s = entry.summary;
+    let statusBadge = `<span class="rounded-full bg-neutral-100 px-2.5 py-0.5 font-mono text-xs text-[#71717A] dark:bg-neutral-800 dark:text-[#A1A1AA]">Inspecting header…</span>`;
+    let streamInfoLine = '';
+    let pillsHtml = '';
+
+    if (!entry.inspecting && s) {
+      if (!s.inspected) {
+        statusBadge = `<span class="rounded-full bg-red-100 px-2.5 py-0.5 font-mono text-xs text-red-700 dark:bg-red-950/60 dark:text-red-300">Unsupported / Error</span>`;
+        pillsHtml = `<p class="text-xs text-red-600 dark:text-red-400">${escapeHtml(s.inspectionError || 'Unrecognized container.')}</p>`;
+      } else {
+        const vs = s.videoStreams[0];
+        const as = s.audioStreams[0];
+        const dur = s.durationSeconds ? `${s.durationSeconds}s` : 'Unknown duration';
+        const res = vs?.width && vs?.height ? `${vs.width}×${vs.height}` : 'Unknown res';
+        statusBadge = `<span class="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-xs text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">${s.format.toUpperCase()} &bull; ${res} &bull; ${dur}</span>`;
+
+        const specs: string[] = [];
+        if (vs?.codec) specs.push(`Video: ${vs.codec}${vs.frameRate ? ` @ ${vs.frameRate} fps` : ''}`);
+        if (as?.codec) specs.push(`Audio: ${as.codec}${as.sampleRate ? ` ${as.sampleRate} Hz` : ''}`);
+        if (s.subtitleTrackCount > 0) specs.push(`Subtitles: ${s.subtitleTrackCount}`);
+        streamInfoLine = `<p class="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">${escapeHtml(specs.join(' • '))}</p>`;
+
+        const metaTags: string[] = [];
+        if (s.gpsLocation) metaTags.push(`GPS: ${truncate(s.gpsLocation, 24)}`);
+        if (s.creationDate) metaTags.push(`Created: ${s.creationDate}`);
+        if (s.software || s.encoder || s.deviceInfo) {
+          metaTags.push(`Software/Device: ${truncate([s.deviceInfo, s.software, s.encoder].filter(Boolean).join(' '), 28)}`);
+        }
+        if (s.title) metaTags.push(`Title: ${truncate(s.title, 22)}`);
+        if (s.telemetryTrackDetected) metaTags.push('Timed Telemetry Track');
+
+        pillsHtml =
+          metaTags.length > 0
+            ? `<div class="flex flex-wrap gap-1.5">${metaTags
+                .map(
+                  (t) =>
+                    `<span class="rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-mono text-[#71717A] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]">${escapeHtml(t)}</span>`
+                )
+                .join('')}</div>`
+            : `<p class="text-xs text-[#71717A] dark:text-[#A1A1AA]">No container metadata tags detected.</p>`;
+      }
+    }
+
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="truncate text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]" title="${escapeHtml(entry.file.name)}">
+              ${escapeHtml(entry.file.name)}
+            </p>
+            ${statusBadge}
+          </div>
+          <p class="text-xs text-[#71717A] dark:text-[#A1A1AA]">${formatBytes(entry.file.size)}</p>
+          ${streamInfoLine}
+        </div>
+        <button
+          type="button"
+          data-entry-id="${entry.id}"
+          class="remove-video-item flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#71717A] hover:bg-neutral-100 hover:text-red-600 dark:text-[#A1A1AA] dark:hover:bg-neutral-800 cursor-pointer"
+          aria-label="Remove ${escapeHtml(entry.file.name)}"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      ${pillsHtml}
+    `;
+  }
+
+  async function processEntries(entriesToRun: QueuedVideoEntry[], appendToExisting = false) {
+    if (isProcessing || entriesToRun.length === 0) return;
+
+    isProcessing = true;
+    processBtn.disabled = true;
+    isCancelled = false;
+    cancelBtn.textContent = 'Cancel Batch';
+    cancelBtn.disabled = false;
+
+    queueContainer.classList.add('hidden');
+    resultsContainer.classList.add('hidden');
+    processingContainer.classList.remove('hidden');
+
+    if (!appendToExisting) {
+      releaseAllPreviewVideos();
+      for (const item of processedItems) {
+        if (item.cleanedUrl) {
+          URL.revokeObjectURL(item.cleanedUrl);
+          activeUrls.delete(item.cleanedUrl);
+        }
+      }
+      processedItems = [];
+    }
+
+    const total = entriesToRun.length;
+
+    try {
+      for (let i = 0; i < total; i++) {
+        if (isCancelled) {
+          progressStatus.textContent = 'Cancelled by user.';
+          break;
+        }
+
+        const entry = entriesToRun[i];
+        const pct = Math.round((i / total) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressPercent.textContent = `${pct}%`;
+        progressStatus.textContent = `Scrubbing ${i + 1} of ${total}: ${entry.file.name}…`;
+
+        try {
+          const res = await runVideoWorkerTask('clean', entry.file);
+          if (!res.ok || !res.cleanResult) {
+            throw new Error(res.error || 'Failed to clean video metadata.');
+          }
+
+          const { cleanedBlob, before, after, verification } = res.cleanResult;
+          const cleanedUrl = URL.createObjectURL(cleanedBlob);
+          activeUrls.add(cleanedUrl);
+
+          const item: ProcessedVideoItem = {
+            id: entry.id,
+            file: entry.file,
+            name: entry.file.name,
+            originalSize: entry.file.size,
+            cleanedSize: cleanedBlob.size,
+            cleanedBlob,
+            cleanedUrl,
+            status: 'verified_success',
+            beforeMetadata: before,
+            afterMetadata: after,
+            verification
+          };
+
+          replaceOrPushProcessed(item);
+        } catch (err: any) {
+          const item: ProcessedVideoItem = {
+            id: entry.id,
+            file: entry.file,
+            name: entry.file.name,
+            originalSize: entry.file.size,
+            cleanedSize: 0,
+            status: 'error',
+            errorMessage: err?.message || 'Unexpected error during video cleaning.',
+            beforeMetadata: entry.summary || {
+              format: 'unknown',
+              containerLabel: 'Unknown',
+              fileSize: entry.file.size,
+              videoStreams: [],
+              audioStreams: [],
+              subtitleTrackCount: 0,
+              telemetryTrackDetected: false,
+              hasAttachments: false,
+              hasDescriptiveMetadata: false,
+              rawTags: {},
+              detectedMetadataAtoms: [],
+              inspected: false
+            }
+          };
+          replaceOrPushProcessed(item);
+        }
+      }
+
+      progressFill.style.width = '100%';
+      progressPercent.textContent = '100%';
+      progressStatus.textContent = isCancelled ? 'Cancelled.' : 'Verification complete!';
+
+      await new Promise((r) => setTimeout(r, 120));
+      processingContainer.classList.add('hidden');
+      renderResults();
+    } finally {
+      if (videoWorker) {
+        videoWorker.terminate();
+        videoWorker = null;
+      }
+      isProcessing = false;
+      processBtn.disabled = false;
+    }
+  }
+
+  function replaceOrPushProcessed(item: ProcessedVideoItem) {
+    const idx = processedItems.findIndex((p) => p.id === item.id);
+    if (idx !== -1) {
+      const oldUrl = processedItems[idx].cleanedUrl;
+      if (oldUrl && oldUrl !== item.cleanedUrl) {
+        URL.revokeObjectURL(oldUrl);
+        activeUrls.delete(oldUrl);
+      }
+      processedItems[idx] = item;
+    } else {
+      processedItems.push(item);
+    }
+  }
+
+  processBtn?.addEventListener('click', () => {
+    processEntries(queuedEntries, false);
+  });
+
+  retryFailedBtn?.addEventListener('click', () => {
+    const failedIds = new Set(
+      processedItems.filter((p) => p.status === 'error').map((p) => p.id)
+    );
+    const failedEntries = queuedEntries.filter((e) => failedIds.has(e.id));
+    if (failedEntries.length > 0) {
+      processEntries(failedEntries, true);
+    }
+  });
+
+  function renderResults() {
+    resultsContainer.classList.remove('hidden');
+    const successful = processedItems.filter((i) => i.status === 'verified_success');
+    const failed = processedItems.filter((i) => i.status === 'error');
+
+    resultsSummary.textContent = `${successful.length} of ${processedItems.length} video(s) cleaned and independently verified.`;
+
+    if (failed.length > 0) {
+      retryFailedBtn.classList.remove('hidden');
+    } else {
+      retryFailedBtn.classList.add('hidden');
+    }
+
+    if (successful.length === 0) {
+      downloadZipBtn.classList.add('hidden');
+    } else {
+      downloadZipBtn.classList.remove('hidden');
+    }
+
+    resultsList.innerHTML = '';
+
+    processedItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs dark:border-[#27272A] dark:bg-[#18181B]';
+
+      if (item.status === 'error') {
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-100 text-red-600 dark:bg-red-950/40 dark:text-red-400">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-red-600 dark:text-red-400">${escapeHtml(item.name)}</p>
+              <p class="mt-0.5 text-xs text-[#71717A] dark:text-[#A1A1AA]">${escapeHtml(item.errorMessage || 'Processing failed.')}</p>
+            </div>
+          </div>
+        `;
+        resultsList.appendChild(card);
+        return;
+      }
+
+      const v = item.verification!;
+      const cleanName = getCleanedFilename(item.name);
+
+      const statusBadge = v.isVerifiedClean
+        ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">✓ Verified Clean</span>`
+        : `<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Partial Clean</span>`;
+
+      const limitationsHtml =
+        v.limitations.length > 0
+          ? `<div class="mt-4 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-200">
+              <p class="font-semibold mb-1">Container Notes &amp; Limitations:</p>
+              <ul class="list-disc pl-4 space-y-1">
+                ${v.limitations.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}
+              </ul>
+            </div>`
+          : '';
+
+      card.innerHTML = `
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E4E4E7] pb-4 dark:border-[#27272A]">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="truncate text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]" title="${escapeHtml(item.name)}">
+                ${escapeHtml(item.name)}
+              </span>
+              ${statusBadge}
+            </div>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              ${formatBytes(item.originalSize)} &rarr; <span class="font-medium text-[#09090B] dark:text-[#FAFAFA]">${formatBytes(item.cleanedSize)}</span>
+              <span class="mx-1">&bull;</span>
+              <span class="font-mono text-xs text-[#2563EB] dark:text-blue-400">
+                Lossless Stream Copy
+              </span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-preview-idx="${idx}"
+              class="toggle-video-preview rounded-full border border-[#E4E4E7] bg-[#FFFFFF] px-4 py-2 text-xs font-medium text-[#09090B] hover:bg-neutral-50 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-neutral-800 cursor-pointer"
+            >
+              Preview Playback
+            </button>
+            <a
+              href="${item.cleanedUrl}"
+              download="${escapeHtml(cleanName)}"
+              class="flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download Video
+            </a>
+          </div>
+        </div>
+
+        <div id="video-preview-slot-${idx}" class="hidden mt-4 rounded-xl overflow-hidden bg-black"></div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[540px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#E4E4E7] text-xs font-mono font-semibold uppercase tracking-wider text-[#71717A] dark:border-[#27272A] dark:text-[#A1A1AA]">
+                <th class="py-2.5 font-semibold">Media / Metadata Property</th>
+                <th class="py-2.5 font-semibold">Original Video</th>
+                <th class="py-2.5 font-semibold">Cleaned Video</th>
+                <th class="py-2.5 text-right font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
+              ${v.rows
+                .map((r) => {
+                  let badge = 'text-emerald-600 dark:text-emerald-400';
+                  let label = '✓ Verified';
+                  if (r.status === 'removed') {
+                    badge = 'text-emerald-600 dark:text-emerald-400';
+                    label = '✓ Removed';
+                  } else if (r.status === 'clean') {
+                    badge = 'text-emerald-600 dark:text-emerald-400';
+                    label = '✓ Clean';
+                  } else if (r.status === 'retained') {
+                    badge = 'text-blue-600 dark:text-blue-400';
+                    label = 'Retained';
+                  } else if (r.status === 'unsupported') {
+                    badge = 'text-amber-600 dark:text-amber-400';
+                    label = 'Retained (Track)';
+                  }
+                  return `
+                    <tr class="text-sm">
+                      <td class="py-2.5 font-medium text-[#09090B] dark:text-[#FAFAFA]">${escapeHtml(r.property)}</td>
+                      <td class="py-2.5 text-[#71717A] dark:text-[#A1A1AA]">${escapeHtml(r.original)}</td>
+                      <td class="py-2.5 font-medium text-[#09090B] dark:text-[#FAFAFA]">${escapeHtml(r.cleaned)}</td>
+                      <td class="py-2.5 text-right font-mono text-xs font-medium ${badge}">${label}</td>
+                    </tr>
+                  `;
+                })
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        ${limitationsHtml}
+      `;
+
+      resultsList.appendChild(card);
+    });
+
+    // Playback verification handler
+    document.querySelectorAll('.toggle-video-preview').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLElement;
+        const idx = parseInt(target.dataset.previewIdx || '0', 10);
+        const slot = document.getElementById(`video-preview-slot-${idx}`);
+        const item = processedItems[idx];
+        if (!slot || !item?.cleanedUrl) return;
+
+        if (!slot.classList.contains('hidden')) {
+          const v = slot.querySelector('video') as HTMLVideoElement | null;
+          if (v) {
+            v.pause();
+            v.removeAttribute('src');
+            v.load();
+          }
+          slot.innerHTML = '';
+          slot.classList.add('hidden');
+          target.textContent = 'Preview Playback';
+        } else {
+          slot.classList.remove('hidden');
+          slot.innerHTML = `<video src="${item.cleanedUrl}" controls playsinline preload="metadata" class="w-full max-h-[360px] mx-auto"></video>`;
+          target.textContent = 'Hide Preview';
+        }
+      });
+    });
+  }
+
+  downloadZipBtn?.addEventListener('click', async () => {
+    try {
+      downloadZipBtn.disabled = true;
+      const orig = downloadZipBtn.innerHTML;
+      downloadZipBtn.textContent = 'Packing ZIP…';
+
+      const { downloadEntriesAsZip } = await import('../../lib/zip/download-zip');
+      const entries = processedItems
+        .filter((i) => i.status === 'verified_success' && i.cleanedBlob)
+        .map((i) => ({ name: i.name, blob: i.cleanedBlob! }));
+
+      // Use STORE (no deflate recompression) so large videos pack rapidly in browser RAM
+      await downloadEntriesAsZip(
+        entries,
+        'video-metadata-cleaned',
+        (pct) => {
+          downloadZipBtn.textContent = `Packing ZIP (${pct}%)…`;
+        },
+        'STORE'
+      );
+
+      downloadZipBtn.innerHTML = orig;
+      downloadZipBtn.disabled = false;
+    } catch (err: any) {
+      alert(err?.message || 'Failed to generate ZIP archive.');
+      downloadZipBtn.disabled = false;
+    }
+  });
+
+  function truncate(s: string, len: number): string {
+    return s.length > len ? `${s.slice(0, len - 1)}…` : s;
+  }
+
+  function escapeHtml(str: string): string {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>

@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Guides', url: '/guides/' },
+  { name: 'iPhone Photo Metadata', url: '/guides/how-to-remove-metadata-from-iphone-photos/' }
+];
+
+const title = 'How to Remove Metadata from iPhone Photos (iOS 17 & 18 Guide)';
+const description = 'Complete guide to removing EXIF data, GPS location, and camera history from iPhone photos in iOS 17 and 18 using native settings and private browser tools.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  'headline': title,
+  'description': description,
+  'url': 'https://exifremoveronline.com/guides/how-to-remove-metadata-from-iphone-photos/',
+  'datePublished': '2024-06-15T08:00:00Z',
+  'dateModified': '2024-11-20T10:00:00Z',
+  'author': {
+    '@type': 'Organization',
+    'name': 'EXIF Remover Online Engineering Team'
+  }
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="https://exifremoveronline.com/guides/how-to-remove-metadata-from-iphone-photos/"
+  ogType="article"
+  ogImage="https://exifremoveronline.com/og/og-guides.png"
+  ogImageAlt="How to Remove Metadata from iPhone Photos - iOS Guide"
+  schema={articleSchema}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Apple iOS Guide &bull; 5 min read
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        How to Remove Metadata from iPhone Photos
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Take control of your iOS photo privacy: remove GPS tags, camera details, and edit history in iOS 17 &amp; 18.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          What Metadata Does an iPhone Photo Store?
+        </h2>
+        <p>
+          Apple iPhones record an astonishing amount of telemetry into every photo file:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Exact GPS Coordinates &amp; Altitude</strong></li>
+          <li><strong>iPhone Model &amp; Camera Lens</strong> (e.g. iPhone 15 Pro Max back camera 24mm f/1.78)</li>
+          <li><strong>Photographic Style &amp; HDR Parameters</strong></li>
+          <li><strong>Face Recognition &amp; Subject Identifiers</strong> (internal Photos database)</li>
+          <li><strong>Depth Map &amp; Portrait Mode Telemetry</strong></li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 1: Strip Metadata When Sharing (Share Sheet Options)
+        </h2>
+        <p>
+          iOS includes a built-in privacy toggle when sending photos via AirDrop, Messages, or Mail:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Select the photo(s) in the <strong>Photos</strong> app.</li>
+          <li>Tap the <strong>Share</strong> button (box with an upward arrow).</li>
+          <li>At the top of the Share Sheet, tap <strong>Options</strong>.</li>
+          <li>Under the <em>Include</em> section, toggle off <strong>Location</strong> and <strong>All Photos Data</strong>.</li>
+          <li>Tap <strong>Done</strong>, then send or save your photo.</li>
+        </ol>
+      </section>
+
+      <AdSlot slotId="guide-middle-3" format="in-article" />
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 2: Remove Location Permanently in Photos App
+        </h2>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open the photo in the Photos app.</li>
+          <li>Swipe up on the photo or tap the <strong>(i)</strong> Info icon at the bottom.</li>
+          <li>Tap <strong>Adjust</strong> next to the location pin.</li>
+          <li>Tap <strong>No Location</strong>.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 3: Turn Off Camera Geotagging Completely
+        </h2>
+        <p>
+          To stop your iPhone from ever recording location in photos again:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open <strong>Settings</strong>.</li>
+          <li>Scroll down and tap <strong>Privacy &amp; Security</strong> &rarr; <strong>Location Services</strong>.</li>
+          <li>Tap <strong>Camera</strong>.</li>
+          <li>Select <strong>Never</strong>.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 4: Complete In-Browser Stripping (All Tags + Orientation Fix)
+        </h2>
+        <p>
+          While Apple’s native location removal deletes GPS coordinates, it leaves your camera serial, lens specifications, and timestamps intact.
+        </p>
+        <p>
+          To strip 100% of EXIF, IPTC, and XMP metadata—and ensure iPhone portrait orientation is preserved without distortion—simply open Safari on your iPhone, visit <a href="/#tool" class="text-[#2563EB] underline dark:text-blue-400">exifremoveronline.com</a>, pick your photos from your Photo Library, and tap <strong>Remove EXIF &amp; Metadata</strong>.
+        </p>
+      </section>
+
+      <!-- CTA -->
+      <div class="mt-12 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Clean iPhone Photos Now
+        </h3>
+        <p class="mt-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Fast, free, and fully private in mobile Safari or Chrome.
+        </p>
+        <div class="mt-4">
+          <a
+            href="/#tool"
+            class="inline-flex rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+          >
+            Launch EXIF Remover
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>

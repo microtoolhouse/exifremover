@@ -1,0 +1,82 @@
+---
+// Supported Formats Section
+---
+
+<section class="py-12 border-t border-[#E4E4E7] dark:border-[#27272A]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Format Specifications
+      </span>
+      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl dark:text-[#FAFAFA]">
+        Supported Image Formats &amp; Processing Methods
+      </h2>
+      <p class="mt-3 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+        Direct binary marker manipulation ensures your photo's visual fidelity and transparency remain 100% intact.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <!-- JPEG Card -->
+      <div class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 shadow-xs dark:border-[#27272A] dark:bg-[#18181B]">
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+            <span class="font-semibold text-[#09090B] dark:text-[#FAFAFA]">JPEG / JPG</span>
+            <span class="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-xs text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+              Lossless Binary Strip
+            </span>
+          </div>
+          <div class="mt-4 space-y-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Stripped:</strong> APP1 (EXIF &amp; XMP), APP13 (Photoshop 8BIM &amp; IPTC), COM (Text Comments).</p>
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Preserved:</strong> APP0 (JFIF standard), APP2 (ICC Color Profiles), APP14 (Adobe color transform), and all scan pixel data.</p>
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Orientation:</strong> Intelligently normalizes photos with non-standard EXIF orientation values so they never appear sideways.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PNG Card -->
+      <div class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 shadow-xs dark:border-[#27272A] dark:bg-[#18181B]">
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+            <span class="font-semibold text-[#09090B] dark:text-[#FAFAFA]">PNG</span>
+            <span class="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-xs text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+              Lossless Binary Strip
+            </span>
+          </div>
+          <div class="mt-4 space-y-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Stripped:</strong> eXIf chunk, tEXt (Author, Software), zTXt (Compressed comments), iTXt (International XMP), dSIG.</p>
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Preserved:</strong> IHDR, IDAT, PLTE, tRNS (Full transparency alpha channel), iCCP / sRGB (Color calibration).</p>
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Animation:</strong> APNG frames and animation control chunks (acTL, fcTL) remain intact.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WebP Card -->
+      <div class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 shadow-xs dark:border-[#27272A] dark:bg-[#18181B]">
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+            <span class="font-semibold text-[#09090B] dark:text-[#FAFAFA]">WebP</span>
+            <span class="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-xs text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+              Lossless Binary Strip
+            </span>
+          </div>
+          <div class="mt-4 space-y-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Stripped:</strong> EXIF chunks, XMP chunks, and extended VP8X metadata bit flags.</p>
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Preserved:</strong> VP8 (lossy), VP8L (lossless), ALPH (alpha channels), ANIM / ANMF (animations), and ICCP profiles.</p>
+            <p><strong class="text-[#09090B] dark:text-[#FAFAFA]">Integrity:</strong> RIFF header byte lengths are automatically recalculated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a 
+        href="/supported-formats/" 
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400"
+      >
+        <span>Read full technical specifications &amp; format limitations</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>

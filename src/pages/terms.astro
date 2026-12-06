@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { termsSeo, SITE_URL } from '../data/seo';
+
+const breadcrumbs = termsSeo.breadcrumbs!;
+---
+
+<BaseLayout
+  title={termsSeo.title}
+  description={termsSeo.description}
+  canonicalUrl={`${SITE_URL}${termsSeo.canonicalPath}`}
+  ogType={termsSeo.ogType}
+  ogTitle={termsSeo.ogTitle}
+  ogDescription={termsSeo.ogDescription}
+  ogImage={termsSeo.ogImage}
+  ogImageAlt={termsSeo.ogImageAlt}
+  twitterCard={termsSeo.twitterCard}
+  twitterTitle={termsSeo.twitterTitle}
+  twitterDescription={termsSeo.twitterDescription}
+  twitterImage={termsSeo.twitterImage}
+  twitterImageAlt={termsSeo.twitterImageAlt}
+  keywords={termsSeo.keywords}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Terms &amp; Conditions &bull; Last Updated: November 2024
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Terms of Service
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Please read these terms carefully before utilizing EXIF Remover Online.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          1. Acceptance of Terms
+        </h2>
+        <p>
+          By accessing and using EXIF Remover Online (exifremoveronline.com), you acknowledge and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          2. Description of Service
+        </h2>
+        <p>
+          EXIF Remover Online provides a free, client-side web utility that allows visitors to inspect and strip embedded metadata (such as EXIF, GPS coordinates, IPTC records, and XMP blocks) from digital image files directly within their web browser runtime.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          3. Ownership of Content
+        </h2>
+        <p>
+          <strong>You retain full, exclusive ownership and copyright of all images you process.</strong>
+        </p>
+        <p>
+          Because all image processing executes locally inside your web browser, our servers never receive, store, or create copies of your files. EXIF Remover Online claims zero intellectual property rights over any visual media processed using our service.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          4. Disclaimer of Warranties
+        </h2>
+        <p>
+          EXIF Remover Online is provided on an <strong>“AS IS”</strong> and <strong>“AS AVAILABLE”</strong> basis without warranties of any kind, whether express or implied.
+        </p>
+        <p>
+          While our metadata stripping engine is thoroughly tested and independently verified across standard JPEG, PNG, and WebP specifications, we do not warrant that the application will be completely uninterrupted, error-free, or compatible with every non-standard or proprietary camera format.
+        </p>
+        <p>
+          We strongly advise maintaining original backup copies of your photos prior to applying any batch modification.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          5. Limitation of Liability
+        </h2>
+        <p>
+          In no event shall the operators of EXIF Remover Online be liable for any direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use the service, including data corruption or loss of files.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          6. Contact Information
+        </h2>
+        <p>
+          Questions regarding these Terms of Service can be submitted via our <a href="/contact/" class="text-[#2563EB] underline dark:text-blue-400">Contact Page</a> or by emailing support@exifremoveronline.com.
+        </p>
+      </section>
+
+    </div>
+  </article>
+</BaseLayout>

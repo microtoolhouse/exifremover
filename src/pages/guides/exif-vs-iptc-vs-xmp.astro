@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Guides', url: '/guides/' },
+  { name: 'EXIF vs IPTC vs XMP', url: '/guides/exif-vs-iptc-vs-xmp/' }
+];
+
+const title = 'EXIF vs IPTC vs XMP: Photo Metadata Standards Compared';
+const description = 'Understand the architectural differences between EXIF, IPTC, and Adobe XMP metadata standards and how our engine strips all three.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  'headline': title,
+  'description': description,
+  'url': 'https://exifremoveronline.com/guides/exif-vs-iptc-vs-xmp/',
+  'datePublished': '2024-07-01T08:00:00Z',
+  'dateModified': '2024-11-20T10:00:00Z',
+  'author': {
+    '@type': 'Organization',
+    'name': 'EXIF Remover Online Engineering Team'
+  }
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="https://exifremoveronline.com/guides/exif-vs-iptc-vs-xmp/"
+  ogType="article"
+  ogImage="https://exifremoveronline.com/og/og-guides.png"
+  ogImageAlt="EXIF vs IPTC vs XMP - Photo Metadata Standards Comparison"
+  schema={articleSchema}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Technical Standard Comparison &bull; 8 min read
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        EXIF vs. IPTC vs. XMP: Understanding Photo Metadata Standards
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        A comprehensive breakdown of how digital cameras, photojournalism bodies, and Adobe software store metadata.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          The Three Pillars of Image Metadata
+        </h2>
+        <p>
+          When you inspect a digital image file, the embedded non-pixel information is rarely stored in a single unified format. Over the last three decades, three dominant specifications have evolved to handle different aspects of image capture, licensing, and editing.
+        </p>
+      </section>
+
+      <!-- Comparison Cards -->
+      <section class="space-y-6">
+        <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+          <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+            <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. EXIF (Exchangeable Image File Format)</h3>
+            <span class="font-mono text-xs text-[#2563EB] dark:text-blue-400">Hardware &amp; Capture</span>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            <strong>Primary Purpose:</strong> Records physical camera telemetry at the exact moment the shutter fires.<br />
+            <strong>Standardized By:</strong> JEITA / CIPA (1995–present).<br />
+            <strong>Binary Storage:</strong> TIFF-based Image File Directory (IFD) structures embedded in JPEG APP1 (0xFF 0xE1) markers, PNG eXIf chunks, or WebP EXIF chunks.<br />
+            <strong>Key Fields:</strong> Camera Make, Model, Lens, Focal Length, F-Number, ISO, Shutter Speed, GPS Latitude/Longitude, Orientation, and Flash.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+          <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+            <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. IPTC (International Press Telecommunications Council)</h3>
+            <span class="font-mono text-xs text-[#2563EB] dark:text-blue-400">Journalism &amp; Rights</span>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            <strong>Primary Purpose:</strong> Editorial and licensing information intended for newsrooms, wire services, and agency syndication.<br />
+            <strong>Standardized By:</strong> IPTC (Information Interchange Model, established 1991).<br />
+            <strong>Binary Storage:</strong> Photoshop 8BIM resource blocks embedded within JPEG APP13 (0xFF 0xED) markers.<br />
+            <strong>Key Fields:</strong> Photographer Byline, Copyright Notice, Caption/Description, Editorial Keywords, Credit Line, and Contact Information.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+          <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+            <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. XMP (Extensible Metadata Platform)</h3>
+            <span class="font-mono text-xs text-[#2563EB] dark:text-blue-400">Adobe &amp; Edit History</span>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            <strong>Primary Purpose:</strong> Modern XML-based metadata standard designed to track post-processing workflows, digital asset management, and non-destructive adjustments.<br />
+            <strong>Standardized By:</strong> Adobe Systems (2001; later ISO 16684-1).<br />
+            <strong>Binary Storage:</strong> XML packet (<code class="font-mono text-xs">&lt;x:xmpmeta&gt;</code>) stored inside JPEG APP1 or PNG iTXt chunks.<br />
+            <strong>Key Fields:</strong> Lightroom Develop adjustments, Photoshop edit history, Document ID, Instance ID, and Dublin Core schema rights.
+          </p>
+        </div>
+      </section>
+
+      <AdSlot slotId="guide-middle-5" format="in-article" />
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Why Stripping Only EXIF Is Insufficient
+        </h2>
+        <p>
+          Many basic metadata tools only strip the EXIF segment. However, modern photo editing software (such as Adobe Lightroom, Apple Photos, and Google Photos) frequently duplicates GPS coordinates, author names, and timestamps into the <strong>XMP packet</strong> and <strong>IPTC blocks</strong>.
+        </p>
+        <p>
+          If a tool removes EXIF but ignores XMP, your location and identity remain fully readable inside the XML stream!
+        </p>
+        <p>
+          <strong>EXIF Remover Online is built for complete sanitization:</strong> our binary engine parses and strips EXIF (APP1), IPTC (APP13), and XMP (APP1 &amp; iTXt) simultaneously, providing verified 360-degree metadata removal.
+        </p>
+      </section>
+
+      <!-- CTA -->
+      <div class="mt-12 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Strip EXIF, IPTC, and XMP Simultaneously
+        </h3>
+        <p class="mt-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Clean all three metadata layers with our free in-browser engine.
+        </p>
+        <div class="mt-4">
+          <a
+            href="/#tool"
+            class="inline-flex rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+          >
+            Launch Metadata Remover
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>

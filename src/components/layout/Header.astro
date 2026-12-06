@@ -1,0 +1,314 @@
+---
+const currentPath = Astro.url.pathname;
+
+const allToolsDropdown = [
+  {
+    name: 'Image EXIF Remover',
+    desc: 'Strip EXIF, camera & GPS from photos',
+    href: '/exif-remover/'
+  },
+  {
+    name: 'Batch EXIF Remover',
+    desc: 'Clean up to 50 photos at once',
+    href: '/batch-exif-remover/'
+  },
+  {
+    name: 'GPS EXIF Remover',
+    desc: 'Purge satellite location coordinates',
+    href: '/remove-gps-data-from-photos/'
+  },
+  {
+    name: 'PDF Metadata Remover',
+    desc: 'Clean PDF Author, Title, Creator & XMP',
+    href: '/pdf-metadata-remover/'
+  },
+  {
+    name: 'Video Metadata Remover',
+    desc: 'Clean MP4, MOV, MKV, WebM & AVI',
+    href: '/video-metadata-remover/'
+  }
+];
+
+const companyLinks = [
+  { name: 'About Us', href: '/about/' },
+  { name: 'Privacy Policy', href: '/privacy-policy/' },
+  { name: 'Terms & Conditions', href: '/terms/' },
+  { name: 'Contact Us', href: '/contact/' }
+];
+
+const isToolsActive = allToolsDropdown.some((t) => t.href === currentPath);
+---
+
+<header class="sticky top-0 z-40 w-full border-b border-[#E4E4E7] bg-[#FAFAFA]/95 backdrop-blur-md transition-colors dark:border-[#27272A] dark:bg-[#09090B]/95">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <!-- Brand Mark with Lightweight Inline Vector Icon -->
+    <a 
+      href="/" 
+      class="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] shrink-0"
+      aria-label="EXIF Remover Online Home"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        fill="none"
+        width="34"
+        height="34"
+        class="h-8 w-8 sm:h-9 sm:w-9 shrink-0 transition-transform duration-200 group-hover:scale-105"
+        aria-hidden="true"
+      >
+        <rect width="64" height="64" rx="16" fill="#2563EB" />
+        <path d="M32 13L17 19.5V31C17 40.8 23.4 49.4 32 52C40.6 49.4 47 40.8 47 31V19.5L32 13Z" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M25.5 32.5L30 37L39 27.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="flex flex-col">
+        <span class="font-sans text-base font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA] whitespace-nowrap">
+          EXIF Remover
+        </span>
+        <span class="hidden xl:block font-mono text-[11px] tracking-wider text-[#71717A] uppercase dark:text-[#A1A1AA]">
+          Gone in a click.
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation: Exact Requested Order -->
+    <!-- Image EXIF | PDF Metadata | Tools | About Us | Privacy Policy | Terms & Conditions | Contact Us -->
+    <nav class="hidden items-center gap-0.5 xl:gap-1 lg:flex" aria-label="Main Navigation">
+      <!-- 1. Image EXIF -->
+      <a
+        href="/exif-remover/"
+        class={`rounded-md px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+          currentPath === '/exif-remover/'
+            ? 'bg-blue-50 text-[#2563EB] font-semibold dark:bg-blue-950/40 dark:text-blue-400'
+            : 'text-[#09090B] hover:text-[#2563EB] dark:text-[#FAFAFA] dark:hover:text-blue-400'
+        }`}
+      >
+        Image EXIF
+      </a>
+
+      <!-- 2. PDF Metadata -->
+      <a
+        href="/pdf-metadata-remover/"
+        class={`rounded-md px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+          currentPath === '/pdf-metadata-remover/'
+            ? 'bg-blue-50 text-[#2563EB] font-semibold dark:bg-blue-950/40 dark:text-blue-400'
+            : 'text-[#09090B] hover:text-[#2563EB] dark:text-[#FAFAFA] dark:hover:text-blue-400'
+        }`}
+      >
+        PDF Metadata
+      </a>
+
+      <!-- 3. Tools Dropdown -->
+      <div class="relative" id="tools-dropdown-wrapper">
+        <button
+          id="tools-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="tools-dropdown-menu"
+          class={`inline-flex items-center gap-1 rounded-md px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer ${
+            isToolsActive
+              ? 'bg-blue-50 text-[#2563EB] font-semibold dark:bg-blue-950/40 dark:text-blue-400'
+              : 'text-[#09090B] hover:text-[#2563EB] dark:text-[#FAFAFA] dark:hover:text-blue-400'
+          }`}
+        >
+          <span>Tools</span>
+          <svg class="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div
+          id="tools-dropdown-menu"
+          class="hidden absolute left-0 top-full mt-2 w-72 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-2 shadow-lg dark:border-[#27272A] dark:bg-[#18181B]"
+          role="menu"
+        >
+          {allToolsDropdown.map((tool) => {
+            const active = currentPath === tool.href;
+            return (
+              <a
+                href={tool.href}
+                role="menuitem"
+                class={`block rounded-lg px-3 py-2 transition-colors ${
+                  active
+                    ? 'bg-blue-50 text-[#2563EB] dark:bg-blue-950/40 dark:text-blue-400'
+                    : 'hover:bg-[#FAFAFA] dark:hover:bg-[#09090B]'
+                }`}
+              >
+                <div class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">{tool.name}</div>
+                <div class="text-xs text-[#71717A] dark:text-[#A1A1AA]">{tool.desc}</div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Subtle Vertical Divider -->
+      <div class="mx-1.5 h-4 w-px bg-[#E4E4E7] dark:bg-[#27272A]" aria-hidden="true"></div>
+
+      <!-- 4-7: About Us | Privacy Policy | Terms & Conditions | Contact Us -->
+      {companyLinks.map((link) => {
+        const isActive = currentPath === link.href;
+        return (
+          <a
+            href={link.href}
+            class={`rounded-md px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+              isActive
+                ? 'bg-blue-50 text-[#2563EB] font-semibold dark:bg-blue-950/40 dark:text-blue-400'
+                : 'text-[#71717A] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+            }`}
+          >
+            {link.name}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Header Actions (Generous spacing from Contact Us) -->
+    <div class="flex items-center gap-2.5 lg:ml-6 shrink-0">
+      <!-- Modern Segmented Pill Theme Toggle -->
+      <button
+        id="theme-toggle"
+        type="button"
+        class="group relative inline-flex h-9 items-center gap-1 rounded-full border border-[#E4E4E7] bg-[#FFFFFF] p-1 shadow-xs transition-all hover:border-[#2563EB]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#2563EB]/60 cursor-pointer"
+        aria-label="Toggle dark mode"
+      >
+        <span
+          id="theme-pill-sun"
+          class="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 text-[#2563EB] transition-all duration-200 dark:bg-transparent dark:text-[#71717A]"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </span>
+        <span
+          id="theme-pill-moon"
+          class="flex h-7 w-7 items-center justify-center rounded-full bg-transparent text-[#71717A] transition-all duration-200 dark:bg-[#2563EB] dark:text-white"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </span>
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] text-[#71717A] transition-colors lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA] cursor-pointer"
+        aria-label="Open mobile navigation"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobile-menu" class="hidden border-b border-[#E4E4E7] bg-[#FAFAFA] px-4 py-4 lg:hidden dark:border-[#27272A] dark:bg-[#09090B]">
+    <nav class="flex flex-col gap-4" aria-label="Mobile Navigation">
+      <div>
+        <span class="px-2 font-mono text-xs font-semibold tracking-wider text-[#71717A] uppercase">
+          Privacy Tools
+        </span>
+        <div class="mt-1 flex flex-col gap-1">
+          {allToolsDropdown.map((link) => {
+            const isActive = currentPath === link.href;
+            return (
+              <a
+                href={link.href}
+                class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-blue-50 text-[#2563EB] font-semibold dark:bg-blue-950/40 dark:text-blue-400'
+                    : 'text-[#09090B] hover:bg-neutral-100 dark:text-[#FAFAFA] dark:hover:bg-neutral-800'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="border-t border-[#E4E4E7] pt-3 dark:border-[#27272A]">
+        <span class="px-2 font-mono text-xs font-semibold tracking-wider text-[#71717A] uppercase">
+          Company &amp; Legal
+        </span>
+        <div class="mt-1 flex flex-col gap-1">
+          {companyLinks.map((link) => {
+            const isActive = currentPath === link.href;
+            return (
+              <a
+                href={link.href}
+                class={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-blue-50 text-[#2563EB] font-semibold dark:bg-blue-950/40 dark:text-blue-400'
+                    : 'text-[#71717A] hover:bg-neutral-100 hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:bg-neutral-800 dark:hover:text-[#FAFAFA]'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const themeToggle = document.getElementById('theme-toggle');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const toolsBtn = document.getElementById('tools-menu-btn');
+    const toolsDropdown = document.getElementById('tools-dropdown-menu');
+    const toolsWrapper = document.getElementById('tools-dropdown-wrapper');
+
+    function syncAria() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeToggle?.setAttribute('aria-pressed', String(isDark));
+    }
+
+    syncAria();
+
+    themeToggle?.addEventListener('click', function () {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      syncAria();
+    });
+
+    mobileMenuBtn?.addEventListener('click', function () {
+      const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu?.classList.toggle('hidden');
+    });
+
+    function closeToolsMenu() {
+      toolsDropdown?.classList.add('hidden');
+      toolsBtn?.setAttribute('aria-expanded', 'false');
+    }
+
+    toolsBtn?.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const isOpen = toolsBtn.getAttribute('aria-expanded') === 'true';
+      toolsBtn.setAttribute('aria-expanded', String(!isOpen));
+      toolsDropdown?.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (toolsWrapper && !toolsWrapper.contains(e.target)) {
+        closeToolsMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeToolsMenu();
+      }
+    });
+  })();
+</script>

@@ -1,11 +1,228 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import ExifTool from '../components/tool/ExifTool.astro';
+import ToolkitShowcase from '../components/sections/ToolkitShowcase.astro';
+import Features from '../components/sections/Features.astro';
+import HowItWorksSection from '../components/sections/HowItWorksSection.astro';
+import BeforeAfterExplainer from '../components/sections/BeforeAfterExplainer.astro';
+import SupportedFormatsSection from '../components/sections/SupportedFormatsSection.astro';
+import PrivacyGuarantee from '../components/sections/PrivacyGuarantee.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import { homeFaqs } from '../lib/data/faqs';
+import ToolPageResources from '../components/sections/ToolPageResources.astro';
+import AdSlot from '../components/ads/AdSlot.astro';
+import {
+  homePageSeo,
+  webSiteSchema,
+  organizationSchema,
+  buildSoftwareApplicationSchema,
+  buildFaqSchema,
+  SITE_URL
+} from '../data/seo';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const softwareAppSchema = buildSoftwareApplicationSchema({
+  name: homePageSeo.softwareApp!.name,
+  description: homePageSeo.softwareApp!.description,
+  url: `${SITE_URL}/`,
+  category: homePageSeo.softwareApp!.category,
+  features: [
+    '100% In-browser client-side image processing',
+    'Lossless binary metadata stripping for JPEG, PNG, and WebP',
+    'Independent before-and-after metadata verification',
+    'Batch photo cleaning and one-click ZIP download',
+    'Smart EXIF orientation normalization'
+  ]
+});
+
+const faqSchema = buildFaqSchema(homeFaqs);
+const combinedSchema = [webSiteSchema, organizationSchema, softwareAppSchema, faqSchema];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title={homePageSeo.title}
+  description={homePageSeo.description}
+  canonicalUrl={`${SITE_URL}${homePageSeo.canonicalPath}`}
+  ogType={homePageSeo.ogType}
+  ogTitle={homePageSeo.ogTitle}
+  ogDescription={homePageSeo.ogDescription}
+  ogImage={homePageSeo.ogImage}
+  ogImageAlt={homePageSeo.ogImageAlt}
+  twitterCard={homePageSeo.twitterCard}
+  twitterTitle={homePageSeo.twitterTitle}
+  twitterDescription={homePageSeo.twitterDescription}
+  twitterImage={homePageSeo.twitterImage}
+  twitterImageAlt={homePageSeo.twitterImageAlt}
+  keywords={homePageSeo.keywords}
+  schema={combinedSchema}
+>
+  <!-- Hero Section -->
+  <Hero />
+
+  <!-- Main Interactive Processing Engine -->
+  <section class="pb-12 px-4 sm:px-6">
+    <ExifTool />
+  </section>
+
+  <!-- Optional AdSlot Below Tool (AdSense Ready) -->
+  <div class="mx-auto max-w-4xl px-4 sm:px-6">
+    <AdSlot slotId="tool-bottom" format="horizontal" />
+  </div>
+
+  <!-- Complete 3-Tool Suite Showcase (Image, PDF & Video) -->
+  <ToolkitShowcase />
+
+  <!-- Key Engineering Features Grid -->
+  <Features />
+
+  <!-- How It Works Step-by-Step -->
+  <HowItWorksSection />
+
+  <!-- Before vs After Metadata Comparison -->
+  <BeforeAfterExplainer />
+
+  <!-- Supported Formats Specifications -->
+  <SupportedFormatsSection />
+
+  <!-- Zero-Trust Privacy Guarantee -->
+  <PrivacyGuarantee />
+
+  <!-- Comprehensive Editorial Content (>600 words with how-to guide, examples, edge cases) -->
+  <section class="py-12 border-t border-[#E4E4E7] dark:border-[#27272A]">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+          Complete Privacy Handbook
+        </span>
+        <h2 class="mt-2 text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl dark:text-[#FAFAFA]">
+          Online EXIF Editor &amp; Photo Metadata Removal Guide
+        </h2>
+        <p class="mt-3 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+          Everything you need to know about using an in-browser EXIF editor to inspect and strip hidden image data, real-world privacy risks, and technical edge cases.
+        </p>
+      </div>
+
+      <article class="prose prose-neutral max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-10">
+        
+        <!-- Section 1: Understanding EXIF Risks -->
+        <section class="space-y-4">
+          <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+            What Is EXIF Data &amp; Why Does It Threaten Your Privacy?
+          </h3>
+          <p>
+            When you snap a photograph with a modern smartphone or digital camera, the device records far more than just light and pixels. It permanently writes an extensive catalog of diagnostic parameters into the header of the image container. This standard—known as <strong>EXIF</strong> (Exchangeable Image File Format)—embeds technical exposure variables (shutter speed, ISO, aperture, focal length), hardware serial numbers, date and time down to milliseconds, and precise satellite GPS coordinates indicating exactly where the picture was captured.
+          </p>
+          <p>
+            When you share uncleaned photos on classified marketplaces (like Craigslist or Facebook Marketplace), upload them to public forums, or email them to clients, anyone who downloads the original file can view this metadata. Using a fast online <strong>EXIF editor</strong> and <strong>photo metadata remover</strong> lets you view every embedded field and strip these invisible tracking vectors before your files leave your computer or phone.
+          </p>
+        </section>
+
+        <!-- Section 2: Step-by-Step How-To Guide -->
+        <section class="space-y-4">
+          <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+            How-To Guide: How to Remove Metadata from Photos Online
+          </h3>
+          <p>
+            Stripping metadata using our browser-based tool is simple, fast, and 100% private. Follow this step-by-step how-to guide:
+          </p>
+          <ol class="list-decimal pl-5 space-y-3">
+            <li>
+              <strong>Upload Your Photos:</strong> Drag and drop up to 50 JPEG, PNG, or WebP images into the dropzone above, or click <em>browse files</em> to pick images from your hard drive or camera roll.
+            </li>
+            <li>
+              <strong>Review Detected Metadata:</strong> The queue shows each image's file name, uncompressed dimensions, and detected metadata badges (GPS coordinates, camera specs, dates, IPTC tags).
+            </li>
+            <li>
+              <strong>Click Remove EXIF &amp; Metadata:</strong> The engine executes client-side binary segment excision, removing all tracking headers directly in your device’s local memory without uploading files to any external server.
+            </li>
+            <li>
+              <strong>Examine Verification Report:</strong> An itemized verification table confirms that GPS coordinates, camera serials, timestamps, and editing histories are 100% eliminated.
+            </li>
+            <li>
+              <strong>Download Your Clean Images:</strong> Click to save individual photos, or tap <em>Download All (ZIP)</em> to export your entire batch bundled in a clean, organized ZIP archive.
+            </li>
+          </ol>
+        </section>
+
+        <!-- Section 3: Real-World Examples -->
+        <section class="space-y-4">
+          <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+            Real-World Examples: When You Must Use a Photo Metadata Remover
+          </h3>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h4 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Classified Ads &amp; Marketplace Sales</h4>
+              <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                Selling furniture, vehicles, or high-end electronics from your driveway? Photos taken on your phone reveal your exact street address to anonymous buyers. Stripping EXIF data keeps your residential location secret.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h4 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Family &amp; Children's Photos</h4>
+              <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                Photos of kids playing in the backyard or at school contain high-precision GPS coordinates accurate within 3 meters. A quick pass through our EXIF remover protects your children's physical privacy before sharing on Discord or Reddit.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h4 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Professional Client Deliverables</h4>
+              <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                Photographers and graphic designers frequently need to delete internal Adobe Photoshop layer histories, Lightroom development presets, and camera serial numbers before handing over final commercial assets to clients.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Edge Cases in Metadata Slicing -->
+        <section class="space-y-4">
+          <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+            Technical Edge Cases: How Our Engine Protects Quality &amp; Orientation
+          </h3>
+          <p>
+            Naive metadata removers frequently corrupt photos or alter image colors. Here is how our architecture solves critical edge cases:
+          </p>
+          
+          <div class="space-y-4">
+            <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h4 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. Smartphone EXIF Orientation (Tag 0x0112)</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                Phones save photos in raw horizontal sensor orientation and rely on an EXIF rotation tag (values 1–8) to display them upright. Simply deleting the EXIF tag causes the photo to rotate 90 degrees or display upside down. Our tool automatically normalizes the physical pixel matrix using hardware-accelerated image decoding so your photo remains upright everywhere.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h4 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. ICC Color Profile Preservation (APP2 Marker)</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                Wide-gamut photos (Display P3 on iPhones, Adobe RGB on DSLRs) embed color space calibration data in JPEG APP2 segments. Stripping APP2 makes colors appear washed out and flat. Our JPEG parser inspects APP2 markers, selectively preserving genuine ICC profiles while excising all privacy tags.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h4 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. PNG Ancillary Chunk Filtering &amp; Modification Timestamps (tIME)</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                PNG files store metadata in chunks including <code>eXIf</code>, <code>tEXt</code>, <code>zTXt</code>, <code>iTXt</code>, and <code>tIME</code> (modification timestamp). Our engine filters all metadata chunks while strictly preserving transparency (<code>tRNS</code>) and animation sequences (<code>acTL</code>, <code>fcTL</code>).
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h4 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">4. WebP RIFF Containers &amp; Bitwise VP8X Flag Clearing</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                WebP files embed EXIF and XMP inside a RIFF container. Stripping these chunks requires bitwise clearing of flags in the <code>VP8X</code> header and recalculating the 32-bit container size. Our WebP parser updates all header pointers with byte-perfect accuracy.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions -->
+  <FAQ
+    title="EXIF Editor & Photo Metadata Remover FAQs"
+    subtitle="Common Questions"
+    description="Frequently asked questions about our online EXIF editor, removing EXIF data, and browser-side image privacy."
+    items={homeFaqs}
+  />
+
+  <!-- Resources Hub: How It Works, Supported Formats, Privacy Guides -->
+  <ToolPageResources />
+</BaseLayout>

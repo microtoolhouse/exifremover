@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Guides', url: '/guides/' },
+  { name: 'What Is EXIF Data?', url: '/guides/what-is-exif-data/' }
+];
+
+const title = 'What Is EXIF Data & What Does It Reveal? Complete Technical Guide';
+const description = 'Discover what EXIF data is, how cameras and smartphones embed hidden metadata into your photos, the privacy risks of GPS geotags, and how to inspect or remove it.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  'headline': title,
+  'description': description,
+  'url': 'https://exifremoveronline.com/guides/what-is-exif-data/',
+  'datePublished': '2024-06-01T08:00:00Z',
+  'dateModified': '2024-11-20T10:00:00Z',
+  'author': {
+    '@type': 'Organization',
+    'name': 'EXIF Remover Online Engineering Team'
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'EXIF Remover Online',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': 'https://exifremoveronline.com/web-app-manifest-512x512.png'
+    }
+  }
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="https://exifremoveronline.com/guides/what-is-exif-data/"
+  ogType="article"
+  ogImage="https://exifremoveronline.com/og/og-guides.png"
+  ogImageAlt="What Is EXIF Data & What Does It Reveal - Technical Guide"
+  schema={articleSchema}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Fundamental Guide &bull; 6 min read
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        What Is EXIF Data &amp; What Information Does a Photo Reveal?
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Understanding the hidden technical blueprint embedded in your digital photos and how to protect your personal privacy.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          What Does EXIF Stand For?
+        </h2>
+        <p>
+          <strong>EXIF</strong> stands for <em>Exchangeable Image File Format</em>. First established in 1995 by the Japan Electronics and Information Technology Industries Association (JEITA), EXIF specifies the formats for images, sound, and ancillary tags used by digital cameras, smartphones, and scanners.
+        </p>
+        <p>
+          Whenever you snap a photo with an iPhone, Samsung Galaxy, or DSLR camera, the device automatically records extensive technical metadata and embeds it directly into the image file container (typically within the JPEG APP1 segment or equivalent PNG/WebP chunks).
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          What Data Is Hidden Inside an EXIF Header?
+        </h2>
+        <p>
+          A standard smartphone photo contains over 50 discrete metadata tags. These generally fall into four key categories:
+        </p>
+        
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. Geolocation (GPS)</h3>
+            <ul class="mt-2 list-disc pl-4 space-y-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <li>Latitude &amp; Longitude coordinates</li>
+              <li>Altitude above sea level</li>
+              <li>Compass direction &amp; speed of motion</li>
+              <li>Satellite atomic timestamp</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. Hardware Identifiers</h3>
+            <ul class="mt-2 list-disc pl-4 space-y-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <li>Camera make &amp; model (e.g. Apple iPhone 15 Pro)</li>
+              <li>Unique camera body serial number</li>
+              <li>Specific lens model &amp; serial number</li>
+              <li>Operating system &amp; software version</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. Capture Timestamps</h3>
+            <ul class="mt-2 list-disc pl-4 space-y-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <li>DateTimeOriginal (exact second photo was taken)</li>
+              <li>DateTimeDigitized (sensor recording time)</li>
+              <li>Sub-second fractional time precision</li>
+              <li>Time zone offset</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA]">4. Optical Exposure Specs</h3>
+            <ul class="mt-2 list-disc pl-4 space-y-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+              <li>Aperture (F-stop, e.g. f/1.8)</li>
+              <li>Shutter speed &amp; exposure time</li>
+              <li>ISO light sensitivity value</li>
+              <li>Focal length &amp; 35mm equivalent</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <AdSlot slotId="guide-middle-1" format="in-article" />
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          The Real Privacy Risks of Sharing Photo Metadata
+        </h2>
+        <p>
+          While camera settings are helpful for professional photographers reviewing exposure, embedded metadata presents severe privacy hazards when photos are distributed publicly:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Stalking &amp; Home Doxing:</strong> Pictures taken inside your residence reveal your home street address to anyone who downloads the photo from classifieds (Craigslist, Marketplace) or forum threads.</li>
+          <li><strong>Child Safety:</strong> Photos of children taken at parks, schools, or backyards carry precise coordinates pinpointing daily routines.</li>
+          <li><strong>Burglary Targeting:</strong> Photos of expensive items (bicycles, watches, electronics) coupled with home coordinates allow thieves to locate where valuable property is stored.</li>
+          <li><strong>Embedded Thumbnail Leaks:</strong> EXIF headers often contain an uncropped, low-resolution thumbnail generated at the moment of capture. If you crop sensitive details out of an image, the embedded EXIF thumbnail may still reveal the original uncropped scene!</li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          How to Inspect EXIF Data on Your Computer
+        </h2>
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Windows 10 / 11</h3>
+        <p>
+          Right-click the image file &rarr; select <strong>Properties</strong> &rarr; click the <strong>Details</strong> tab. You will see camera, lens, and GPS coordinates listed.
+        </p>
+
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">macOS (Apple Finder / Preview)</h3>
+        <p>
+          Open the photo in <strong>Preview</strong> &rarr; press <kbd class="rounded border border-[#E4E4E7] bg-neutral-100 px-1 py-0.5 font-mono text-xs dark:border-[#27272A] dark:bg-neutral-800">⌘ + I</kbd> to open the Inspector &rarr; click the <strong>(i)</strong> tab &rarr; select <strong>Exif</strong> or <strong>GPS</strong>.
+        </p>
+      </section>
+
+      <!-- CTA -->
+      <div class="mt-12 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Strip Metadata Instantly in Your Browser
+        </h3>
+        <p class="mt-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Clean your images with 100% device privacy. Zero uploads. Zero quality loss.
+        </p>
+        <div class="mt-4">
+          <a
+            href="/#tool"
+            class="inline-flex rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+          >
+            Clean Your Photos
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

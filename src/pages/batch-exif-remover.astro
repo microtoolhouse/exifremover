@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import ExifTool from '../components/tool/ExifTool.astro';
+import AdSlot from '../components/ads/AdSlot.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CrossToolLinks from '../components/sections/CrossToolLinks.astro';
+import { batchFaqs } from '../lib/data/faqs';
+import ToolPageResources from '../components/sections/ToolPageResources.astro';
+import {
+  batchRemoverPageSeo,
+  buildSoftwareApplicationSchema,
+  buildFaqSchema,
+  SITE_URL
+} from '../data/seo';
+
+const breadcrumbs = batchRemoverPageSeo.breadcrumbs!;
+
+const softwareAppSchema = buildSoftwareApplicationSchema({
+  name: batchRemoverPageSeo.softwareApp!.name,
+  description: batchRemoverPageSeo.softwareApp!.description,
+  url: `${SITE_URL}${batchRemoverPageSeo.canonicalPath}`,
+  category: batchRemoverPageSeo.softwareApp!.category,
+  features: [
+    'Parallel batch processing up to 50 files',
+    'One-click ZIP archive packaging',
+    'Non-blocking async microtask queue',
+    'Supports mixed JPEG, PNG, and WebP queues'
+  ]
+});
+
+const faqSchema = buildFaqSchema(batchFaqs);
+const combinedSchema = [softwareAppSchema, faqSchema];
+---
+
+<BaseLayout
+  title={batchRemoverPageSeo.title}
+  description={batchRemoverPageSeo.description}
+  canonicalUrl={`${SITE_URL}${batchRemoverPageSeo.canonicalPath}`}
+  ogType={batchRemoverPageSeo.ogType}
+  ogTitle={batchRemoverPageSeo.ogTitle}
+  ogDescription={batchRemoverPageSeo.ogDescription}
+  ogImage={batchRemoverPageSeo.ogImage}
+  ogImageAlt={batchRemoverPageSeo.ogImageAlt}
+  twitterCard={batchRemoverPageSeo.twitterCard}
+  twitterTitle={batchRemoverPageSeo.twitterTitle}
+  twitterDescription={batchRemoverPageSeo.twitterDescription}
+  twitterImage={batchRemoverPageSeo.twitterImage}
+  twitterImageAlt={batchRemoverPageSeo.twitterImageAlt}
+  keywords={batchRemoverPageSeo.keywords}
+  schema={combinedSchema}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="text-center max-w-2xl mx-auto mb-8">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Bulk Photo Metadata Cleaner
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Batch EXIF Remover &amp; Bulk Image Metadata Cleaner
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Use our free batch EXIF remover to clean multiple photos online and remove EXIF from multiple photos at once—strip client, product, and AI metadata losslessly in your browser.
+      </p>
+    </header>
+
+    <!-- Interactive Batch Tool -->
+    <div class="mb-12">
+      <ExifTool mode="batch" />
+    </div>
+
+    <div class="mx-auto max-w-4xl">
+      <AdSlot slotId="batch-tool-bottom" format="horizontal" />
+    </div>
+
+    <!-- Educational & Technical Content (>600 words with how-to guide, examples, edge cases) -->
+    <article class="prose prose-neutral mt-12 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-10">
+      
+      <!-- Section 1: Overview & High-Volume Privacy -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          High-Volume Privacy: Why Choose a Bulk EXIF Data Remover
+        </h2>
+        <p>
+          Cleaning photos one by one slows down modern workflows. Whether you are publishing e-commerce catalogs, handing over client galleries, or clearing generative AI parameters, our <strong>batch EXIF remover</strong> acts as a fast <strong>bulk photo metadata remover</strong> and <strong>batch image metadata cleaner</strong> directly inside your browser.
+        </p>
+        <p>
+          Unlike cloud tools that require uploading private folders to external servers, this <strong>lossless EXIF remover</strong> lets you <strong>bulk strip EXIF data online</strong> and <strong>scrub metadata from folder of images</strong> up to 50 photos per batch. As a browser-based <strong>mass EXIF stripper</strong> and <strong>batch photo cleaner</strong>, it keeps every pixel untouched while removing GPS coordinates, serial numbers, IPTC records, and embedded XMP/PNG text chunks.
+        </p>
+      </section>
+
+      <!-- Section 2: How-To Guide for Bulk Processing -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          How to Remove EXIF from Multiple Photos at Once
+        </h2>
+        <p>
+          Follow this quick workflow to <strong>clean multiple photos online</strong> and bundle every sanitized file into a single download:
+        </p>
+        <ol class="list-decimal pl-5 space-y-3">
+          <li>
+            <strong>Select Your Folder or Album:</strong> Drag up to 50 JPEG, PNG, or WebP files into the upload zone above to <strong>scrub metadata from folder of images</strong> in one selection.
+          </li>
+          <li>
+            <strong>Review Queued Files:</strong> Inspect file sizes, thumbnails, and queue totals. Add more images or remove individual entries before processing.
+          </li>
+          <li>
+            <strong>Bulk Strip EXIF Data Online:</strong> Click the clean button to run sequential non-blocking binary stripping—acting as a fast <strong>mass EXIF stripper</strong> that protects browser responsiveness.
+          </li>
+          <li>
+            <strong>Verify &amp; Download ZIP:</strong> Confirm zero metadata remains in the audit table, then download individual files or click <em>Download All (ZIP)</em>.
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section 3: Practical Bulk Examples -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Practical Bulk Use Cases: Product, Client &amp; AI Images
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Strip Metadata from Product Photos</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              E-commerce sellers uploading catalogs to Shopify, Amazon, or Etsy need to <strong>strip metadata from product photos</strong> so studio locations, Photoshop histories, and camera serial numbers never leak publicly.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Clean Client Photos Metadata</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Photographers, agencies, and realtors routinely <strong>clean client photos metadata</strong> before final handover—removing shoot GPS coordinates, lens serials, and Lightroom editing logs with our <strong>lossless EXIF remover</strong>.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">Bulk Remove AI Metadata from Images</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Generative AI tools embed prompts, seeds, and workflow parameters inside PNG <code>tEXt</code>/<code>iTXt</code> chunks and WebP XMP blocks. Use our <strong>bulk EXIF data remover</strong> to <strong>bulk remove AI metadata from images</strong> before publishing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Edge Cases in High-Volume Processing -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Edge Cases and Engineering Challenges in Batch Metadata Cleaning
+        </h2>
+        <p>
+          Processing dozens of high-resolution images in a web browser introduces unique engineering challenges that desktop software typically takes for granted. Here is how our architecture addresses common batch edge cases:
+        </p>
+        
+        <div class="space-y-4">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. Browser Tab Memory Management &amp; Micro-Yielding</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Processing 50 high-resolution camera files (e.g., 24-megapixel JPEGs) simultaneously can consume several gigabytes of RAM if executed concurrently, causing mobile browsers or low-memory laptops to crash. Our batch engine avoids this by sequencing tasks sequentially with asynchronous micro-yields, processing one image at a time, collecting garbage, and revoking object URLs continuously.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. In-Browser ZIP Archive Generation</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Bundling 50 sanitized images into a downloadable archive directly inside the browser requires efficient memory-to-stream packaging. Using JSZip, our engine streams clean Uint8Array buffers directly into the archive container, generates clean <code>-clean</code> filenames, and handles compressed downloads without sending byte streams to any remote proxy.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. Mixed Format Batches (JPEG, PNG, WebP)</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Photo collections rarely consist of a single format. A single batch might include smartphone camera JPEGs, transparent PNG graphics, and modern WebP web assets. Our batch stripper reads the initial magic bytes of each queued file, dynamically branching to APP-marker slicing for JPEG, chunk filtering for PNG, and RIFF container rewriting for WebP.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">4. Mobile Queue Gestures &amp; File Size Guardrails</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Mobile operating systems (iOS Safari and Android Chrome) impose strict file picker limits and volatile tab memory constraints. Our interface provides responsive queue cards with touch-friendly removal targets, clear truncation of long file names, and automated size checks that warn if any file exceeds the 50 MB threshold.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Batch Processing Capabilities -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Engine Architecture: Why Client-Side Batching Protects Privacy
+        </h2>
+        <p>
+          Traditional bulk metadata strippers require you to compress your photos into a ZIP file and upload the archive to a remote web server. There, automated scripts unpack the archive, process files on remote hard drives, and send back a download link. This exposes your photos to server-side logging, third-party database breaches, and cloud retention policies.
+        </p>
+        <p>
+          With our <strong>batch EXIF remover</strong>, your photos never leave your device. All binary manipulation runs exclusively within your browser’s JavaScript sandbox using typed array buffers. You get enterprise-grade batch processing speed combined with airtight zero-knowledge confidentiality.
+        </p>
+      </section>
+
+    </article>
+
+    <!-- Dedicated FAQ Section for Batch Remover (10 Questions with Primary & Secondary Keywords) -->
+    <div class="mt-16">
+      <FAQ
+        title="Batch EXIF Remover & Bulk Metadata Cleaning FAQs"
+        subtitle="Common Questions"
+        description="Comprehensive answers to common questions about bulk photo cleaning, parallel stripping, and ZIP downloads."
+        items={batchFaqs}
+      />
+    </div>
+
+  </div>
+
+  <!-- Cross-tool Internal Links (PDF & Video Metadata Removers) -->
+  <CrossToolLinks exclude="image" />
+
+  <!-- Resources Hub: How It Works, Supported Formats, Privacy Guides -->
+  <ToolPageResources />
+</BaseLayout>

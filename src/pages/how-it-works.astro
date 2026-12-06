@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { howItWorksSeo, SITE_URL } from '../data/seo';
+
+const breadcrumbs = howItWorksSeo.breadcrumbs!;
+---
+
+<BaseLayout
+  title={howItWorksSeo.title}
+  description={howItWorksSeo.description}
+  canonicalUrl={`${SITE_URL}${howItWorksSeo.canonicalPath}`}
+  ogType={howItWorksSeo.ogType}
+  ogTitle={howItWorksSeo.ogTitle}
+  ogDescription={howItWorksSeo.ogDescription}
+  ogImage={howItWorksSeo.ogImage}
+  ogImageAlt={howItWorksSeo.ogImageAlt}
+  twitterCard={howItWorksSeo.twitterCard}
+  twitterTitle={howItWorksSeo.twitterTitle}
+  twitterDescription={howItWorksSeo.twitterDescription}
+  twitterImage={howItWorksSeo.twitterImage}
+  twitterImageAlt={howItWorksSeo.twitterImageAlt}
+  keywords={howItWorksSeo.keywords}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Architecture &amp; Engineering
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        How Browser-Side EXIF Removal Works
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        A transparent, deep technical examination of binary marker parsing, client-side typed arrays, and zero-trust privacy engineering.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <!-- Section 1 -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          1. The Fundamental Flaw of Traditional Online Converters
+        </h2>
+        <p>
+          Historically, online image tools were built around a client-server architecture: you uploaded your high-resolution photos over an HTTP POST request to a backend server running tools like ImageMagick or ExifTool on Linux.
+        </p>
+        <p>
+          This design suffers from two severe compromises:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Privacy Vulnerability:</strong> Your unedited photos containing exact home GPS coordinates, personal timestamps, and device identifiers are received and written to a remote server's storage disk.</li>
+          <li><strong>Quality Degradation:</strong> Many tools decode the image into uncompressed raw bitmaps and re-encode them back to JPEG, resulting in generational loss, blurriness, and color profile drift.</li>
+        </ul>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          2. The In-Browser Binary Parsing Pipeline
+        </h2>
+        <p>
+          EXIF Remover Online runs entirely inside your client browser’s sandbox via the modern HTML5 File API and JavaScript <code class="rounded bg-neutral-100 px-1 py-0.5 font-mono text-xs text-[#09090B] dark:bg-neutral-800 dark:text-[#FAFAFA]">ArrayBuffer</code>. Your image bytes never traverse a network socket.
+        </p>
+
+        <div class="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-5 font-mono text-xs dark:border-[#27272A] dark:bg-[#18181B]">
+          <div class="text-[#71717A] dark:text-[#71717A] mb-2">// 100% Client-Side Processing Lifecycle</div>
+          <div class="text-[#09090B] dark:text-[#FAFAFA]">User Drops File &rarr; Local File.arrayBuffer() &rarr; Byte Header Parser &rarr; Lossless Marker Slicing &rarr; Independent Verification &rarr; Instant Local Download Blob</div>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          3. Format-Specific Binary Stripping Techniques
+        </h2>
+
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          JPEG (Joint Photographic Experts Group)
+        </h3>
+        <p>
+          A JPEG file begins with the Start of Image marker <code class="rounded bg-neutral-100 px-1 py-0.5 font-mono text-xs text-[#09090B] dark:bg-neutral-800 dark:text-[#FAFAFA]">0xFF 0xD8</code>, followed by discrete variable-length application markers (APP segments):
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>APP1 (0xFF 0xE1):</strong> Stores EXIF data (GPS, camera specs, timestamps) and Adobe XMP XML blocks. Our engine extracts and drops this entire segment.</li>
+          <li><strong>APP13 (0xFF 0xED):</strong> Stores Photoshop Image Resource Blocks and IPTC editorial captions. Our engine strips this segment.</li>
+          <li><strong>APP2 (0xFF 0xE2):</strong> Stores embedded ICC Color Profiles. Our engine explicitly verifies and preserves ICC profiles to protect wide-gamut (Display P3, Adobe RGB) color accuracy.</li>
+          <li><strong>APP0 (0xFF 0xE0):</strong> Preserves the standard JFIF container header so all image viewers recognize the file immediately.</li>
+          <li><strong>SOS (0xFF 0xDA):</strong> The Start of Scan marker and all subsequent entropy-coded DCT pixel payload bytes remain byte-for-byte untouched.</li>
+        </ul>
+
+        <h3 class="mt-6 text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          PNG (Portable Network Graphics)
+        </h3>
+        <p>
+          PNG files are built from an 8-byte signature followed by a series of 4-part data chunks (Length, 4-character Type, Payload, CRC32 checksum). We selectively filter chunk types:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Stripped Chunks:</strong> <code class="font-mono text-xs">eXIf</code> (embedded EXIF), <code class="font-mono text-xs">tEXt</code> (ASCII key/value comments), <code class="font-mono text-xs">zTXt</code> (compressed text), and <code class="font-mono text-xs">iTXt</code> (international UTF-8 XMP metadata).</li>
+          <li><strong>Preserved Chunks:</strong> <code class="font-mono text-xs">IHDR</code> (dimensions), <code class="font-mono text-xs">IDAT</code> (image data), <code class="font-mono text-xs">PLTE</code> (palette), <code class="font-mono text-xs">tRNS</code> (transparency alpha channel), and <code class="font-mono text-xs">iCCP</code> / <code class="font-mono text-xs">sRGB</code> (color spaces).</li>
+        </ul>
+
+        <h3 class="mt-6 text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          WebP
+        </h3>
+        <p>
+          WebP utilizes the Resource Interchange File Format (RIFF) container. Extended WebP files contain a <code class="font-mono text-xs">VP8X</code> header chunk with specific bit flags designating features. Our engine drops the <code class="font-mono text-xs">EXIF</code> and <code class="font-mono text-xs">XMP </code> chunks, clears the corresponding EXIF/XMP bits in the VP8X flags, and updates the 4-byte RIFF payload size.
+        </p>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          4. Smart EXIF Orientation Handling
+        </h2>
+        <p>
+          A common pitfall with naive EXIF strippers is photo rotation. Modern smartphones (especially iPhones) physically capture photos in sensor orientation and embed an EXIF orientation flag (<code class="font-mono text-xs">0x0112</code>) indicating whether the phone was rotated 90°, 180°, or 270°.
+        </p>
+        <p>
+          If a tool simply strips the EXIF marker, portrait photos appear sideways on devices and platforms that lack manual rotation controls. EXIF Remover Online inspects the orientation tag before stripping:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>If orientation is 1 (normal / standard orientation), 100% lossless binary stripping is applied with zero re-encoding.</li>
+          <li>If orientation is &gt; 1 (rotated phone photo), our engine normalizes the pixel data onto a high-fidelity 2D canvas at maximum quality, ensuring the photo displays upright permanently on all screens.</li>
+        </ul>
+      </section>
+
+      <!-- CTA Box -->
+      <div class="mt-12 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Ready to Clean Your Photos?
+        </h3>
+        <p class="mt-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Try our free, private, and instant browser-side metadata remover today.
+        </p>
+        <div class="mt-4">
+          <a
+            href="/#tool"
+            class="inline-flex rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+          >
+            Launch EXIF Remover
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>

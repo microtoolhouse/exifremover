@@ -1,0 +1,231 @@
+---
+// Shared Educational Resources Section for Tool Pages
+// Displays "How the Engine Works", "Supported Formats", and "Privacy Guides"
+
+interface GuideItem {
+  title: string;
+  href: string;
+  excerpt: string;
+  tag: string;
+}
+
+const featuredGuides: GuideItem[] = [
+  {
+    title: 'How to Remove GPS Location Data from Photos',
+    href: '/guides/how-to-remove-gps-location-from-photos/',
+    excerpt: 'Step-by-step instructions to strip satellite coordinates, altitude, and timestamps before sharing pictures on classifieds or social media.',
+    tag: 'GPS Privacy'
+  },
+  {
+    title: 'What Is EXIF Data & Why Does It Matter for Privacy?',
+    href: '/guides/what-is-exif-data/',
+    excerpt: 'An accessible primer on image metadata, detailing camera serial numbers, lens IDs, exposure values, and hidden tracking risks.',
+    tag: 'Basics'
+  },
+  {
+    title: 'How to Remove Metadata from iPhone Photos',
+    href: '/guides/how-to-remove-metadata-from-iphone-photos/',
+    excerpt: 'How to disable location tagging on iOS cameras and scrub existing EXIF data from your iPhone camera roll without paid apps.',
+    tag: 'Apple iOS'
+  },
+  {
+    title: 'EXIF vs IPTC vs XMP: Technical Metadata Explained',
+    href: '/guides/exif-vs-iptc-vs-xmp/',
+    excerpt: 'Deep technical comparison of the three primary image metadata specifications, container markers, and privacy implications.',
+    tag: 'Standards'
+  }
+];
+---
+
+<section class="py-16 border-t border-[#E4E4E7] bg-[#FAFAFA]/60 dark:border-[#27272A] dark:bg-[#09090B]/60">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Engine Architecture &amp; Guides
+      </span>
+      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl dark:text-[#FAFAFA]">
+        How It Works, Supported Formats &amp; Privacy Guides
+      </h2>
+      <p class="mt-3 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Learn how our zero-knowledge engine operates, inspect chunk standards for JPEG, PNG, and WebP, or read in-depth tutorials on metadata removal.
+      </p>
+    </div>
+
+    <!-- 3 Core Pillar Cards: How It Works, Supported Formats, Guides -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-12">
+      
+      <!-- Card 1: How It Works -->
+      <div class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 sm:p-7 shadow-xs transition-transform hover:-translate-y-1 hover:border-[#2563EB]/40 dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#2563EB]/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="inline-block rounded-full bg-blue-50 px-3 py-1 font-mono text-xs font-medium text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+              Architecture Deep Dive
+            </span>
+            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+            How the Engine Works
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            Explore our zero-knowledge client-side architecture. Discover how files are read into local memory via typed array buffers, excising metadata headers without transmitting bytes to remote servers.
+          </p>
+
+          <ul class="mt-4 space-y-2 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>100% In-browser execution (RAM only)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Lossless binary marker excision</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>EXIF Tag 0x0112 orientation normalization</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+          <a
+            href="/how-it-works/"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400"
+          >
+            <span>Read "How It Works"</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Supported Formats -->
+      <div class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 sm:p-7 shadow-xs transition-transform hover:-translate-y-1 hover:border-[#2563EB]/40 dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#2563EB]/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="inline-block rounded-full bg-blue-50 px-3 py-1 font-mono text-xs font-medium text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+              Format Specifications
+            </span>
+            <span class="font-mono text-xs text-[#71717A] dark:text-[#A1A1AA]">JPEG &bull; PNG &bull; WebP</span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+            Supported Formats &amp; Specs
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            Review chunk specifications for supported image containers. Understand which metadata tags are stripped and how visual fidelity, color profiles, and alpha channels remain 100% preserved.
+          </p>
+
+          <ul class="mt-4 space-y-2 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>JPEG: APP1 &amp; APP13 dropped, APP2 ICC kept</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>PNG: eXIf &amp; tIME filtered, tRNS transparency kept</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>WebP: RIFF chunks dropped, VP8X flags cleared</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+          <a
+            href="/supported-formats/"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400"
+          >
+            <span>View Supported Formats</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Privacy Guides & Knowledge -->
+      <div class="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 sm:p-7 shadow-xs transition-transform hover:-translate-y-1 hover:border-[#2563EB]/40 dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#2563EB]/40">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="inline-block rounded-full bg-blue-50 px-3 py-1 font-mono text-xs font-medium text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+              Privacy Knowledge Base
+            </span>
+            <span class="font-mono text-xs text-[#71717A] dark:text-[#A1A1AA]">6 In-Depth Guides</span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+            Guides &amp; Tutorials
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+            Read practical privacy tutorials covering iPhone and Android camera settings, how to scrub GPS coordinates before selling items online, and the differences between EXIF, IPTC, and XMP.
+          </p>
+
+          <ul class="mt-4 space-y-2 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>GPS location removal tutorials</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>iOS &amp; Android step-by-step walk-throughs</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>EXIF vs IPTC vs XMP standards comparison</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+          <a
+            href="/guides/"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline dark:text-blue-400"
+          >
+            <span>Browse All Guides</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Featured Guides Quick Grid -->
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-base font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Popular Privacy Articles &amp; Tutorials
+        </h3>
+        <a 
+          href="/guides/" 
+          class="text-xs font-medium text-[#2563EB] hover:underline dark:text-blue-400"
+        >
+          View all 6 guides &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {featuredGuides.map((g) => (
+          <a 
+            href={g.href}
+            class="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-5 shadow-xs transition-transform hover:-translate-y-0.5 hover:border-[#2563EB]/40 dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#2563EB]/40"
+          >
+            <div>
+              <span class="inline-block rounded-full bg-blue-50 px-2 py-0.5 font-mono text-[10px] text-[#2563EB] dark:bg-blue-950/50 dark:text-blue-400">
+                {g.tag}
+              </span>
+              <h4 class="mt-2.5 text-sm font-semibold tracking-tight text-[#09090B] group-hover:text-[#2563EB] transition-colors dark:text-[#FAFAFA] dark:group-hover:text-blue-400">
+                {g.title}
+              </h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+                {g.excerpt}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-blue-400">
+              <span>Read article</span>
+              <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

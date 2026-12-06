@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import VideoTool from '../components/tool/VideoTool.astro';
+import AdSlot from '../components/ads/AdSlot.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CrossToolLinks from '../components/sections/CrossToolLinks.astro';
+import ToolPageResources from '../components/sections/ToolPageResources.astro';
+import { videoFaqs } from '../lib/data/faqs';
+import {
+  videoRemoverPageSeo,
+  buildSoftwareApplicationSchema,
+  buildFaqSchema,
+  SITE_URL
+} from '../data/seo';
+
+const breadcrumbs = videoRemoverPageSeo.breadcrumbs!;
+
+const softwareAppSchema = buildSoftwareApplicationSchema({
+  name: videoRemoverPageSeo.softwareApp!.name,
+  description: videoRemoverPageSeo.softwareApp!.description,
+  url: `${SITE_URL}${videoRemoverPageSeo.canonicalPath}`,
+  category: videoRemoverPageSeo.softwareApp!.category,
+  features: [
+    'Streaming container-level scrubbing for MP4, MOV, MKV, WebM, and AVI',
+    'Zero re-encoding: preserves original video, audio, and subtitle streams',
+    'Purges QuickTime GPS coordinates, creation dates, and software/encoder strings',
+    'Sequential Web Worker processing with configurable size limits',
+    'Independent before-and-after container verification'
+  ]
+});
+
+const faqSchema = buildFaqSchema(videoFaqs);
+const combinedSchema = [softwareAppSchema, faqSchema];
+---
+
+<BaseLayout
+  title={videoRemoverPageSeo.title}
+  description={videoRemoverPageSeo.description}
+  canonicalUrl={`${SITE_URL}${videoRemoverPageSeo.canonicalPath}`}
+  ogType={videoRemoverPageSeo.ogType}
+  ogTitle={videoRemoverPageSeo.ogTitle}
+  ogDescription={videoRemoverPageSeo.ogDescription}
+  ogImage={videoRemoverPageSeo.ogImage}
+  ogImageAlt={videoRemoverPageSeo.ogImageAlt}
+  twitterCard={videoRemoverPageSeo.twitterCard}
+  twitterTitle={videoRemoverPageSeo.twitterTitle}
+  twitterDescription={videoRemoverPageSeo.twitterDescription}
+  twitterImage={videoRemoverPageSeo.twitterImage}
+  twitterImageAlt={videoRemoverPageSeo.twitterImageAlt}
+  keywords={videoRemoverPageSeo.keywords}
+  schema={combinedSchema}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="text-center max-w-2xl mx-auto mb-8">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Zero-Upload Container Scrubber
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Video Metadata Remover – Clean Video Metadata Online
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Inspect video codecs, resolution, and frame rate, and erase hidden GPS coordinates, recording dates, and encoder metadata directly in your browser without re-encoding.
+      </p>
+    </header>
+
+    <!-- Interactive Video Metadata Remover Tool -->
+    <div class="mb-12">
+      <VideoTool />
+    </div>
+
+    <div class="mx-auto max-w-4xl">
+      <AdSlot slotId="video-tool-bottom" format="horizontal" />
+    </div>
+
+    <!-- Main Editorial Content (~650 words excluding FAQs) -->
+    <article class="prose prose-neutral mt-12 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-10">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          What Is Video Metadata &amp; Why Clean It Before Sharing?
+        </h2>
+        <p>
+          Video files carry extensive non-visual metadata embedded inside container headers alongside encoded video and audio bitstreams. When you record a clip on an iPhone, Android smartphone, action camera, or desktop screen recorder, the container frequently embeds satellite GPS coordinates (such as QuickTime ISO-6709 tags), device make and model, operating system build, exact recording timestamps, software encoder strings (for example <code>Lavf</code> or Adobe Premiere identifiers), titles, comments, and copyright notices.
+        </p>
+        <p>
+          Using a browser-based <strong>video metadata remover</strong> online protects physical privacy and studio confidentiality without waiting to upload gigabytes of media to remote servers. Unlike cloud converters that recompress video or store raw clips on third-party disks, our <strong>video metadata cleaner</strong> runs inside a local Web Worker using streaming <code>Blob.slice()</code> operations—reading only container header atoms into memory while passing the encoded media payloads through untouched.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Supported Containers &amp; How Lossless Metadata Scrubbing Works
+        </h2>
+        <p>
+          Each video container format stores metadata differently, so our engine inspects magic bytes and dispatches container-specific lossless scrubbing rather than re-encoding pixels:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>MP4 &amp; MOV (ISO BMFF / QuickTime):</strong> Inspects and strips <code>udta</code>, <code>meta</code>, <code>ilst</code>, Apple QuickTime keys (including GPS location and device tags), and XMP UUID boxes while zeroing <code>mvhd</code>/<code>tkhd</code>/<code>mdhd</code> timestamps. Non-fragmented chunk offsets (<code>stco</code>/<code>co64</code>) are recalculated cleanly; fragmented streams replace stripped boxes in-place with zeroed <code>free</code> atoms.</li>
+          <li><strong>MKV &amp; WebM (EBML / Matroska):</strong> Strips <code>Title</code>, <code>MuxingApp</code>, <code>WritingApp</code>, and <code>DateUTC</code> from <code>Info</code>, track <code>Name</code> fields from <code>Tracks</code>, and all Matroska <code>Tags</code> by overwriting them with zeroed EBML <code>Void</code> elements so <code>SeekHead</code> and <code>Cues</code> offsets remain valid.</li>
+          <li><strong>AVI (RIFF):</strong> Overwrites <code>LIST INFO</code> tags, <code>IDIT</code> timestamps, <code>XMP </code>, and <code>LIST exif</code> chunks with zeroed <code>JUNK</code> padding so <code>idx1</code> index offsets stay intact.</li>
+        </ul>
+        <p>
+          Because video files are dramatically larger than still images, loading entire media payloads into browser RAM would crash mobile tabs. Our streaming container parser inspects headers in milliseconds and verifies the generated output Blob independently before offering individual or ZIP downloads.
+        </p>
+      </section>
+
+      <!-- Required Practical Examples -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Practical Video Metadata Cleaning Examples
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. Removing Location Information from a Personal Video</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              Smartphone clips routinely embed your home latitude and longitude inside QuickTime <code>com.apple.quicktime.location.ISO6709</code> or <code>©xyz</code> tags. Drop the MOV or MP4 file above to purge GPS coordinates before sharing via email or cloud drives.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. Cleaning Creator &amp; Software Info Before Publishing</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              Exported edits often retain NLE software versions, project titles, and workstation timestamps. Cleaning strips <code>WritingApp</code>, <code>MuxingApp</code>, and <code>©too</code> encoder atoms cleanly.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. Bulk Video Metadata Remover Before Website Upload</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              Queue multiple MP4 or WebM hero clips sequentially before deploying them to your CMS or CDN. Download cleaned clips individually or bundled in a fast uncompressed ZIP.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm sm:text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">4. Independent Output Verification &amp; Playback Check</h3>
+            <p class="mt-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+              After scrubbing, the verification table proves resolution, frame rate, codec, and duration match the original while creation date, GPS, and software fields show <code>Removed</code>. Use <em>Preview Playback</em> to confirm clean decoding.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Required 10 Edge Cases -->
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Video Container Edge Cases &amp; Browser Limits
+        </h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Very Large Video Files &amp; Memory Limits</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Use the configurable size limit (250 MB–2 GB). Streaming Blob slicing avoids copying video payloads, though generating large multi-file ZIPs on mobile RAM can fail—download large videos individually.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">MOV Files from Apple Devices</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">iPhone MOV recordings store GPS and hardware model in nested <code>moov &rarr; meta &rarr; keys/ilst</code> atoms, often positioned after <code>mdat</code>. Both placements are detected and scrubbed cleanly.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Videos with Multiple Audio &amp; Subtitle Tracks</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">All audio streams, channel layouts, language codes, and subtitle tracks are preserved untouched without re-encoding; only descriptive track names and container tags are scrubbed.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Rotation Metadata (<code>tkhd</code> Matrix)</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Portrait phone videos rely on the <code>tkhd</code> transformation matrix (90°/180°/270°). Our scrubber preserves the display matrix while zeroing timestamps so vertical videos never flip sideways.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Unsupported Codecs &amp; Unusual Containers</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Formats outside MP4, MOV, MKV, WebM, and AVI (such as WMV, FLV, or animated GIF) are safely rejected. Separate timed telemetry streams (<code>gpmd</code>/<code>tmcd</code>) are flagged honestly as retained.</p>
+          </div>
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-sm font-semibold text-[#09090B] dark:text-[#FAFAFA]">Corrupted Files &amp; Videos Without Metadata</h3>
+            <p class="mt-1 text-xs sm:text-sm text-[#71717A] dark:text-[#A1A1AA]">Truncated containers missing <code>moov</code> or EBML headers return a clear file-level error without crashing other queued files. Already-clean videos pass verification intact.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <div class="mt-16">
+      <FAQ
+        title="Video Metadata Remover Frequently Asked Questions"
+        subtitle="Video Privacy & Containers"
+        description="Clear, technical answers covering video metadata cleaning, stream inspection, container differences, and privacy realities."
+        items={videoFaqs}
+      />
+    </div>
+  </div>
+
+  <CrossToolLinks exclude="video" />
+  <ToolPageResources />
+</BaseLayout>

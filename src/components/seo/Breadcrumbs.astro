@@ -1,0 +1,55 @@
+---
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const siteUrl = 'https://exifremoveronline.com';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': items.map((item, index) => ({
+    '@type': 'ListItem',
+    'position': index + 1,
+    'name': item.name,
+    'item': item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`
+  }))
+};
+---
+
+<nav aria-label="Breadcrumb" class="mb-6">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+    {items.map((item, index) => {
+      const isLast = index === items.length - 1;
+      return (
+        <li class="flex items-center gap-1.5">
+          {index > 0 && (
+            <svg class="h-3.5 w-3.5 text-[#A1A1AA] dark:text-[#71717A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          )}
+          {isLast ? (
+            <span class="font-medium text-[#09090B] dark:text-[#FAFAFA]" aria-current="page">
+              {item.name}
+            </span>
+          ) : (
+            <a
+              href={item.url}
+              class="transition-colors hover:text-[#2563EB] dark:hover:text-blue-400 focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:focus-visible:ring-[#2563EB] focus-visible:outline-none rounded-sm px-1 py-0.5"
+            >
+              {item.name}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

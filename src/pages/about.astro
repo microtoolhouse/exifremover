@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { aboutSeo, SITE_URL } from '../data/seo';
+
+const breadcrumbs = aboutSeo.breadcrumbs!;
+---
+
+<BaseLayout
+  title={aboutSeo.title}
+  description={aboutSeo.description}
+  canonicalUrl={`${SITE_URL}${aboutSeo.canonicalPath}`}
+  ogType={aboutSeo.ogType}
+  ogTitle={aboutSeo.ogTitle}
+  ogDescription={aboutSeo.ogDescription}
+  ogImage={aboutSeo.ogImage}
+  ogImageAlt={aboutSeo.ogImageAlt}
+  twitterCard={aboutSeo.twitterCard}
+  twitterTitle={aboutSeo.twitterTitle}
+  twitterDescription={aboutSeo.twitterDescription}
+  twitterImage={aboutSeo.twitterImage}
+  twitterImageAlt={aboutSeo.twitterImageAlt}
+  keywords={aboutSeo.keywords}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        About Us
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Our Mission: Private, Frictionless Photo Protection
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Empowering photographers, journalists, and everyday internet users to share visual media without unintentionally exposing personal location or identity.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Why We Built EXIF Remover Online
+        </h2>
+        <p>
+          Every smartphone camera sold today records high-precision GPS coordinates, capture dates, lens parameters, and device serial numbers into photo files. When photos are shared on classified listings, discussion forums, social channels, or via email, this embedded telemetry often exposes private home addresses, workplaces, and daily routines to strangers.
+        </p>
+        <p>
+          Existing online tools suffered from a glaring contradiction: in order to remove private metadata, users were forced to upload their original unedited photos to unknown remote servers.
+        </p>
+        <p>
+          We created <strong>EXIF Remover Online</strong> to solve this privacy paradox through pure client-side engineering.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Core Engineering Principles
+        </h2>
+        <div class="space-y-4">
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 sm:p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">1. Zero Server Uploads</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              Your images are read into your browser's local memory and processed using typed arrays and Web APIs. No photo data is ever transmitted across the internet.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 sm:p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">2. Lossless Binary Slicing</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              We surgically excise metadata segments (APP1, APP13, PNG chunks, WebP headers) without decoding or recompressing pixel data, preserving 100% of your photo's original visual quality and sharpness.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 sm:p-6 dark:border-[#27272A] dark:bg-[#18181B]">
+            <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">3. Independent Verification</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#71717A] dark:text-[#A1A1AA]">
+              We do not ask you to trust our stripping blindly. Our application re-reads each output file with an independent parser to verify that zero GPS coordinates or privacy tags remain before download.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Open Standards &amp; Transparency
+        </h2>
+        <p>
+          We build on web standards: modern ECMAScript, HTML5 File API, Web Workers, and open-source libraries. We do not require accounts, logins, or paid subscription tiers.
+        </p>
+      </section>
+
+      <div class="mt-12 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 sm:p-8 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+        <h3 class="text-lg font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Protect Your Photo Privacy Today
+        </h3>
+        <p class="mt-1 text-sm text-[#71717A] dark:text-[#A1A1AA]">
+          Free, fast, and 100% private in your browser.
+        </p>
+        <div class="mt-4">
+          <a
+            href="/#tool"
+            class="inline-flex rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8]"
+          >
+            Launch EXIF Remover
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>

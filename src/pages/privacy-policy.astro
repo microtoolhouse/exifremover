@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { privacyPolicySeo, SITE_URL } from '../data/seo';
+
+const breadcrumbs = privacyPolicySeo.breadcrumbs!;
+---
+
+<BaseLayout
+  title={privacyPolicySeo.title}
+  description={privacyPolicySeo.description}
+  canonicalUrl={`${SITE_URL}${privacyPolicySeo.canonicalPath}`}
+  ogType={privacyPolicySeo.ogType}
+  ogTitle={privacyPolicySeo.ogTitle}
+  ogDescription={privacyPolicySeo.ogDescription}
+  ogImage={privacyPolicySeo.ogImage}
+  ogImageAlt={privacyPolicySeo.ogImageAlt}
+  twitterCard={privacyPolicySeo.twitterCard}
+  twitterTitle={privacyPolicySeo.twitterTitle}
+  twitterDescription={privacyPolicySeo.twitterDescription}
+  twitterImage={privacyPolicySeo.twitterImage}
+  twitterImageAlt={privacyPolicySeo.twitterImageAlt}
+  keywords={privacyPolicySeo.keywords}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Legal &amp; Compliance &bull; Last Updated: November 2024
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        Privacy Policy
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        At EXIF Remover Online (accessible via exifremoveronline.com), privacy is not a marketing phrase—it is our core software architecture.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          1. Your Photos &amp; Image Data
+        </h2>
+        <p>
+          <strong>We do not upload, collect, store, or transmit your images.</strong>
+        </p>
+        <p>
+          When you select or drop images into EXIF Remover Online, the files are loaded directly into your local device’s web browser memory (RAM) via standard HTML5 File APIs. All metadata inspection, binary segment excision, and result verification execute locally on your computer, tablet, or smartphone.
+        </p>
+        <p>
+          At no point in the lifecycle do your photos or their embedded metadata leave your device or travel across our network servers.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          2. Information We Do NOT Collect
+        </h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>We do not collect names, passwords, email addresses, or account credentials (no registration is required).</li>
+          <li>We do not collect, view, or log your photo filenames, dimensions, or GPS locations.</li>
+          <li>We do not store uploaded or cleaned images on any cloud storage bucket, database, or server disk.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          3. Analytics &amp; Web Traffic
+        </h2>
+        <p>
+          To monitor service availability and improve website usability, we may use privacy-conscious analytics (such as Google Analytics 4) to collect high-level aggregate metrics:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Browser type, device category (desktop/mobile), and operating system</li>
+          <li>Approximate geographic region (country or city level, derived from IP address)</li>
+          <li>Referring URL and pages visited</li>
+          <li>Aggregate anonymous tool events (e.g. total files cleaned count, without file details)</li>
+        </ul>
+        <p>
+          We strictly configure analytics to anonymize IP addresses and never transmit user image content or metadata as event parameters.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          4. Cookies &amp; Advertising
+        </h2>
+        <p>
+          The core image cleaning tool requires no cookies to operate.
+        </p>
+        <p>
+          We may display advertisements provided by Google AdSense to support the ongoing development of this free tool. Google and third-party vendors use cookies to serve ads based on prior visits to this website or other websites on the internet.
+        </p>
+        <p>
+          Users in the UK, European Economic Area (EEA), California, and other applicable jurisdictions can adjust their advertising preferences via our cookie consent controls or by visiting Google’s Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-[#2563EB] underline dark:text-blue-400">adssettings.google.com</a>).
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          5. Third-Party Links &amp; External Services
+        </h2>
+        <p>
+          Our guides may link to third-party websites or services. We are not responsible for the privacy practices or content of external destinations. We encourage you to review the privacy policies of any site you visit.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          6. Contacting Us
+        </h2>
+        <p>
+          If you have questions about this Privacy Policy or our software architecture, please contact us at:
+        </p>
+        <div class="rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] p-4 font-mono text-xs text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+          Website: <a href="https://exifremoveronline.com" class="underline">https://exifremoveronline.com</a><br />
+          Contact Page: <a href="/contact/" class="underline">https://exifremoveronline.com/contact/</a><br />
+          Email: privacy@exifremoveronline.com
+        </div>
+      </section>
+
+    </div>
+  </article>
+</BaseLayout>

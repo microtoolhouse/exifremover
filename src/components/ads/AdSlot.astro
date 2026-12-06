@@ -1,0 +1,64 @@
+---
+export interface Props {
+  slotId?: string;
+  format?: 'horizontal' | 'rectangle' | 'in-article';
+  className?: string;
+}
+
+const { slotId = '', format = 'horizontal', className = '' } = Astro.props;
+
+// AdSense publisher ID configured when account is verified
+const ADSENSE_ENABLED = false;
+const ADSENSE_CLIENT = 'ca-pub-XXXXXXXXXXXXXXXX';
+
+// Reserve precise standardized IAB ad dimensions to guarantee 0.000 CLS
+let minHeight = '90px';
+let widthClass = 'w-full max-w-[728px]';
+let containerClass = 'min-h-[90px] sm:min-h-[90px]';
+
+if (format === 'rectangle') {
+  minHeight = '250px';
+  widthClass = 'w-full max-w-[336px]';
+  containerClass = 'min-h-[250px]';
+} else if (format === 'in-article') {
+  minHeight = '120px';
+  widthClass = 'w-full max-w-[728px]';
+  containerClass = 'min-h-[120px]';
+}
+---
+
+<div 
+  class={`mx-auto my-6 flex flex-col items-center justify-center overflow-hidden transition-all ${widthClass} ${className}`}
+  style={`min-height: ${minHeight}; contain: layout size;`}
+  data-ad-slot-container={slotId}
+>
+  {ADSENSE_ENABLED ? (
+    <aside 
+      class={`w-full flex flex-col items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2 text-center dark:border-[#27272A] dark:bg-[#18181B] ${containerClass}`}
+      aria-label="Advertisement"
+    >
+      <span class="mb-1 text-[10px] uppercase tracking-wider text-[#A1A1AA] dark:text-[#71717A]">
+        Advertisement
+      </span>
+      <ins
+        class="adsbygoogle block w-full"
+        style="display:block"
+        data-ad-client={ADSENSE_CLIENT}
+        data-ad-slot={slotId}
+        data-ad-format={format === 'horizontal' ? 'horizontal' : 'auto'}
+        data-full-width-responsive="true"
+      ></ins>
+      <script is:inline>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
+  ) : (
+    <!-- Ad space reserved for Google AdSense with zero layout shift -->
+    <div 
+      class="w-full rounded-xl border border-dashed border-transparent"
+      style={`min-height: ${minHeight};`}
+      aria-hidden="true"
+      data-ad-ready={slotId}
+    ></div>
+  )}
+</div>

@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Guides', url: '/guides/' },
+  { name: 'Android Photo Metadata', url: '/guides/how-to-remove-metadata-from-android-photos/' }
+];
+
+const title = 'How to Remove Metadata from Android Photos (Samsung & Pixel Guide)';
+const description = 'Learn how to remove EXIF metadata and GPS location from photos on Samsung Galaxy, Google Pixel, and other Android devices.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  'headline': title,
+  'description': description,
+  'url': 'https://exifremoveronline.com/guides/how-to-remove-metadata-from-android-photos/',
+  'datePublished': '2024-06-20T08:00:00Z',
+  'dateModified': '2024-11-20T10:00:00Z',
+  'author': {
+    '@type': 'Organization',
+    'name': 'EXIF Remover Online Engineering Team'
+  }
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl="https://exifremoveronline.com/guides/how-to-remove-metadata-from-android-photos/"
+  ogType="article"
+  ogImage="https://exifremoveronline.com/og/og-guides.png"
+  ogImageAlt="How to Remove Metadata from Android Photos - Complete Guide"
+  schema={articleSchema}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-[#E4E4E7] pb-8 dark:border-[#27272A]">
+      <span class="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
+        Android Guide &bull; 5 min read
+      </span>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#09090B] sm:text-4xl dark:text-[#FAFAFA]">
+        How to Remove Metadata from Android Photos
+      </h1>
+      <p class="mt-4 text-base text-[#71717A] dark:text-[#A1A1AA]">
+        Protect your privacy on Samsung Galaxy, Google Pixel, and Motorola devices: disable camera geotags and strip existing EXIF tags.
+      </p>
+    </header>
+
+    <div class="prose prose-neutral mt-10 max-w-none text-base leading-relaxed text-[#09090B] dark:text-[#A1A1AA] space-y-8">
+      
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 1: Samsung Gallery App (One UI)
+        </h2>
+        <p>
+          Samsung phones running One UI have a convenient built-in metadata removal feature:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open the <strong>Gallery</strong> app on your Samsung phone.</li>
+          <li>Tap on the photo you want to clean, then swipe up to view the photo details.</li>
+          <li>Tap <strong>Edit</strong> next to the location and date.</li>
+          <li>Tap the red minus icon (-) next to the location to remove the GPS geotag, then tap <strong>Save</strong>.</li>
+        </ol>
+        <p>
+          <strong>Samsung Quick Share Privacy:</strong> When sharing via Quick Share or the Share Sheet, tap the Options/Settings cog and toggle on <em>“Remove location data”</em> before sending.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 2: Google Photos App (Pixel &amp; Stock Android)
+        </h2>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open <strong>Google Photos</strong>.</li>
+          <li>Tap the photo &rarr; tap the three vertical dots in the upper right.</li>
+          <li>Under the map header, tap the pencil (Edit) icon.</li>
+          <li>Select <strong>No Location</strong> or <strong>Remove Location</strong>.</li>
+        </ol>
+      </section>
+
+      <AdSlot slotId="guide-middle-4" format="in-article" />
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 3: Disable Geotagging on Future Android Photos
+        </h2>
+        <p>
+          To ensure future pictures never record your geographic coordinates:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Open your Android <strong>Camera</strong> app.</li>
+          <li>Tap the <strong>Settings</strong> icon (gear in the top corner).</li>
+          <li>Find <strong>Location tags</strong> or <strong>Save location</strong> and switch it off.</li>
+          <li>Alternatively, go to phone <strong>Settings</strong> &rarr; <strong>Apps</strong> &rarr; <strong>Camera</strong> &rarr; <strong>Permissions</strong> &rarr; <strong>Location</strong> &rarr; <strong>Don't allow</strong>.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-semibold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+          Method 4: Clean Batch Android Photos via Browser
+        </h2>
+        <p>
+          Native Android controls only remove location tags, leaving camera model, shutter settings, and serial identifiers in the file.
+        </p>
+        <p>
+          To strip 100% of all metadata tags, open Chrome on Android, head to <a href="/#tool" class="text-[#2563EB] underline dark:text-blue-400">exifremoveronline.com</a>, select multiple photos from your Files or Gallery, and tap <strong>Remove EXIF &amp; Metadata</strong>.
+        </p>
+      </section>
+
+      <!-- CTA -->
+      <div class="mt-12 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-6 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+        <h3 class="text-base font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+          Clean Photos on Android Now
+        </h3>
+        <p class="mt-1 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Free, instant, and 100% in-browser on mobile Chrome.
+        </p>
+        <div class="mt-4">
+          <a
+            href="/#tool"
+            class="inline-flex rounded-full bg-[#09090B] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-black dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-white"
+          >
+            Open EXIF Remover
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</BaseLayout>
